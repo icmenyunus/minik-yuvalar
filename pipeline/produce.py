@@ -1,6 +1,6 @@
 """Nightly production on the Mac runner: voice -> 3D render -> overlays -> sound -> checks -> GitHub release.
 Keeps `buffer_days` days of ready videos waiting. Usage: python pipeline/produce.py [episode-id]"""
-import os, sys
+import os, sys, subprocess
 from common import ROOT, cfg, episodes, save, sh, commit_push
 import tts, checks
 
@@ -13,6 +13,7 @@ def produce(e):
     sh(py, os.path.join(ROOT, 'engine', 'compose.py'), cwd=d)
     checks.run(d)
     tag = f"ep-{e['id']}"
+    subprocess.run(['gh', 'release', 'delete', tag, '-y', '--cleanup-tag'], check=False)   # [CHANGED] re-runs replace the old release
     sh('gh', 'release', 'create', tag, f'{d}/video.mp4', f'{d}/cover.png', '--title', e['id'], '--notes', e.get('animal', ''), '--latest=false')
     e['status'] = 'ready'; e['release'] = tag; save(e)
 
