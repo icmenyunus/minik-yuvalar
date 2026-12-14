@@ -42,7 +42,11 @@ def instagram_publish(e, path):
             if st.get('status_code') in ('ERROR', 'EXPIRED'): raise RuntimeError(f'instagram container {st}')
         else: raise RuntimeError('instagram container not ready after 10 min')
         r = requests.post(f'https://graph.instagram.com/{v}/{uid}/media_publish', data={'creation_id': cid, 'access_token': tok}, timeout=120)
-        r.raise_for_status(); mid = r.json()['id']; print('instagram:', mid); return mid
+        r.raise_for_status(); mid = r.json()['id']; print('instagram:', mid)
+        try:   # short code for the panel link
+            e['instagram_code'] = requests.get(f'https://graph.instagram.com/{v}/{mid}', params={'fields': 'shortcode', 'access_token': tok}, timeout=60).json().get('shortcode')
+        except Exception: pass
+        return mid
     finally:
         subprocess.run(['gh', 'release', 'delete', tag, '-R', media_repo, '-y', '--cleanup-tag'], env=env)
 

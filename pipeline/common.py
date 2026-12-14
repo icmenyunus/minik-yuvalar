@@ -15,7 +15,8 @@ def sh(*cmd, cwd=None):
 def commit_push(msg):
     """commit state changes made by the workflow; retry on a concurrent push"""
     sh('git', 'config', 'user.name', 'minik-yuvalar-bot'); sh('git', 'config', 'user.email', 'bot@users.noreply.github.com')
-    sh('git', 'add', '-A', 'episodes', 'state')
+    import status; status.write()
+    sh('git', 'add', '-A', 'episodes', 'state', 'STATUS.md', 'config.yml')
     if subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode == 0: return
     sh('git', 'commit', '-m', msg)
     for _ in range(4):

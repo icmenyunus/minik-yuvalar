@@ -1,0 +1,49 @@
+name: kontrol
+# Panel buttons: Actions → kontrol → Run workflow → choose an action
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: 'Ne yapılsın?'
+        required: true
+        type: choice
+        options:
+          - paneli-guncelle
+          - duraklat
+          - devam-et
+          - simdi-uret
+          - simdi-yayinla
+          - otomasyonu-tamamen-kapat
+          - otomasyonu-yeniden-ac
+permissions:
+  contents: write
+  actions: write
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pyyaml
+      - name: run
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set_paused() { python - "$1" <<'PY'
+          import sys, re
+          s = open('config.yml').read(); s = re.sub(r'^paused: \w+', 'paused: ' + sys.argv[1], s, flags=re.M); open('config.yml', 'w').write(s)
+          PY
+          }
+          case "${{ inputs.islem }}" in
+            duraklat) set_paused true ;;
+            devam-et) set_paused false ;;
+            simdi-uret) gh workflow run produce.yml ;;
+            simdi-yayinla) gh workflow run publish.yml ;;
+            otomasyonu-tamamen-kapat)
+              set_paused true
+              for w in produce.yml publish.yml refresh-instagram-token.yml; do gh workflow disable $w || true; done ;;
+            otomasyonu-yeniden-ac)
+              set_paused false
+              for w in produce.yml publish.yml refresh-instagram-token.yml; do gh workflow enable $w || true; done ;;
+          esac
+          cd pipeline && python -c "import common; common.commit_push('kontrol: ${{ inputs.islem }}')"
