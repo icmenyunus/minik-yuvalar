@@ -1,0 +1,15 @@
+# render / build outputs (never committed)
+episodes/*/frames/
+episodes/*/states.json
+episodes/*/meta.json
+episodes/*/sped.wav
+episodes/*/mix.wav
+episodes/*/video.mp4
+episodes/*/__pycache__/
+engine/www/_scene.html
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.DS_Store
+episodes/*/video_tmp.mp4

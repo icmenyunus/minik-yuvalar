@@ -1,0 +1,29 @@
+name: produce
+# Nightly on the Mac (self-hosted runner, label minik-mac): voice -> render -> video -> checks -> release
+on:
+  schedule:
+    - cron: '0 23 * * *'        # 02:00 Istanbul
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Only this episode id (e.g. 001-civciv); empty = fill the buffer'
+        required: false
+permissions:
+  contents: write
+concurrency: { group: produce, cancel-in-progress: false }
+jobs:
+  produce:
+    runs-on: [self-hosted, macOS, minik-mac]
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: engine deps
+        run: cd engine && npm install --no-audit --no-fund --silent
+      - name: produce
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export PATH="$HOME/minik-env/bin:/opt/homebrew/bin:$PATH"
+          caffeinate -i python pipeline/produce.py ${{ inputs.episode }}
