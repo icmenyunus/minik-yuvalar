@@ -1,5 +1,5 @@
 name: publish
-# Twice a day on GitHub's servers: oldest ready episode -> YouTube + Instagram
+# Twice a day on GitHub's servers: oldest ready episode -> Instagram
 on:
   schedule:
     - cron: '0 6 * * *'         # 09:00 Istanbul
@@ -7,8 +7,6 @@ on:
   workflow_dispatch:
     inputs:
       episode: { description: 'Episode id (empty = oldest ready)', required: false }
-      only: { description: 'youtube or instagram (empty = both)', required: false }
-      privacy: { description: 'YouTube privacy for tests: public / unlisted / private', required: false, default: public }
 permissions:
   contents: write
 concurrency: { group: publish, cancel-in-progress: false }
@@ -20,19 +18,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q requests pyyaml google-api-python-client google-auth
+      - run: pip install -q requests pyyaml
       - name: publish
         env:
           GH_TOKEN: ${{ github.token }}
           GH_PAT: ${{ secrets.GH_PAT }}
           MEDIA_REPO: ${{ vars.MEDIA_REPO }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           ARGS=""
           [ -n "${{ inputs.episode }}" ] && ARGS="$ARGS --episode ${{ inputs.episode }}"
-          [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
-          python pipeline/publish.py $ARGS --privacy "${{ inputs.privacy || 'public' }}"
+          python pipeline/publish.py $ARGS

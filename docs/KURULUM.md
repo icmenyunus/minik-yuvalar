@@ -9,12 +9,12 @@ Toplam süre yaklaşık 45 dakika. Adımları sırayla yap. Her adımın sonunda
 | Saat (TR) | Nerede çalışır | Ne yapar |
 |---|---|---|
 | Her gece 02:00 | Senin Mac'in | **produce**: ses → 3D render → yazılar/efektler → kontrol → videoyu kaydeder. Hep 4 günlük video yedekte tutar. |
-| 09:00 ve 19:00 | GitHub'ın sunucusu | **publish**: sıradaki hazır videoyu YouTube'a ve Instagram'a yükler. Mac'in açık olması gerekmez. |
+| 09:00 ve 19:00 | GitHub'ın sunucusu | **publish**: sıradaki hazır videoyu Instagram'a yükler. Mac'in açık olması gerekmez. |
 | Ayın 1'i ve 15'i | GitHub'ın sunucusu | Instagram anahtarını yeniler. |
 
-**Panel:** Repodaki `STATUS.md` dosyası. Hangi bölüm hangi durumda, YouTube ve Instagram linkleri, hatalar orada. GitHub telefon uygulamasından da açılır. Ayrıntısı en altta.
+**Panel:** Repodaki `STATUS.md` dosyası. Hangi bölüm hangi durumda, Instagram linkleri, hatalar orada. GitHub telefon uygulamasından da açılır. Ayrıntısı en altta.
 
-### Kurulum boyunca toplayacağın 9 değer
+### Kurulum boyunca toplayacağın 6 değer
 
 Bunların hepsi GitHub'a **secret** (gizli değer) olarak girilecek. Nasıl girileceği hemen aşağıda.
 
@@ -22,7 +22,6 @@ Bunların hepsi GitHub'a **secret** (gizli değer) olarak girilecek. Nasıl giri
 |---|---|---|
 | `ELEVENLABS_API_KEY` | ElevenLabs | 3 |
 | `ELEVENLABS_VOICE_ID` | ElevenLabs | 3 |
-| `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Google + Mac'teki script | 4 |
 | `IG_ACCESS_TOKEN`, `IG_USER_ID` | Meta geliştirici paneli | 5 |
 | `GH_PAT` | GitHub | 6 |
 | `CLAUDE_CODE_OAUTH_TOKEN` | Mac'teki komut | 7 |
@@ -100,38 +99,9 @@ Runner, GitHub'ın gece işini senin Mac'ine göndermesini sağlayan küçük bi
 
 ---
 
-## 4. YouTube
+## 4. (YouTube kaldırıldı)
 
-Google, YouTube'a otomatik yükleme için bir "uygulama" kaydı istiyor. Bu kayıt senin hesabında, sadece sen kullanıyorsun.
-
-**4a. Proje ve API**
-1. **console.cloud.google.com**'a YouTube kanalının bağlı olduğu Gmail ile gir. Şartları kabul et.
-2. Sol üstteki proje seçiciye tıkla (Google Cloud logosunun yanında) → **New Project** → ad: `minik-yuvalar` → **Create**. Bildirim gelince **Select Project**.
-3. Üstteki arama kutusuna **YouTube Data API v3** yaz → sonuca tıkla → mavi **Enable**.
-
-**4b. İzin ekranı (OAuth consent)**
-4. Arama kutusuna **OAuth consent screen** yaz → aç. "Google Auth Platform" sayfası gelir → **Get started**.
-5. **App Information**: App name `Minik Yuvalar`, User support email: kendi Gmail'in → **Next**.
-6. **Audience**: **External** → **Next**.
-7. **Contact Information**: Gmail'in → **Next** → şartları işaretle → **Continue** → **Create**.
-8. Sol menüde **Audience** → **Publishing status** altında **Publish app** → **Confirm**. Durum **In production** olmalı.
-   > Bu önemli: "Testing" durumunda kalırsa izin 7 günde bir düşer ve yüklemeler durur.
-
-**4c. Anahtar dosyası**
-9. Sol menüde **Clients** → **+ Create client**.
-10. **Application type**: **Desktop app** · Name: `minik-mac` → **Create**.
-11. Açılan pencerede **Download JSON**. İnen dosyanın adını `client_secret.json` yap ve 1. adımdaki `minik-yuvalar-main` klasörüne koy.
-
-**4d. İzni ver ve 3 değeri al**
-12. Terminal'de:
-    ```bash
-    cd ~/Downloads/minik-yuvalar-main && ~/minik-env/bin/python pipeline/youtube_auth.py client_secret.json
-    ```
-13. Tarayıcı açılır → kanalın bağlı olduğu hesabı seç → "Google hasn't verified this app" uyarısı çıkar → **Advanced** → **Go to Minik Yuvalar (unsafe)** → izinlerde **Continue**. (Uygulama senin; uyarı Google'ın incelemesinden geçmediği için çıkıyor.)
-14. Terminal'e 3 satır yazılır. Her birini GitHub'a secret olarak ekle: **`YT_CLIENT_ID`**, **`YT_CLIENT_SECRET`**, **`YT_REFRESH_TOKEN`**.
-15. `client_secret.json` dosyasını sil.
-
-✔ **Bitti sayılır:** 3 YouTube secret'ı listede.
+YouTube'a yükleme artık yok, bu adımı atla. Sadece Instagram.
 
 ---
 
@@ -208,14 +178,7 @@ Tarayıcı açılır → Claude hesabınla giriş → onay. Terminale `sk-ant-oa
 2. Birkaç saniye sonra listede sarı dönen bir satır çıkar; tıklayıp ilerlemeyi izleyebilirsin. 10–20 dakika sürer.
 3. Bitince satır yeşil ✔ olur. Sağ taraftaki **Releases**'ta `ep-001-civciv` görünür.
 
-**8b. YouTube'a gizli yükleme**
-4. **Actions** → **publish** → **Run workflow**:
-   - episode: `001-civciv`
-   - only: `youtube`
-   - privacy: `private`
-5. Bitince YouTube Studio → İçerik'te video **Gizli** olarak görünür. Başlık, açıklama ve kapak doğru mu kontrol et.
-
-**8c. Instagram:** Instagram'da gizli paylaşım yok, test gerçek bir paylaşım olur. Bunu ilk yeni bölümle birlikte yapacağız.
+**8b. Instagram:** Instagram'da gizli paylaşım yok, test gerçek bir paylaşım olur. Bunu ilk yeni bölümle birlikte yapacağız.
 
 Kırmızı ✖ çıkan bir adım olursa satıra tıkla, kırmızı adımın ekran görüntüsünü bana at.
 
@@ -225,7 +188,7 @@ Kırmızı ✖ çıkan bir adım olursa satıra tıkla, kırmızı adımın ekra
 
 **Panel:** Repo ana sayfasında **STATUS.md** dosyası. Her üretim ve yayından sonra kendiliğinden güncellenir. Gösterdikleri:
 - Genel durum: çalışıyor ya da duraklatıldı, kaç bölüm yayında, kaç gün yedek var
-- Her bölüm: hayvan, durum (planlandı, hazır, yayında, hata), YouTube linki, Instagram linki, yayın saati, varsa hata notu
+- Her bölüm: hayvan, durum (planlandı, hazır, yayında, hata), Instagram linki, yayın saati, varsa hata notu
 
 Telefonda: GitHub uygulaması → repo → STATUS.md.
 

@@ -1,28 +1,7 @@
-"""One publish slot: posts the oldest ready episode to YouTube and Instagram.
-Usage: python pipeline/publish.py [--episode ID] [--only youtube|instagram] [--privacy public|private|unlisted]"""
+"""One publish slot: posts the oldest ready episode to Instagram. [CHANGED] YouTube removed.
+Usage: python pipeline/publish.py [--episode ID]"""
 import argparse, json, os, sys, time, subprocess, requests
 from common import cfg, episodes, save, sh, commit_push
-
-def youtube_upload(e, path, privacy):
-    from google.oauth2.credentials import Credentials
-    from googleapiclient.discovery import build
-    from googleapiclient.http import MediaFileUpload
-    c = cfg()['youtube']
-    creds = Credentials(None, refresh_token=os.environ['YT_REFRESH_TOKEN'], client_id=os.environ['YT_CLIENT_ID'],
-                        client_secret=os.environ['YT_CLIENT_SECRET'], token_uri='https://oauth2.googleapis.com/token')
-    yt = build('youtube', 'v3', credentials=creds, cache_discovery=False)
-    m = e['youtube']
-    body = {'snippet': {'title': m['title'][:100], 'description': m['description'][:4900], 'tags': m.get('tags', [])[:30],
-                        'categoryId': m.get('category_id', c['category_id']), 'defaultLanguage': c['default_language'], 'defaultAudioLanguage': c['default_language']},
-            'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': c['made_for_kids'], 'containsSyntheticMedia': False}}
-    req = yt.videos().insert(part='snippet,status', body=body, media_body=MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype='video/mp4'))
-    resp = None
-    while resp is None: _, resp = req.next_chunk()
-    vid = resp['id']; print('youtube:', vid, resp['status'].get('privacyStatus'))
-    if os.path.exists(path.replace('video.mp4', 'cover.png')):
-        try: yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(path.replace('video.mp4', 'cover.png'))).execute()
-        except Exception as ex: print('thumbnail skipped:', ex)
-    return vid
 
 def instagram_publish(e, path):
     """Instagram fetches the video from a public URL: the file is put on a release of the public media repo, then removed."""
@@ -51,7 +30,7 @@ def instagram_publish(e, path):
         subprocess.run(['gh', 'release', 'delete', tag, '-R', media_repo, '-y', '--cleanup-tag'], env=env)
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--episode'); ap.add_argument('--only'); ap.add_argument('--privacy', default='public')
+    ap = argparse.ArgumentParser(); ap.add_argument('--episode')
     a = ap.parse_args()
     if cfg().get('paused') and not a.episode: print('paused'); return
     eps = episodes()
@@ -61,13 +40,10 @@ def main():
     e = cand[0]; work = f"/tmp/pub-{e['id']}"; os.makedirs(work, exist_ok=True)
     sh('gh', 'release', 'download', e['release'], '-D', work, '--clobber')
     path = f'{work}/video.mp4'; errors = []
-    if a.only in (None, 'youtube') and not e.get('youtube_id'):
-        try: e['youtube_id'] = youtube_upload(e, path, a.privacy)
-        except Exception as ex: errors.append(f'youtube: {ex}')
-    if a.only in (None, 'instagram') and not e.get('instagram_id'):
+    if not e.get('instagram_id'):
         try: e['instagram_id'] = instagram_publish(e, path)
         except Exception as ex: errors.append(f'instagram: {ex}')
-    if e.get('youtube_id') and e.get('instagram_id') and not e.get('test_only'):
+    if e.get('instagram_id') and not e.get('test_only'):
         e['status'] = 'published'; e['published_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     if errors: e['error'] = '; '.join(errors)[:500]
     save(e); commit_push(f"publish {e['id']}")
