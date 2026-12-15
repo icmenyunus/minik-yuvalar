@@ -6077,7 +6077,130 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-15",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[confident] Avel peteğin üstüne ıslak çamaşırı seriyo. Avel diyo ki: Kombi zaten yanıyo, çamaşır da bedava kuruyo…\n\n[annoyed] Olum mal mısın? [sarcastic] Bedava değil, çamaşırdaki suyu uçuran ısıyı sen ödüyosun.\n\n[serious] Bak şimdi, ıslak çamaşır peteğin ısısını odaya bırakmıyo. Sıcağı bez tutuyo, oda geç ısınıyo, kombi daha uzun çalışıyo.\n\n[curious] Üstelik çamaşırdaki su buhar olup havaya karışıyo. Suyu buharlaştırmak da ısı harcıyo, o ısı odadan gidiyo.\n\n[whispers] Nem artınca cam terliyo, köşelerde küf başlayabiliyo. [mysterious] Odayı ısıtırken evi de nemlendiriyosun.\n\nKural basit: Çamaşırı peteğin yanındaki ayrı bir askıya as. Peteğin önünü kapatma. Odayı günde birkaç kez kısaca havalandır.\n\n[excited] Peki sen çamaşırı nereye seriyosun? A: peteğin üstüne, B: ayrı askıya. [chuckles] Cevabını yoruma yaz, peteği kurutmalık yapan avellere at gitsin.",
+   "plan": {
+    "style": "cine",
+    "tempo": 1.2,
+    "hook": [
+     "PETEĞE ÇAMAŞIR",
+     "SERİYO MUSUN?"
+    ],
+    "hook_face": "smug",
+    "olum": {
+     "flash": false,
+     "hold": 2.0
+    },
+    "cover": {
+     "theme": "orange",
+     "l1": "PETEĞE ÇAMAŞIR",
+     "l2": "SERİYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO"
+    },
+    "sets": {},
+    "facts": [
+     {
+      "chips": []
+     },
+     {
+      "chips": []
+     },
+     {
+      "chips": []
+     }
+    ],
+    "clips": [
+     [
+      "petek_hook",
+      3.0,
+      "Petek üstüne serilmiş ıslak çamaşır, sisli petrol mavisi oda, turuncu ısı — yavaş push"
+     ],
+     [
+      "petek_kombi_yanik",
+      2.5,
+      "Duvar kombisi alevi yanıyo, sıcak turuncu vurgu — yan kayma"
+     ],
+     [
+      "petek_olum",
+      2.0,
+      "Çamaşırla kapanmış petek, büyük OLUM MAL MISIN?! yazısı — vertigo"
+     ],
+     [
+      "petek_bedava_levha",
+      2.5,
+      "Sahnede 3D levha: BEDAVA? üstü çizili — pull"
+     ],
+     [
+      "petek_isi_tutuyo",
+      3.0,
+      "Petek ile çamaşır arası, ısı ışınları bezde sıkışıyo — kamera peteğe odaklı"
+     ],
+     [
+      "petek_oda_soguk",
+      2.5,
+      "Oda hâlâ lacivert, termometre yavaş yükseliyo — geniş açı"
+     ],
+     [
+      "petek_kombi_uzun",
+      2.5,
+      "Kombi alevi uzun süre yanıyo, saat dönüyo — push"
+     ],
+     [
+      "petek_buhar",
+      3.0,
+      "Çamaşırdan yükselen buhar bulutu havaya karışıyo — tilt yukarı"
+     ],
+     [
+      "petek_isi_gidiyo",
+      3.0,
+      "Turuncu ısı parçacıkları buharla birlikte tavana kaçıyo — tilt"
+     ],
+     [
+      "petek_cam_kosesi",
+      3.0,
+      "Terleyen pencere camı, damlalar — focus"
+     ],
+     [
+      "petek_kuf_kose",
+      2.5,
+      "Tavan köşesinde küf lekesi yayılıyo — close"
+     ],
+     [
+      "petek_askı",
+      4.0,
+      "Petekten ayrı askıda çamaşır, açık peteğin önü, pencere aralık — pull, sıcak ışık"
+     ],
+     [
+      "petek_ab_secim",
+      5.0,
+      "A/B seçim kartı: A petek üstü, B ayrı askı, 00:05 geri sayım — sabit kamera"
+     ]
+    ],
+    "cuts": [
+     "smash",
+     "whip",
+     "cut",
+     "iris",
+     "cut",
+     "whip",
+     "cut"
+    ],
+    "acts": []
+   },
+   "post": {
+    "ig_desc": "\"Peteğin üstünde çamaşır kurutmak bedava\" 🧺\nPeteği kurutmalık yapan annene gönder 👇\n\nÇamaşır peteğin ısısını odaya vermeyi azaltabilir, kombi de daha uzun çalışabilir. Üstelik çamaşırdaki suyu buharlaştırmak da ısı harcıyo, yani bedava değil.\n\nPeteğin üstünde çamaşır kurutmak faturayı artırır mı diye soruyosan: genelde evet, ısıyı tutuyo ve evi nemlendiriyo. Nem artınca cam terleyebilir, köşelerde küf başlayabilir.\n\nÇamaşırı peteğin yanındaki ayrı askıya as, peteğin önünü kapatma, odayı kısa süre havalandır. Peteği kurutmalık yapan o avele at gitsin. 👇",
+    "ig_tags": "#avel #petek #kombi #camasir #faturatasarrufu",
+    "yt_title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı? 🧺 #shorts",
+    "yt_desc": "Peteğin üstüne çamaşır sermek ısının odaya yayılmasını zorlaştırabilir ve kombinin daha uzun çalışmasına yol açabilir. Çamaşırdaki suyun buharlaşması ısı harcar ve ortam nemini artırır; bu da cam terlemesine ve küfe zemin hazırlayabilir.\n\nÇamaşırı peteğin yanında ayrı bir askıya asmak, peteğin önünü kapatmamak ve odayı kısa süreli havalandırmak genel olarak daha doğru. Takip et, peteği kurutmalık yapan arkadaşına gönder.\n\n#petek #kombi #kış #shorts",
+    "yt_tags": "petek üstünde çamaşır kurutmak, çamaşır kurutma, kombi faturası, petek, kış tasarrufu, evde nem, küf, ısınma, avel, shorts",
+    "yt_hashtags": "#avel #shorts #petek #kombi #camasir #kis #tasarruf",
+    "tt_desc": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı? Isıyı tutuyo, evi nemlendiriyo; çamaşırı ayrı askıya as.",
+    "tt_tags": "#petek #kombi #camasir #faturatasarrufu #kis",
+    "notes": "Sabit yorum: Doğru cevap B, ayrı askı. Peteğin üstü ısıyı tutuyo, nemi artırıyo; çamaşırı peteğin yanına as, peteğin önünü kapatma, odayı kısa süre havalandır."
+   },
+   "updated": "2026-12-15T15:04:58"
   },
   {
    "id": "av-1215150415-57",
