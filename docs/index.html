@@ -33,6 +33,10 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
+const BUILD = '2026-12-15b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
+  const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
+}).catch(() => {});
 let TOKEN = localStorage.getItem('gh_pat') || '', DB = null, SHA = null, TAB = localStorage.getItem('tab') || 'minik';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms); }
