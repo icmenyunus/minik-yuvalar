@@ -6065,6 +6065,19 @@
    "audioName": "ElevenLabs · Alp",
    "outDir": "/Users/yunusicmen/Downloads/MinikYuvalar_14_Mantis",
    "where": "mac"
+  },
+  {
+   "id": "av-1215151945-56",
+   "channel": "avel",
+   "no": 43,
+   "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
+   "category": "Ev / Kış",
+   "topicId": "avel-v02",
+   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-15",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -8753,8 +8766,9 @@
    "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
    "category": "Ev / Kış",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
+   "videoId": "av-1215151945-56"
   },
   {
    "id": "avel-v03",
