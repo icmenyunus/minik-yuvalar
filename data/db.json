@@ -1958,7 +1958,7 @@
       "at": "kreatin",
       "do": "hold",
       "prop": true,
-      "dur": 2.0,
+      "dur": 2,
       "face": "neutral"
      },
      {
@@ -1986,7 +1986,7 @@
       "p": 5,
       "at": "suç",
       "do": "shrug",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 6,
@@ -2498,7 +2498,7 @@
       "ice": true,
       "water": true
      },
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -2546,7 +2546,7 @@
       "prop": {
        "name": "snowflake",
        "args": {},
-       "scale": 1.0
+       "scale": 1
       },
       "chips": [
        [
@@ -2635,7 +2635,7 @@
       "p": 1,
       "at": "diyo",
       "do": "thumbs_up",
-      "dur": 3.0,
+      "dur": 3,
       "face": "smug"
      },
      {
@@ -2649,7 +2649,7 @@
       "p": 5,
       "at": "bir",
       "do": "facepalm",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 5,
@@ -2711,7 +2711,7 @@
     "hook_prop": {
      "name": "house",
      "args": {},
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -2817,7 +2817,7 @@
       "p": 1,
       "at": "avel",
       "do": "explain",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug",
       "prop": false
      },
@@ -2825,7 +2825,7 @@
       "p": 1,
       "at": "titreyerek",
       "do": "scared",
-      "dur": 2.0,
+      "dur": 2,
       "face": "scared",
       "prop": false
      },
@@ -3051,7 +3051,7 @@
       "focus": "towers",
       "to": "gate",
       "zoom": [
-       1.0,
+       1,
        1.45
       ],
       "mood": "night",
@@ -3437,7 +3437,7 @@
          "focus": "avel",
          "to": "avel",
          "zoom": [
-          2.0,
+          2,
           2.1
          ]
         }
@@ -3478,7 +3478,7 @@
       "p": 1,
       "at": "avel",
       "do": "sleep",
-      "dur": 1.0
+      "dur": 1
      },
      {
       "p": 1,
@@ -3515,7 +3515,7 @@
       "p": 1,
       "at": "diyo",
       "do": "relief",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 4,
@@ -3527,7 +3527,7 @@
       "p": 4,
       "at": "ağrın",
       "do": "back_pain",
-      "dur": 3.0
+      "dur": 3
      },
      {
       "p": 5,
@@ -3631,7 +3631,7 @@
       "at": "ağrın",
       "text": "AH!",
       "side": -1,
-      "dur": 1.0
+      "dur": 1
      },
      {
       "p": 5,
@@ -3858,7 +3858,7 @@
          "to": "avel",
          "zoom": [
           1.9,
-          2.0
+          2
          ]
         }
        ],
@@ -4165,7 +4165,7 @@
       "p": 1,
       "at": "sarıyer'de",
       "do": "watch_tv",
-      "dur": 4.0
+      "dur": 4
      },
      {
       "p": 1,
@@ -4210,7 +4210,7 @@
       "p": 3,
       "at": "jandarma",
       "do": "look_side",
-      "dur": 3.0
+      "dur": 3
      },
      {
       "p": 3,
@@ -4249,7 +4249,7 @@
       "p": 6,
       "at": "aslan",
       "do": "arms_cross",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug"
      },
      {
@@ -4401,7 +4401,7 @@
          "focus": "avel",
          "to": "avel",
          "zoom": [
-          2.0,
+          2,
           2.15
          ]
         }
@@ -4482,7 +4482,7 @@
        "screen": {
         "type": "clip",
         "name": "tesla_reality",
-        "start": 1.0,
+        "start": 1,
         "kmh": 50
        },
        "shots": [
@@ -4514,7 +4514,7 @@
           "screen": {
            "type": "clip",
            "name": "tesla_reality",
-           "start": 0.0,
+           "start": 0,
            "speed": 0.9,
            "kmh": 50
           }
@@ -4526,7 +4526,7 @@
        "type": "timeline",
        "title": "FSD v15 · REALITY VIEW",
        "at": "bu",
-       "blur": 0.0,
+       "blur": 0,
        "steps": [
         [
          "eskiden",
@@ -4579,7 +4579,7 @@
           "to": "avel",
           "zoom": [
            1.9,
-           2.0
+           2
           ]
          }
         ]
@@ -4653,7 +4653,7 @@
       "p": 1,
       "at": "abi",
       "do": "point_up",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 1,
@@ -4665,7 +4665,7 @@
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 4,
@@ -4718,7 +4718,7 @@
     "cover": {
      "style": "clip",
      "clip": "tesla_reality",
-     "t": 2.0,
+     "t": 2,
      "l1": "TESLA'YI",
      "l2": "KİM ÇEKİYO?",
      "tag": "TEPEDE DRONE YOK!",
@@ -4780,7 +4780,7 @@
       "x"
      ],
      "flash": false,
-     "hold": 2.0
+     "hold": 2
     },
     "sets": {
      "hook": {
@@ -4816,12 +4816,12 @@
       "avel_x": 520,
       "shots": [
        [
-        2.0,
+        2,
         {
          "screen": {
           "type": "clip",
           "name": "kis_morning",
-          "start": 2.0
+          "start": 2
          }
         }
        ]
@@ -4837,7 +4837,7 @@
       "screen": {
        "type": "clip",
        "name": "kis_morning",
-       "start": 1.0
+       "start": 1
       }
      }
     },
@@ -5040,7 +5040,7 @@
       "x"
      ],
      "flash": false,
-     "hold": 2.0
+     "hold": 2
     },
     "sets": {
      "hook": {
@@ -5067,12 +5067,12 @@
       },
       "shots": [
        [
-        2.0,
+        2,
         {
          "screen": {
           "type": "clip",
           "name": "dip_mail",
-          "start": 4.0
+          "start": 4
          }
         }
        ]
@@ -5088,7 +5088,7 @@
       "screen": {
        "type": "clip",
        "name": "dip_mail",
-       "start": 3.0
+       "start": 3
       }
      }
     },
@@ -5262,7 +5262,7 @@
      "AÇSAN NE OLUR?"
     ],
     "olum": {
-     "hold": 2.0,
+     "hold": 2,
      "flash": false
     },
     "sets": {
@@ -5437,7 +5437,7 @@
      ],
      [
       "ucak_locked",
-      4.0,
+      4,
       "mandal kıpırdamıyor, AÇILMAZ damgası"
      ],
      [
@@ -5447,12 +5447,12 @@
      ],
      [
       "ucak_force",
-      3.0,
+      3,
       "KUVVET 10.0 TON göstergesi"
      ],
      [
       "ucak_climb24",
-      3.0,
+      3,
       "şehir üstünde tırmanan uçak"
      ],
      [
@@ -5467,12 +5467,12 @@
      ],
      [
       "ucak_phones",
-      4.0,
+      4,
       "telefonlar delikten uçuyor"
      ],
      [
       "ucak_empty",
-      4.0,
+      4,
       "deliğin yanındaki iki boş koltuk"
      ],
      [
@@ -5504,7 +5504,7 @@
     "cover": {
      "style": "clip",
      "clip": "ucak_window",
-     "t": 2.0,
+     "t": 2,
      "l1": "UÇAKTA PENCEREYİ",
      "l2": "AÇSAN NE OLUR?",
      "top": "BÖLÜM 1",
@@ -5550,7 +5550,7 @@
      "DOLU MU DURMALI?"
     ],
     "olum": {
-     "hold": 2.0,
+     "hold": 2,
      "flash": false
     },
     "sets": {
@@ -5734,7 +5734,7 @@
     "cover": {
      "style": "clip",
      "clip": "depo_reserve",
-     "t": 2.0,
+     "t": 2,
      "l1": "KIŞIN DEPO",
      "l2": "DOLU MU DURMALI?",
      "tag": "BABAN HAKLI MI?",
@@ -6120,7 +6120,7 @@
          "to": "avel",
          "zoom": [
           1.8,
-          2.0
+          2
          ]
         }
        ],
@@ -6186,7 +6186,7 @@
          "to": "window",
          "zoom": [
           1.8,
-          2.0
+          2
          ]
         }
        ]
@@ -6376,7 +6376,7 @@
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0,
+      "dur": 2,
       "face": "closed",
       "prop": false
      },
@@ -6624,7 +6624,7 @@
       "focus": "towers",
       "to": "gate",
       "zoom": [
-       1.0,
+       1,
        1.45
       ],
       "mood": "night",
@@ -8169,7 +8169,7 @@
       "at": "kreatin",
       "do": "hold",
       "prop": true,
-      "dur": 2.0,
+      "dur": 2,
       "face": "neutral"
      },
      {
@@ -8197,7 +8197,7 @@
       "p": 5,
       "at": "suç",
       "do": "shrug",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 6,
@@ -8680,7 +8680,7 @@
       "ice": true,
       "water": true
      },
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -8728,7 +8728,7 @@
       "prop": {
        "name": "snowflake",
        "args": {},
-       "scale": 1.0
+       "scale": 1
       },
       "chips": [
        [
@@ -8817,7 +8817,7 @@
       "p": 1,
       "at": "diyo",
       "do": "thumbs_up",
-      "dur": 3.0,
+      "dur": 3,
       "face": "smug"
      },
      {
@@ -8831,7 +8831,7 @@
       "p": 5,
       "at": "bir",
       "do": "facepalm",
-      "dur": 2.0
+      "dur": 2
      },
      {
       "p": 5,
@@ -8886,7 +8886,7 @@
     "hook_prop": {
      "name": "house",
      "args": {},
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -9031,7 +9031,7 @@
       "p": 1,
       "at": "avel",
       "do": "explain",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug",
       "prop": false
      },
@@ -9039,7 +9039,7 @@
       "p": 1,
       "at": "titreyerek",
       "do": "scared",
-      "dur": 2.0,
+      "dur": 2,
       "face": "scared",
       "prop": false
      },
