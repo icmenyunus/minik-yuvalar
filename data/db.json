@@ -6473,7 +6473,7 @@
    "category": "Araba / Kış",
    "topicId": "avel-v03",
    "notes": "Kime gönderilir: Sokakta arabası olan herkese",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-16",
    "time": "10:15",
@@ -6864,9 +6864,10 @@
     "tt_desc": "Kışın arabayı çalıştırmadan önce kaputa vurmak gerekir mi? Kediler soğukta motor bölmesine sığınabilir; kaputa vurup kornaya kısa basmak birkaç saniye sürer.",
     "tt_tags": "#araba #kış #kedi #arababakım"
    },
-   "updated": "2026-12-15T19:33:48",
+   "updated": "2026-12-15T19:33:51",
    "release": "v-av-1215192501-57",
-   "caption": "\"Araba çalışıyo, kaputa vurmaya ne gerek var?\" 🚗\nSokakta arabası olan herkese gönder 👇\n\nKışın soğuktan kaçan kediler bazen sıcak kalan motor bölmesine ya da tekerleğin üstüne giriyo. Kaput kapalı olduğu için sen görmüyosun.\n\nKışın arabayı çalıştırmadan önce kaputa vurmak ve kornaya kısa basmak gerekir mi? Evet, birkaç saniyeni alır ve çoğu zaman kedi kendi çıkıyo.\n\nKural basit: kaputa vur, kornaya bas, tekerleklerin çevresine bak. Sokağa park eden o avele at gitsin. 👇\n\n#avel #araba #kış #kedi #arababakım"
+   "caption": "\"Araba çalışıyo, kaputa vurmaya ne gerek var?\" 🚗\nSokakta arabası olan herkese gönder 👇\n\nKışın soğuktan kaçan kediler bazen sıcak kalan motor bölmesine ya da tekerleğin üstüne giriyo. Kaput kapalı olduğu için sen görmüyosun.\n\nKışın arabayı çalıştırmadan önce kaputa vurmak ve kornaya kısa basmak gerekir mi? Evet, birkaç saniyeni alır ve çoğu zaman kedi kendi çıkıyo.\n\nKural basit: kaputa vur, kornaya bas, tekerleklerin çevresine bak. Sokağa park eden o avele at gitsin. 👇\n\n#avel #araba #kış #kedi #arababakım",
+   "issue": 5
   },
   {
    "id": "av-1215192501-58",
