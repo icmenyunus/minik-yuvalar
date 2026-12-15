@@ -45,7 +45,7 @@ Bu video Mac'siz, bulutta üretiliyo: 3D klip YOK. Şu kuralları YOK SAY: "3D'Y
 - METİN YAPISI bölümündeki 7 paragraf düzeni geçerli (P1 "Avel diyo ki:", P2 "Olum mal mısın?", P3 "Bak şimdi,", P6 "Kural basit:", P7 "… avellere at gitsin."). A/B sorusu YOK.
 - Avel videoda VAR ve her cümlede bir şey yapar: hook, olum, rule ve final set'lerinde "avel": "center"; acts ve gerektiğinde bubbles yaz (AVEL ANİMASYONU ve AKIŞ MODU kuralları).
 - SAHNE KÜTÜPHANESİ'ndeki 2D mekanları (loc) kullan; konuyla ilgili mekanı seç (ev/ısınma → living, bedroom, kitchen; araba → parking, street; spor → gym). Her cümle ayrı çekim ("then"/"shots").
-- olum: Avel'in bulunduğu set, plan.olum.chip ve plan.olum.bottom yaz (ör. chip ["FATURA ARTAR", "red", "x"], bottom ["kelime", "KISA AÇIKLAMA", "amber"]).
+- olum set'i SADECE {"loc": ..., "mood": "alarm", "avel": "center"} olsun (cam/focus YAZMA, kamera Avel'e kendisi yaklaşır); plan.olum.chip ve plan.olum.bottom yaz (ör. chip ["FATURA ARTAR", "red", "x"], bottom ["kelime", "KISA AÇIKLAMA", "amber"]).
 - facts: üç gerçek sahnesi; en az ikisi resimli kart (card) kullansın, kart konuyu gösterir (fatura/ödeme → doc, oran/sayı → stat, aşamalar → timeline, uyarı → alert …; listede olmayan kart türü UYDURMA). Diğerinde big + chips.
 - plan.rule (2–3 madde) ve plan.end (3 satır) yaz. Örnek akış: boyun/bel çıtlatma ve HGS videoları (Kasım 2026).
 """
@@ -56,6 +56,11 @@ def build_avel(v, d):
     if not v.get("script") or not v.get("plan") or v["plan"].get("style") == "cine" or v["plan"].get("clips"):
         res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http, T.PROPS, notes=v.get("notes", ""))
         v.update(res); C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
+    # [FIX] "olum" beat: Avel centred and fully in frame (engine default dolly-zoom on Avel), not a camera aimed at some prop
+    om = (v["plan"].get("sets") or {}).get("olum")
+    if isinstance(om, dict) and "screen" not in om:
+        om = {k: x for k, x in om.items() if k not in ("cam", "focus", "to", "zoom", "then", "shots")}
+        om.update(avel="center", avel_x=540); v["plan"]["sets"]["olum"] = om
     AI.tts(v["script"], DB["settings"]["voices"]["avel"], DB["settings"]["tts"], os.path.join(d, "ses.mp3"))
     T.build(v["plan"], v["script"], os.path.join(d, "ses.mp3"), d, no=v.get("no"), log=print)
     post = v.get("post") or {}
