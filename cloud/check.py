@@ -28,12 +28,16 @@ def eleven():
 
 def ig(ch):
     def f():
-        tok = os.environ.get("IG_" + ch.upper() + "_TOKEN") or ""
+        tok = (os.environ.get("IG_" + ch.upper() + "_TOKEN") or "").strip()
         if not tok: raise RuntimeError(f"IG_{ch.upper()}_TOKEN secret yok")
-        me = get(f"https://graph.instagram.com/v23.0/me?fields=user_id,username&access_token={tok}")
+        sys.path.insert(0, os.path.join(C.ROOT, "studio")); import igpost, urllib.parse
         want = C.load()["settings"]["ig"][ch]
-        if str(me.get("user_id")) != want: raise RuntimeError(f"anahtar başka hesabın: @{me.get('username')}")
-        return "@" + me.get("username", "")
+        kind = "Facebook türü (EAA…)" if tok.startswith("EAA") else ("Instagram türü (IG…)" if tok.startswith("IG") else "bilinmeyen tür")
+        try:   # [CHANGED] same endpoint the sender uses; Instagram's own error message is shown (never the token)
+            me = igpost._req(f"https://graph.instagram.com/v23.0/{want}?" + urllib.parse.urlencode({"fields": "username", "access_token": tok}))
+        except RuntimeError as e:
+            raise RuntimeError(f"{e} · anahtar {kind}, {len(tok)} karakter")
+        return "@" + me.get("username", "") + f" · anahtar {kind}"
     return f
 
 def engines():
@@ -50,7 +54,7 @@ def engines():
     return f"Avel motoru ({len(template.PROPS)} obje) + Minik 2D motoru kare çizdi"
 
 def tools():
-    for t in ("ffmpeg", "claude", "gh"): subprocess.run([t, "--version"], capture_output=True, check=True)
+    for cmd in (["ffmpeg", "-version"], ["claude", "--version"], ["gh", "--version"]): subprocess.run(cmd, capture_output=True, check=True)   # [FIX] ffmpeg uses -version
     return "ffmpeg, claude, gh"
 
 def github():

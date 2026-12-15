@@ -5,7 +5,7 @@ import cloudlib as C   # [FIX] studio/engine has its own common.py
 sys.path.insert(0, os.path.join(C.ROOT, "studio"))
 import igpost
 
-TOKENS = {"minik": os.environ.get("IG_MINIK_TOKEN", ""), "avel": os.environ.get("IG_AVEL_TOKEN", "")}
+TOKENS = {"minik": os.environ.get("IG_MINIK_TOKEN", "").strip(), "avel": os.environ.get("IG_AVEL_TOKEN", "").strip()}   # [FIX] pasted secrets may end with a newline
 
 def main(force=None):
     C.sh("git", "pull", "-q", "--rebase", check=False)
