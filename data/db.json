@@ -6065,51 +6065,6 @@
    "audioName": "ElevenLabs · Alp",
    "outDir": "/Users/yunusicmen/Downloads/MinikYuvalar_14_Mantis",
    "where": "mac"
-  },
-  {
-   "id": "av-1215150110-56",
-   "channel": "avel",
-   "no": 43,
-   "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
-   "category": "Ev / Kış",
-   "topicId": "avel-v02",
-   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
-   "status": "hata",
-   "where": "cloud",
-   "date": "2026-12-15",
-   "time": "18:15",
-   "error": " build_avel\n    res = writer.write(v[\"title\"], v.get(\"category\", \"\"), \"\", {\"webSearch\": True, \"claudeModel\": \"\"}, AI.claude_http, T.PROPS, notes=v.get(\"notes\", \"\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/writer.py\", line 307, in write\n    {\"x-api-key\": settings[\"anthropicKey\"], \"anthropic-version\": \"2023-06-01\", \"content-type\": \"application/json\"}, body)\n                  ~~~~~~~~^^^^^^^^^^^^^^^^\nKeyError: 'anthropicKey'\n",
-   "updated": "2026-12-15T15:01:14"
-  },
-  {
-   "id": "av-1215150110-57",
-   "channel": "avel",
-   "no": 44,
-   "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
-   "category": "Araba / Kış",
-   "topicId": "avel-v03",
-   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
-   "status": "hata",
-   "where": "cloud",
-   "date": "2026-12-16",
-   "time": "12:30",
-   "error": " build_avel\n    res = writer.write(v[\"title\"], v.get(\"category\", \"\"), \"\", {\"webSearch\": True, \"claudeModel\": \"\"}, AI.claude_http, T.PROPS, notes=v.get(\"notes\", \"\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/writer.py\", line 307, in write\n    {\"x-api-key\": settings[\"anthropicKey\"], \"anthropic-version\": \"2023-06-01\", \"content-type\": \"application/json\"}, body)\n                  ~~~~~~~~^^^^^^^^^^^^^^^^\nKeyError: 'anthropicKey'\n",
-   "updated": "2026-12-15T15:01:17"
-  },
-  {
-   "id": "av-1215150110-58",
-   "channel": "avel",
-   "no": 45,
-   "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
-   "category": "Vücut / Bakım",
-   "topicId": "avel-v04",
-   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "status": "hata",
-   "where": "cloud",
-   "date": "2026-12-16",
-   "time": "18:15",
-   "error": " build_avel\n    res = writer.write(v[\"title\"], v.get(\"category\", \"\"), \"\", {\"webSearch\": True, \"claudeModel\": \"\"}, AI.claude_http, T.PROPS, notes=v.get(\"notes\", \"\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/writer.py\", line 307, in write\n    {\"x-api-key\": settings[\"anthropicKey\"], \"anthropic-version\": \"2023-06-01\", \"content-type\": \"application/json\"}, body)\n                  ~~~~~~~~^^^^^^^^^^^^^^^^\nKeyError: 'anthropicKey'\n",
-   "updated": "2026-12-15T15:01:21"
   }
  ],
  "topics": [
@@ -8798,9 +8753,8 @@
    "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
    "category": "Ev / Kış",
    "platform": "İkisi",
-   "status": "secildi",
-   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
-   "videoId": "av-1215150110-56"
+   "status": "bekliyor",
+   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene"
   },
   {
    "id": "avel-v03",
@@ -8809,9 +8763,8 @@
    "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "secildi",
-   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
-   "videoId": "av-1215150110-57"
+   "status": "bekliyor",
+   "notes": "Kime gönderilir: Sokakta arabası olan herkese"
   },
   {
    "id": "avel-v04",
@@ -8820,9 +8773,8 @@
    "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "secildi",
-   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "videoId": "av-1215150110-58"
+   "status": "bekliyor",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine"
   },
   {
    "id": "avel-v05",

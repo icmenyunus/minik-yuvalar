@@ -11,7 +11,7 @@ def build(v, d, settings, AI):
         db = C.load()
         nxt = next((t["title"] for t in sorted(db["topics"], key=lambda t: float(t.get("order") if t.get("order") is not None else 1e9))   # [FIX] some orders were stored as text
                     if t.get("channel") == "minik" and t.get("status") == "bekliyor"), "")
-        res = writer_minik.write(v["title"], v.get("category", ""), v.get("notes", ""), nxt, {"webSearch": True, "claudeModel": ""}, AI.claude_http)
+        res = writer_minik.write(v["title"], v.get("category", ""), v.get("notes", ""), nxt, {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http)
         v.update(script=res["script"], post=res.get("post"), cover=res.get("cover"), scene=res.get("scene"))
         C.update(v["id"], script=v["script"], post=v.get("post"), cover=v.get("cover"), scene=v.get("scene"))
     voice = os.path.join(d, "ses.mp3")

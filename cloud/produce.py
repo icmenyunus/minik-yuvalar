@@ -38,7 +38,7 @@ def new_video(db, ch, topic, when):
 def build_avel(v, d):
     import writer, template as T
     if not v.get("script") or not v.get("plan"):
-        res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": ""}, AI.claude_http, T.PROPS, notes=v.get("notes", ""))
+        res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http, T.PROPS, notes=v.get("notes", ""))
         v.update(res); C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
     AI.tts(v["script"], DB["settings"]["voices"]["avel"], DB["settings"]["tts"], os.path.join(d, "ses.mp3"))
     T.build(v["plan"], v["script"], os.path.join(d, "ses.mp3"), d, no=v.get("no"), log=print)
@@ -67,6 +67,15 @@ def produce(vid):
     C.update(vid, status="plan", issue=n, date=str(when.date()), time=when.strftime("%H:%M"))
     print("hazır:", vid, when)
 
+def release(vid, err):
+    """[CHANGED] a failed automatic video gives its topic back (first in line again) instead of piling up as 'hata'"""
+    C.sh("git", "pull", "-q", "--rebase", check=False); db = C.load()
+    v = next((x for x in db["videos"] if x["id"] == vid), None)
+    if v is None: return
+    t = next((x for x in db["topics"] if x["id"] == v.get("topicId")), None)
+    if t: t["status"] = "bekliyor"; t.pop("videoId", None); t["lastError"] = err[-300:]
+    db["videos"].remove(v); C.save(db); C.commit(f"{vid}: hata, konu geri alındı")
+
 if __name__ == "__main__":
     import ai as AI
     C.sh("git", "pull", "-q", "--rebase", check=False)
@@ -89,5 +98,5 @@ if __name__ == "__main__":
         try: produce(vid)
         except Exception:
             traceback.print_exc(); failed += 1
-            C.update(vid, status="hata", error=traceback.format_exc()[-600:])
+            release(vid, traceback.format_exc()[-600:])
     sys.exit(1 if failed else 0)
