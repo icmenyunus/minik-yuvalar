@@ -9153,7 +9153,7 @@
   {
    "id": "avel-v03",
    "channel": "avel",
-   "order": 1,
+   "order": 0,
    "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -9163,7 +9163,7 @@
   {
    "id": "avel-v04",
    "channel": "avel",
-   "order": 0,
+   "order": 1,
    "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
