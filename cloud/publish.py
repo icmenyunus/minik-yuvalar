@@ -25,7 +25,7 @@ def main(force=None):
             d = os.path.join(C.ROOT, "_work", v["id"]); os.makedirs(d, exist_ok=True)
             C.download(v["release"], "video.mp4", d)
             res = igpost.publish(db["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""), log=print)
-            C.update(v["id"], status="yayin", igId=res.get("id"), igUrl=res.get("permalink"), postedAt=C.now().strftime("%Y-%m-%d %H:%M"))
+            C.update(v["id"], status="yayin", igId=res.get("id"), igUrl=res.get("permalink"), postedAt=C.now().strftime("%Y-%m-%d %H:%M"), error="")   # [FIX] clear an earlier failed try
             if v.get("issue"): C.comment_close(v["issue"], f"✅ Paylaşıldı: {res.get('permalink') or ''}")
         except Exception:
             traceback.print_exc()        # [CHANGED] shown on the panel; no red run every 15 min while Instagram is down
