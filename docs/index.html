@@ -107,9 +107,20 @@ function loginView() {
    <ol><li>github.com → Settings → Developer settings → Fine-grained tokens → Generate new token</li>
    <li>Repository access: <b>Only select repositories → minik-yuvalar</b></li>
    <li>Permissions: <b>Contents</b>, <b>Actions</b>, <b>Issues</b> → Read and write</li></ol>
-   <div class="row"><input class="grow" id="pat" type="password" placeholder="github_pat_…"><button class="pri" onclick="login()">Gir</button></div></div>`;
+   <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank">→ Anahtar oluşturma sayfasını aç</a></p>
+   <div class="row"><input class="grow" id="pat" type="password" placeholder="github_pat_…"><button class="pri" onclick="login()">Gir</button></div>
+   <p id="err" style="color:var(--bad)"></p></div>`;
 }
-async function login() { TOKEN = $('#pat').value.trim(); localStorage.setItem('gh_pat', TOKEN); try { await refresh(); } catch (e) { toast('Anahtar çalışmadı: ' + e.message, 5000); logout(); } }
+async function login() {
+  TOKEN = $('#pat').value.trim(); if (!TOKEN) return;
+  localStorage.setItem('gh_pat', TOKEN);
+  try { await refresh(); }
+  catch (e) {   // [CHANGED] keep the reason on screen
+    const m = String(e.message); logout();
+    $('#err').textContent = m.startsWith('401') ? 'Anahtar geçersiz ya da süresi dolmuş (401).' : m.startsWith('403') || m.startsWith('404')
+      ? 'Anahtarın bu repoya izni yok (' + m.slice(0, 3) + '): Repository access → minik-yuvalar ve Contents: Read and write seçili olmalı.' : 'Hata: ' + m;
+  }
+}
 function logout() { localStorage.removeItem('gh_pat'); TOKEN = ''; render(); }
 async function refresh() { await load(); render(); }
 function tab(c) { TAB = c; localStorage.setItem('tab', c); render(); }
