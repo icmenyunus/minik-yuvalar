@@ -6476,7 +6476,395 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-16",
-   "time": "10:15"
+   "time": "10:15",
+   "script": "[confident] Avel soğuk sabah arabaya biniyo, direkt kontağı çeviriyo. Avel diyo ki: [sarcastic] \"Araba çalışıyo, kaputa vurmaya ne gerek var?\"…\n\n[annoyed] Olum mal mısın? [serious] Kaputun altında üşümüş bir kedi olabilir, motoru çalıştırınca ona zarar verirsin.\n\nBak şimdi, [curious] kışın soğuktan kaçan kediler motor bölmesine ya da tekerleğin üstüne girebiliyo. Kimse de görmüyo.\n\n[whispers] Gece park ettiysen motor bir süre sıcak kalır, orası rüzgardan da korunaklı. [dramatic] Sen göremiyosun çünkü kaput kapalı.\n\n[mysterious] Kaputa vurunca ya da kornaya kısa basınca kedi çoğu zaman kendi çıkıyo. [chuckles] Bu sana sadece birkaç saniyeye mal olur.\n\nKural basit: kaputa iki üç kez vur. Kornaya kısa bas. Tekerleklerin çevresine bak. [confident] Sonra çalıştır.\n\n[excited] Sokağa park eden diğer avellere at gitsin.",
+   "plan": {
+    "style": "flow",
+    "hook": [
+     "KAPUTA VURMADAN",
+     "ÇALIŞTIRIYO MUSUN?"
+    ],
+    "hook_prop": {
+     "name": "car3d",
+     "args": {
+      "model": "sedan_red",
+      "view": "q_front"
+     },
+     "scale": 1.0
+    },
+    "hook_face": "smug",
+    "hook_chip": [
+     "kontağı",
+     "SABAH ACELESİ"
+    ],
+    "olum": {
+     "chip": [
+      "KEDİ OLABİLİR",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "motoru",
+      "ÇALIŞMADAN ÖNCE BAK",
+      "amber"
+     ]
+    },
+    "sets": {
+     "hook": {
+      "loc": "parking",
+      "cam": "push",
+      "focus": "car",
+      "mood": "night",
+      "fx": [
+       "breath"
+      ],
+      "avel": "left",
+      "then": [
+       [
+        "kontağı",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          1.8,
+          2.0
+         ]
+        }
+       ],
+       [
+        "diyo",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          2.2,
+          2.6
+         ]
+        }
+       ]
+      ]
+     },
+     "olum": {
+      "loc": "parking",
+      "mood": "alarm",
+      "avel": "center",
+      "fx": []
+     },
+     "rule": {
+      "loc": "parking",
+      "cam": "travel",
+      "focus": "car",
+      "to": "avel",
+      "zoom": [
+       1.5,
+       1.7
+      ],
+      "mood": "day",
+      "avel": "center",
+      "then": [
+       [
+        "kornaya",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          2.0,
+          2.3
+         ]
+        }
+       ],
+       [
+        "tekerleklerin",
+        {
+         "focus": "car",
+         "to": "car",
+         "zoom": [
+          1.3,
+          1.5
+         ]
+        }
+       ]
+      ],
+      "fx": []
+     },
+     "final": {
+      "loc": "parking",
+      "cam": "pull",
+      "focus": "avel",
+      "mood": "day",
+      "avel": "center",
+      "fx": []
+     }
+    },
+    "facts": [
+     {
+      "set": {
+       "loc": "parking",
+       "cam": "travel",
+       "focus": "lamp",
+       "to": "car",
+       "zoom": [
+        1.3,
+        1.5
+       ],
+       "mood": "night",
+       "avel": false,
+       "fx": []
+      },
+      "card": {
+       "type": "timeline",
+       "title": "SOĞUK GECE",
+       "steps": [
+        [
+         "soğuktan",
+         "SOĞUKTAN KAÇAR",
+         "KEDİ SIĞINIR",
+         "amber"
+        ],
+        [
+         "motor",
+         "MOTOR BÖLMESİ",
+         "SICAK KALIR",
+         "amber"
+        ],
+        [
+         "tekerleğin",
+         "TEKERLEK ÜSTÜ",
+         "GİZLİ KÖŞE",
+         "dark"
+        ]
+       ]
+      },
+      "chips": []
+     },
+     {
+      "set": {
+       "loc": "parking",
+       "cam": "push",
+       "focus": "car",
+       "mood": "night",
+       "avel": false,
+       "fx": []
+      },
+      "big": [
+       "kaput",
+       "KAPUT KAPALI"
+      ],
+      "chips": [
+       [
+        "gece",
+        "GECE PARK",
+        "dark"
+       ],
+       [
+        "rüzgardan",
+        "RÜZGARDAN KORUNAKLI",
+        "amber"
+       ],
+       [
+        "göremiyosun",
+        "İÇİ GÖRÜNMÜYO",
+        "red",
+        "x"
+       ]
+      ]
+     },
+     {
+      "set": {
+       "loc": "street",
+       "cam": "travel",
+       "focus": "road",
+       "to": "cafe",
+       "zoom": [
+        1.3,
+        1.5
+       ],
+       "mood": "day",
+       "avel": false,
+       "fx": []
+      },
+      "card": {
+       "type": "timeline",
+       "title": "ÇALIŞTIRMADAN ÖNCE",
+       "steps": [
+        [
+         "kaputa",
+         "KAPUTA VUR",
+         "KEDİ DUYAR",
+         "green"
+        ],
+        [
+         "kornaya",
+         "KORNAYA BAS",
+         "ÇOĞU ZAMAN ÇIKAR",
+         "green"
+        ],
+        [
+         "saniye",
+         "BİRKAÇ SANİYE",
+         "KAYIP YOK",
+         "green"
+        ]
+       ]
+      },
+      "chips": []
+     }
+    ],
+    "rule": [
+     [
+      "kaputa",
+      "1) KAPUTA VUR"
+     ],
+     [
+      "kornaya",
+      "2) KORNAYA BAS"
+     ],
+     [
+      "tekerleklerin",
+      "3) TEKERLEĞE BAK"
+     ]
+    ],
+    "end": [
+     "SOKAĞA PARK EDEN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "KAPUTA VURMADAN",
+     "l2": "ÇALIŞTIRIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "car3d",
+      "args": {
+       "model": "sedan_red",
+       "view": "q_front"
+      }
+     },
+     "focus": [
+      0.5,
+      0.35
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "walk",
+      "dur": 1.5,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "kontağı",
+      "do": "drive",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "kaputa",
+      "do": "no_no",
+      "dur": 2.2,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.5,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "zarar",
+      "do": "oops",
+      "dur": 2.0,
+      "face": "scared",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kaputa",
+      "do": "point_up",
+      "dur": 1.8,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kornaya",
+      "do": "point_right",
+      "dur": 1.8,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "tekerleklerin",
+      "do": "squat",
+      "dur": 2.0,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "çalıştır",
+      "do": "thumbs_up",
+      "dur": 1.6,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "sokağa",
+      "do": "arms_cross",
+      "dur": 1.6,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "bubbles": [
+     {
+      "p": 1,
+      "at": "çalışıyo",
+      "n": 1,
+      "text": "VRMM!",
+      "side": -1,
+      "dur": 0.9
+     },
+     {
+      "p": 6,
+      "at": "vur",
+      "n": 1,
+      "text": "TAK TAK!",
+      "side": 1,
+      "dur": 0.9
+     },
+     {
+      "p": 6,
+      "at": "kornaya",
+      "n": 1,
+      "text": "BİİP!",
+      "side": -1,
+      "dur": 0.8
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Araba çalışıyo, kaputa vurmaya ne gerek var?\" 🚗\nSokakta arabası olan herkese gönder 👇\n\nKışın soğuktan kaçan kediler bazen sıcak kalan motor bölmesine ya da tekerleğin üstüne giriyo. Kaput kapalı olduğu için sen görmüyosun.\n\nKışın arabayı çalıştırmadan önce kaputa vurmak ve kornaya kısa basmak gerekir mi? Evet, birkaç saniyeni alır ve çoğu zaman kedi kendi çıkıyo.\n\nKural basit: kaputa vur, kornaya bas, tekerleklerin çevresine bak. Sokağa park eden o avele at gitsin. 👇",
+    "ig_tags": "#avel #araba #kış #kedi #arababakım",
+    "yt_title": "Kışın arabayı çalıştırmadan önce kaputa vurmak gerekir mi? 🐈🚗 #shorts",
+    "yt_desc": "Soğuk havalarda kediler sıcak kalan motor bölmesine ya da tekerleğin üstüne sığınabilir. Arabayı çalıştırmadan önce kaputa vurmak ve kornaya kısa basmak, hayvanın çıkmasına fırsat verir.\n\nSokakta park eden herkes için basit bir alışkanlık: kaputa birkaç kez vur, kornaya kısa bas, tekerleklerin çevresine bak. Takip et, sokakta arabası olan arkadaşına gönder.\n\n#avel #araba #kış #kedi",
+    "yt_tags": "kışın araba çalıştırma, kaputa vurmak, kedi motor bölmesi, kışın araba bakımı, araba kedi, soğukta araba, sokakta park, araba ipuçları, shorts",
+    "yt_hashtags": "#avel #shorts #araba #kış #kedi #arababakım",
+    "tt_desc": "Kışın arabayı çalıştırmadan önce kaputa vurmak gerekir mi? Kediler soğukta motor bölmesine sığınabilir; kaputa vurup kornaya kısa basmak birkaç saniye sürer.",
+    "tt_tags": "#araba #kış #kedi #arababakım"
+   },
+   "updated": "2026-12-15T19:25:56"
   },
   {
    "id": "av-1215192501-58",
