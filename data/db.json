@@ -6065,6 +6065,45 @@
    "audioName": "ElevenLabs · Alp",
    "outDir": "/Users/yunusicmen/Downloads/MinikYuvalar_14_Mantis",
    "where": "mac"
+  },
+  {
+   "id": "av-1215150415-56",
+   "channel": "avel",
+   "no": 43,
+   "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
+   "category": "Ev / Kış",
+   "topicId": "avel-v02",
+   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-15",
+   "time": "18:15"
+  },
+  {
+   "id": "av-1215150415-57",
+   "channel": "avel",
+   "no": 44,
+   "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
+   "category": "Araba / Kış",
+   "topicId": "avel-v03",
+   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-16",
+   "time": "12:30"
+  },
+  {
+   "id": "av-1215150415-58",
+   "channel": "avel",
+   "no": 45,
+   "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v04",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-16",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -8753,8 +8792,9 @@
    "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
    "category": "Ev / Kış",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
+   "videoId": "av-1215150415-56"
   },
   {
    "id": "avel-v03",
@@ -8763,8 +8803,9 @@
    "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Sokakta arabası olan herkese"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
+   "videoId": "av-1215150415-57"
   },
   {
    "id": "avel-v04",
@@ -8773,8 +8814,9 @@
    "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
+   "videoId": "av-1215150415-58"
   },
   {
    "id": "avel-v05",
