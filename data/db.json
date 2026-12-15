@@ -6074,7 +6074,7 @@
    "category": "Ev / Kış",
    "topicId": "avel-v02",
    "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-15",
    "time": "18:15",
@@ -6200,9 +6200,10 @@
     "tt_tags": "#petek #kombi #camasir #faturatasarrufu #kis",
     "notes": "Sabit yorum: Doğru cevap B, ayrı askı. Peteğin üstü ısıyı tutuyo, nemi artırıyo; çamaşırı peteğin yanına as, peteğin önünü kapatma, odayı kısa süre havalandır."
    },
-   "updated": "2026-12-15T15:07:19",
+   "updated": "2026-12-15T15:07:21",
    "release": "v-av-1215150415-56",
-   "caption": "\"Peteğin üstünde çamaşır kurutmak bedava\" 🧺\nPeteği kurutmalık yapan annene gönder 👇\n\nÇamaşır peteğin ısısını odaya vermeyi azaltabilir, kombi de daha uzun çalışabilir. Üstelik çamaşırdaki suyu buharlaştırmak da ısı harcıyo, yani bedava değil.\n\nPeteğin üstünde çamaşır kurutmak faturayı artırır mı diye soruyosan: genelde evet, ısıyı tutuyo ve evi nemlendiriyo. Nem artınca cam terleyebilir, köşelerde küf başlayabilir.\n\nÇamaşırı peteğin yanındaki ayrı askıya as, peteğin önünü kapatma, odayı kısa süre havalandır. Peteği kurutmalık yapan o avele at gitsin. 👇\n\n#avel #petek #kombi #camasir #faturatasarrufu"
+   "caption": "\"Peteğin üstünde çamaşır kurutmak bedava\" 🧺\nPeteği kurutmalık yapan annene gönder 👇\n\nÇamaşır peteğin ısısını odaya vermeyi azaltabilir, kombi de daha uzun çalışabilir. Üstelik çamaşırdaki suyu buharlaştırmak da ısı harcıyo, yani bedava değil.\n\nPeteğin üstünde çamaşır kurutmak faturayı artırır mı diye soruyosan: genelde evet, ısıyı tutuyo ve evi nemlendiriyo. Nem artınca cam terleyebilir, köşelerde küf başlayabilir.\n\nÇamaşırı peteğin yanındaki ayrı askıya as, peteğin önünü kapatma, odayı kısa süre havalandır. Peteği kurutmalık yapan o avele at gitsin. 👇\n\n#avel #petek #kombi #camasir #faturatasarrufu",
+   "issue": 1
   },
   {
    "id": "av-1215150415-57",
