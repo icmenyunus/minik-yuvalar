@@ -28,8 +28,8 @@ def main(force=None):
             C.update(v["id"], status="yayin", igId=res.get("id"), igUrl=res.get("permalink"), postedAt=C.now().strftime("%Y-%m-%d %H:%M"))
             if v.get("issue"): C.comment_close(v["issue"], f"✅ Paylaşıldı: {res.get('permalink') or ''}")
         except Exception:
-            traceback.print_exc(); bad += 1
-            C.update(v["id"], error="Instagram: " + traceback.format_exc()[-400:])
+            traceback.print_exc()        # [CHANGED] shown on the panel; no red run every 15 min while Instagram is down
+            C.update(v["id"], error="Instagram: " + traceback.format_exc().strip().splitlines()[-1][-300:])
     sys.exit(1 if bad else 0)
 
 if __name__ == "__main__":
