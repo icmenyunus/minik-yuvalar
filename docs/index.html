@@ -85,7 +85,7 @@ function render() {
   const ch = TAB, S = DB.settings, vs = DB.videos.filter(v => v.channel === ch);
   const up = vs.filter(v => ['plan', 'uretiliyor', 'hata', 'durdu', 'kacti'].includes(v.status)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const done = vs.filter(v => v.status === 'yayin').sort((a, b) => (b.postedAt || b.date || '').localeCompare(a.postedAt || a.date || '')).slice(0, 8);
-  const tops = DB.topics.filter(t => t.channel === ch && t.status === 'bekliyor').sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+  const tops = DB.topics.filter(t => t.channel === ch && t.status === 'bekliyor').sort((a, b) => Number(a.order ?? 1e9) - Number(b.order ?? 1e9));
   $('#app').innerHTML = `<div class="tabs"><button class="${ch === 'minik' ? 'on' : ''}" onclick="tab('minik')">🐹 Minik Yuvalar</button><button class="${ch === 'avel' ? 'on' : ''}" onclick="tab('avel')">😤 Avel Gibi</button></div>
    <div class="card"><div class="row"><div class="grow"><div class="t">Otomatik üretim</div><div class="mut">Günlük paylaşım saatleri · bildirimden sonra ${S.reviewMinutes} dk bekler</div></div>
     <button class="${S.paused[ch] ? 'red' : 'on'}" onclick="togglePause()">${S.paused[ch] ? '⏸ Durdu' : '▶ Açık'}</button></div>
@@ -132,7 +132,7 @@ function addTopic() {
 }
 const delTopic = id => confirm('Konu silinsin mi?') && edit(db => { db.topics = db.topics.filter(t => t.id !== id); }, 'konu sil');
 function move(id, d) {
-  edit(db => { const L = db.topics.filter(t => t.channel === TAB && t.status === 'bekliyor').sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+  edit(db => { const L = db.topics.filter(t => t.channel === TAB && t.status === 'bekliyor').sort((a, b) => Number(a.order ?? 1e9) - Number(b.order ?? 1e9));
     const i = L.findIndex(t => t.id === id), j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; L.forEach((t, k) => t.order = k); }, 'sıra');
 }
 (TOKEN ? refresh() : Promise.resolve(render())).catch(e => { toast(e.message, 5000); });

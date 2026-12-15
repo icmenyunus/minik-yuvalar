@@ -20,7 +20,7 @@ def slots_ahead(db, ch):
     return out
 
 def next_topic(db, ch):
-    tops = sorted([t for t in db["topics"] if t.get("channel") == ch and t.get("status") == "bekliyor"], key=lambda t: t.get("order", 1e9))
+    tops = sorted([t for t in db["topics"] if t.get("channel") == ch and t.get("status") == "bekliyor"], key=lambda t: float(t.get("order") if t.get("order") is not None else 1e9))   # [FIX] some orders were stored as text
     return tops[0] if tops else None
 
 def new_video(db, ch, topic, when):
