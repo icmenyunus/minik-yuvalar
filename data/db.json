@@ -6397,7 +6397,149 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-16",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[confident] Avel dişini fırçalıyo, musluğu açıp ağzını bol suyla çalkalıyo. Avel diyo ki: [sarcastic] Köpük kalırsa pis kalır, ben çalkalamadan durmam…\n\n[annoyed] Olum mal mısın? [sighs] Florlu macunu sürüp hemen suyla yıkayıp gönderiyosun.\n\nBak şimdi, [serious] macundaki flor dişin yüzeyinde kalıp onu çürüğe karşı korumaya çalışıyo. Bol suyla çalkalayınca bu florun önemli kısmını ağzından atıyosun.\n\n[curious] Doğrusu şu: fazla köpüğü tükür, bitti. Ağzında kalan ince macun tabakası işini yapsın. Tadı farklı gelebilir, alışırsın.\n\n[whispers] Önemli olan sadece fırçalamak değil, sonrasında ne yaptığın da. [mysterious] Birçok diş hekimi de aynı şeyi söylüyo: tükür, çalkalama.\n\nKural basit: köpüğü tükür. Bol suyla çalkalama. Hemen sonra bir şey yeme.\n\n[excited] Gargarayı fırçadan sonra ne zaman kullanırsın? A: hemen, B: başka saatte. [chuckles] Cevabını yoruma yaz, bol suyla çalkalayan avellere at gitsin.",
+   "plan": {
+    "style": "cine",
+    "tempo": 1.2,
+    "hook": [
+     "DİŞİ FIRÇALAYIP",
+     "BOL SU MU?"
+    ],
+    "hook_face": "smug",
+    "olum": {
+     "flash": false,
+     "hold": 2.0
+    },
+    "sets": {},
+    "facts": [
+     {
+      "chips": []
+     },
+     {
+      "chips": []
+     },
+     {
+      "chips": []
+     }
+    ],
+    "cuts": [
+     "smash",
+     "whip",
+     "cut",
+     "iris",
+     "cut",
+     "whip"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "DİŞİ FIRÇALAYIP",
+     "l2": "ÇALKALIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO"
+    },
+    "clips": [
+     [
+      "dis_hook",
+      3.5,
+      "banyo, lavabo üstünden, fırça ağızdan çıkıyo, köpük — yavaş ilerleme"
+     ],
+     [
+      "dis_hook_musluk",
+      2.5,
+      "musluk açılıyo, su akıyo — yakın çekim"
+     ],
+     [
+      "dis_hook_kopuk",
+      3.0,
+      "lavaboda köpüklü su dönüyo — yukarıdan, süzülerek"
+     ],
+     [
+      "dis_olum",
+      2.0,
+      "dev dönen su girdabı, floru sürükleyip götürüyo, üstte OLUM MAL MISIN?! — sert yaklaşma"
+     ],
+     [
+      "dis_olum_flor",
+      2.5,
+      "diş yüzeyinden turuncu flor parçacıkları akıp gidiyo — yan kamera"
+     ],
+     [
+      "dis_p3",
+      3.0,
+      "büyütülmüş diş, üstünde turuncu flor tabakası parlıyo — yavaş yaklaşma"
+     ],
+     [
+      "dis_p3_flor",
+      3.0,
+      "flor tabakası çürük bakterisini geri püskürtüyo — makro"
+     ],
+     [
+      "dis_p3_su",
+      3.5,
+      "bol su dalgası dişten florun çoğunu yıkıyo — geniş açı"
+     ],
+     [
+      "dis_p4",
+      2.5,
+      "ağızdan tükürme, köpük lavaboya düşüyo — yan açı"
+     ],
+     [
+      "dis_p4_tukur",
+      2.5,
+      "lavabo gideri, köpük azalıyo — tepeden"
+     ],
+     [
+      "dis_p4_tabaka",
+      3.5,
+      "dişte ince macun filmi turuncu ışıkla kalıyo — yavaş geri çekilme"
+     ],
+     [
+      "dis_p5",
+      3.0,
+      "diş fırçası ve saat bir arada, soluk lacivert dünya — tilt"
+     ],
+     [
+      "dis_p5_hekim",
+      3.0,
+      "diş hekimi koltuğu, levhada TÜKÜR, ÇALKALAMA — odaklanma"
+     ],
+     [
+      "dis_kural",
+      2.5,
+      "levha: köpüğü tükür — push"
+     ],
+     [
+      "dis_kural_su",
+      2.5,
+      "üstü çizili su damlası levhası — kısa çekim"
+     ],
+     [
+      "dis_kural_saat",
+      2.5,
+      "duvar saati ve boş tabak, hemen yeme uyarısı — pull"
+     ],
+     [
+      "dis_ab",
+      6.0,
+      "A/B seçim kartı: gargara A hemen, B başka saatte, 00:05 geri sayım"
+     ]
+    ],
+    "acts": []
+   },
+   "post": {
+    "ig_desc": "\"Dişi fırçalayınca ağzı bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nDiş macunundaki flor, dişin yüzeyinde kalıp onu çürüğe karşı korumaya yardım ediyo. Fırçadan sonra bol suyla çalkalayınca bu florun önemli kısmını ağzından atıyosun.\n\nBirçok diş hekimi şunu öneriyo: fazla köpüğü tükür, bol suyla çalkalama. Fırçadan sonra ağzı suyla çalkalamak yanlış mı diye merak edenler için kısa cevap bu.\n\nKişiye özel bir durum varsa diş hekimine sor.\n\nBol suyla çalkalayan o avele at gitsin. 👇",
+    "ig_tags": "#avel #dissagligi #disfircalama #florlumacun #agizbakimi",
+    "yt_title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı? 🪥 #shorts",
+    "yt_desc": "Diş fırçaladıktan sonra ağzı bol suyla çalkalamak yaygın bir alışkanlık. Ancak macundaki flor dişin yüzeyinde kalıp koruma sağladığı için, birçok diş hekimi fazla köpüğü tükürmeyi ve bol suyla çalkalamamayı öneriyo.\n\nBu videoda neden böyle önerildiğini ve fırçadan sonra nelere dikkat edilmesi gerektiğini kısaca anlattık. Kişiye özel durumlar için diş hekimine danış.\n\nTakip et, bol suyla çalkalayan arkadaşına gönder.\n\n#avel #dissagligi #florlumacun #shorts",
+    "yt_tags": "diş fırçalama, fırçadan sonra su, ağız çalkalama, florlu diş macunu, flor, diş sağlığı, ağız bakımı, diş macunu nasıl kullanılır, avel, shorts",
+    "yt_hashtags": "#avel #shorts #dissagligi #disfircalama #florlumacun #agizbakimi #dismacunu",
+    "tt_desc": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı? Köpüğü tükürüp bol suyla çalkalamamak, macundaki florun dişte kalmasına yardım ediyo.",
+    "tt_tags": "#dissagligi #disfircalama #florlumacun #agizbakimi",
+    "notes": "Sabit yorum: B. Gargara fırçadan hemen sonra değil, günün başka bir saatinde kullanılır; hemen kullanılırsa macundaki florun etkisi azalabilir. Kişiye özel durumlarda diş hekimine sorulmalı."
+   },
+   "updated": "2026-12-15T15:11:58"
   }
  ],
  "topics": [
