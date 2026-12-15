@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stüdyo · Minik Yuvalar + Avel Gibi</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="dark">
 <style>
 :root{--bg:#121110;--card:#1d1c19;--line:#33312c;--tx:#f1ede4;--mut:#a29c90;--acc:#f0b94a;--ok:#5ec27a;--bad:#e8605a;--blue:#6aa8f0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
@@ -11,7 +11,8 @@ header h1{font-size:17px;margin:0;flex:1}
 main{max-width:760px;margin:0 auto;padding:12px 12px 80px}
 .tabs{display:flex;gap:6px;margin:4px 0 12px}.tabs button{flex:1}
 button,select,input,textarea{font:inherit;color:inherit}
-button{background:#2a2824;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+a{color:#9cc3ff;text-decoration:none}a:hover{text-decoration:underline}a button,a button:hover{color:var(--tx);text-decoration:none}   /* [FIX] dark mode: no browser-blue links/buttons */
+button{background:#2a2824;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 button.on,button.pri{background:var(--acc);color:#1a1608;border-color:var(--acc);font-weight:600}
 button.red{border-color:var(--bad);color:var(--bad)}button.sm{padding:5px 9px;font-size:13px}
 input,select,textarea{background:#151412;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
