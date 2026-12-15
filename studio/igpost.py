@@ -34,14 +34,14 @@ def host(token):
     return "graph.facebook.com" if token.strip().startswith("EAA") else "graph.instagram.com"
 
 
-def publish(user_id, token, video_path, caption, log=lambda m: None):
+def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=None):
     """returns {"id","permalink"}"""
     token = token.strip(); G = host(token)
     size = __import__("os").path.getsize(video_path)
     log("Instagram: video hazırlanıyor…")
     c = _req(f"https://{G}/{V}/{user_id}/media",
-             urllib.parse.urlencode({"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
-                                     "access_token": token}).encode())
+             urllib.parse.urlencode(dict({"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
+                                          "access_token": token}, **({"cover_url": cover_url} if cover_url else {}))).encode())   # [CHANGED] our own cover
     cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{c['id']}"
     log("Instagram: video yükleniyor…")
     with open(video_path, "rb") as f:

@@ -7,6 +7,18 @@ import igpost
 
 TOKENS = {"minik": os.environ.get("IG_MINIK_TOKEN", "").strip(), "avel": os.environ.get("IG_AVEL_TOKEN", "").strip()}   # [FIX] pasted secrets may end with a newline
 
+def cover_url(v, d):
+    """[CHANGED] Instagram takes the Reel cover only as a public image URL: put a JPEG of the cover in covers/ and use its raw link"""
+    try:
+        C.download(v["release"], "kapak.png", d)
+        os.makedirs(os.path.join(C.ROOT, "covers"), exist_ok=True); rel = f"covers/{v['id']}.jpg"
+        C.sh("ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "kapak.png"), "-q:v", "3", os.path.join(C.ROOT, rel))
+        C.sh("git", "add", rel); C.sh("git", "-c", "user.name=minik-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", f"kapak {v['id']}")
+        C.sh("git", "pull", "-q", "--rebase"); C.sh("git", "push", "-q")
+        return f"https://raw.githubusercontent.com/{C.REPO}/main/{rel}"
+    except Exception:
+        traceback.print_exc(); return None          # no cover is better than no post
+
 def main(force=None):
     C.sh("git", "pull", "-q", "--rebase", check=False)
     db = C.load(); now = C.now(); bad = 0
@@ -24,7 +36,8 @@ def main(force=None):
         try:
             d = os.path.join(C.ROOT, "_work", v["id"]); os.makedirs(d, exist_ok=True)
             C.download(v["release"], "video.mp4", d)
-            res = igpost.publish(db["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""), log=print)
+            cover = cover_url(v, d)
+            res = igpost.publish(db["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""), log=print, cover_url=cover)
             C.update(v["id"], status="yayin", igId=res.get("id"), igUrl=res.get("permalink"), postedAt=C.now().strftime("%Y-%m-%d %H:%M"), error="")   # [FIX] clear an earlier failed try
             if v.get("issue"): C.comment_close(v["issue"], f"✅ Paylaşıldı: {res.get('permalink') or ''}")
         except Exception:
