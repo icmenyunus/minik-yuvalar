@@ -1,0 +1,36 @@
+"""Post due videos to Instagram (every 15 min). A video whose notification issue was closed is cancelled."""
+import os, sys, datetime, traceback
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C
+sys.path.insert(0, os.path.join(C.ROOT, "studio"))
+import igpost
+
+TOKENS = {"minik": os.environ.get("IG_MINIK_TOKEN", ""), "avel": os.environ.get("IG_AVEL_TOKEN", "")}
+
+def main(force=None):
+    C.sh("git", "pull", "-q", "--rebase", check=False)
+    db = C.load(); now = C.now(); bad = 0
+    for v in db["videos"]:
+        if v.get("where") != "cloud" or v.get("status") != "plan": continue
+        if force and v["id"] != force: continue
+        t = C.due(v)
+        if not force and (not t or t > now): continue
+        if not force and now - t > datetime.timedelta(hours=6):          # missed by far: leave it for the panel
+            C.update(v["id"], status="kacti"); continue
+        if v.get("issue") and C.issue_closed(v["issue"]):
+            C.update(v["id"], status="durdu"); continue
+        tok = TOKENS.get(v["channel"])
+        if not tok: print("token yok (secret eklenmemiş):", v["channel"]); continue
+        try:
+            d = os.path.join(C.ROOT, "_work", v["id"]); os.makedirs(d, exist_ok=True)
+            C.download(v["release"], "video.mp4", d)
+            res = igpost.publish(db["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""), log=print)
+            C.update(v["id"], status="yayin", igId=res.get("id"), igUrl=res.get("permalink"), postedAt=C.now().strftime("%Y-%m-%d %H:%M"))
+            if v.get("issue"): C.comment_close(v["issue"], f"✅ Paylaşıldı: {res.get('permalink') or ''}")
+        except Exception:
+            traceback.print_exc(); bad += 1
+            C.update(v["id"], error="Instagram: " + traceback.format_exc()[-400:])
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

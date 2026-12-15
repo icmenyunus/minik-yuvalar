@@ -13,3 +13,4 @@ node_modules/
 .venv/
 .DS_Store
 episodes/*/video_tmp.mp4
+_work/

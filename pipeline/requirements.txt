@@ -1,7 +1,0 @@
-requests
-pyyaml
-numpy
-scipy
-soundfile
-pillow
-cairocffi

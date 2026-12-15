@@ -1,2 +1,0 @@
-[curious] Civcivleri bir kutuya koydun, yanına bir kap su bıraktın. Her şey tamam gibi.
-(Bu bölümün sesi elle kaydedildi; src.mp3 + words.json repoda. Tam metin için words.json'a bak.)

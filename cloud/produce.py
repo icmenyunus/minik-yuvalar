@@ -1,0 +1,86 @@
+"""Fill the posting slots of the next hours with finished videos, Mac-free.
+python cloud/produce.py            → fill empty slots (scheduled run)
+python cloud/produce.py <videoId>  → (re)produce one video now (panel button)"""
+import os, sys, json, shutil, datetime, subprocess, traceback
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C
+STUDIO = os.path.join(C.ROOT, "studio"); sys.path.insert(0, STUDIO); sys.path.insert(0, os.path.join(STUDIO, "engine"))
+WORK = os.path.join(C.ROOT, "_work")
+
+def slots_ahead(db, ch):
+    """free (date, time) slots of a channel within the buffer window"""
+    st = db["settings"]; hrs = st.get("bufferHours", 30); now = C.now()
+    taken = {(v.get("date"), v.get("time")) for v in db["videos"] if v.get("channel") == ch and v.get("status") in ("plan", "uretiliyor", "yayin")}
+    out = []
+    for d in range(0, 3):
+        day = (now + datetime.timedelta(days=d)).date()
+        for hm in st["slots"][ch]:
+            t = datetime.datetime.strptime(f"{day} {hm}", "%Y-%m-%d %H:%M").replace(tzinfo=C.TZ)
+            if now < t <= now + datetime.timedelta(hours=hrs) and (str(day), hm) not in taken: out.append(t)
+    return out
+
+def next_topic(db, ch):
+    tops = sorted([t for t in db["topics"] if t.get("channel") == ch and t.get("status") == "bekliyor"], key=lambda t: t.get("order", 1e9))
+    return tops[0] if tops else None
+
+def new_video(db, ch, topic, when):
+    nos = [v.get("no") for v in db["videos"] if v.get("channel") == ch and isinstance(v.get("no"), (int, float))]
+    vid = ("mk-" if ch == "minik" else "av-") + C.now().strftime("%m%d%H%M%S")
+    v = dict(id=vid, channel=ch, no=int(max(nos or [0])) + 1, title=topic["title"], category=topic.get("category", ""), topicId=topic["id"],
+             notes=topic.get("notes", ""), status="uretiliyor", where="cloud", date=str(when.date()), time=when.strftime("%H:%M"))
+    db["videos"].append(v); topic["status"] = "secildi"; topic["videoId"] = vid
+    return v
+
+def build_avel(v, d):
+    import writer, template as T
+    if not v.get("script") or not v.get("plan"):
+        res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": ""}, AI.claude_http, T.PROPS, notes=v.get("notes", ""))
+        v.update(res); C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
+    AI.tts(v["script"], DB["settings"]["voices"]["avel"], DB["settings"]["tts"], os.path.join(d, "ses.mp3"))
+    T.build(v["plan"], v["script"], os.path.join(d, "ses.mp3"), d, no=v.get("no"), log=print)
+    post = v.get("post") or {}
+    return ((post.get("ig_desc") or "") + "\n\n" + (post.get("ig_tags") or "")).strip()
+
+def build_minik(v, d):
+    import minik_cloud                                  # 2D Minik Yuvalar (cloud)
+    return minik_cloud.build(v, d, DB["settings"], AI)
+
+def produce(vid):
+    global DB
+    DB = C.load(); v = next(x for x in DB["videos"] if x["id"] == vid)
+    d = os.path.join(WORK, vid); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    caption = (build_avel if v["channel"] == "avel" else build_minik)(v, d)
+    # smaller file for the upload (same look), cover from the engine
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "video.mp4"), "-c:v", "libx264", "-crf", "20", "-preset", "medium",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", os.path.join(d, "final.mp4")], check=True)
+    os.replace(os.path.join(d, "final.mp4"), os.path.join(d, "video.mp4"))
+    open(os.path.join(d, "aciklama.txt"), "w", encoding="utf-8").write(caption)
+    tag = f"v-{vid}"; C.upload(tag, f"{v['title']}", [os.path.join(d, f) for f in ("video.mp4", "kapak.png", "aciklama.txt") if os.path.exists(os.path.join(d, f))])
+    v = C.update(vid, release=tag, caption=caption)
+    review = int(C.load()["settings"].get("reviewMinutes", 120))
+    when = max(C.due(v) or C.now(), C.now() + datetime.timedelta(minutes=review))
+    n = C.notify(dict(v, release=tag), when)
+    C.update(vid, status="plan", issue=n, date=str(when.date()), time=when.strftime("%H:%M"))
+    print("hazır:", vid, when)
+
+if __name__ == "__main__":
+    import ai as AI
+    C.sh("git", "pull", "-q", "--rebase", check=False)
+    if len(sys.argv) > 1:
+        produce(sys.argv[1]); sys.exit()
+    db = C.load(); jobs = []
+    for ch in ("avel", "minik"):
+        if db["settings"].get("paused", {}).get(ch): continue
+        if ch == "minik" and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "minik_cloud.py")): continue
+        for when in slots_ahead(db, ch):
+            t = next_topic(db, ch)
+            if not t: print(ch, ": konu kalmadı"); break
+            jobs.append(new_video(db, ch, t, when)["id"])
+    C.save(db); C.commit("yeni videolar sıraya alındı")
+    failed = 0
+    for vid in jobs:
+        try: produce(vid)
+        except Exception:
+            traceback.print_exc(); failed += 1
+            C.update(vid, status="hata", error=traceback.format_exc()[-600:])
+    sys.exit(1 if failed else 0)

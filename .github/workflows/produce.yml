@@ -1,29 +1,35 @@
-name: produce
-# Nightly on the Mac (self-hosted runner, label minik-mac): voice -> render -> video -> checks -> release
+name: uret
+# Mac'siz üretim: metin (Claude) → ses (ElevenLabs) → video → kapak → GitHub release → telefona bildirim
 on:
   schedule:
-    - cron: '0 23 * * *'        # 02:00 Istanbul
+    - cron: '0 23 * * *'   # 02:00 İstanbul
+    - cron: '0 11 * * *'   # 14:00 İstanbul
   workflow_dispatch:
     inputs:
-      episode:
-        description: 'Only this episode id (e.g. 001-civciv); empty = fill the buffer'
+      video:
+        description: 'Sadece bu video id (boş = boş saatleri doldur)'
         required: false
 permissions:
   contents: write
-concurrency: { group: produce, cancel-in-progress: false }
+  issues: write
+concurrency: { group: uret, cancel-in-progress: false }
 jobs:
-  produce:
-    runs-on: [self-hosted, macOS, minik-mac]
-    timeout-minutes: 300
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-      - name: engine deps
-        run: cd engine && npm install --no-audit --no-fund --silent
-      - name: produce
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: araçlar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q pillow numpy certifi cairocffi
+          npm install -g --silent @anthropic-ai/claude-code
+          mkdir -p ~/.fonts && cp studio/minik2d/fonts/*.ttf ~/.fonts/ && fc-cache -f > /dev/null
+      - name: üret
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-        run: |
-          export PATH="$HOME/minik-env/bin:/opt/homebrew/bin:$PATH"
-          caffeinate -i python pipeline/produce.py ${{ inputs.episode }}
+        run: python cloud/produce.py ${{ inputs.video }}

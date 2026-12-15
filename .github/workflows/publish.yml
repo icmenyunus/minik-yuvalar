@@ -1,32 +1,28 @@
-name: publish
-# Twice a day on GitHub's servers: oldest ready episode -> Instagram
+name: paylas
+# Her 15 dakikada saati gelen videoyu Instagram'a gönderir. Bildirim kaydı kapatılan video gönderilmez.
 on:
   schedule:
-    - cron: '0 6 * * *'         # 09:00 Istanbul
-    - cron: '0 16 * * *'        # 19:00 Istanbul
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
-      episode: { description: 'Episode id (empty = oldest ready)', required: false }
+      video:
+        description: 'Bu videoyu şimdi paylaş (id)'
+        required: false
 permissions:
   contents: write
-concurrency: { group: publish, cancel-in-progress: false }
+  issues: write
+concurrency: { group: paylas, cancel-in-progress: false }
 jobs:
-  publish:
+  paylas:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q requests pyyaml
-      - name: publish
+      - name: paylaş
         env:
+          IG_MINIK_TOKEN: ${{ secrets.IG_MINIK_TOKEN }}
+          IG_AVEL_TOKEN: ${{ secrets.IG_AVEL_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          GH_PAT: ${{ secrets.GH_PAT }}
-          MEDIA_REPO: ${{ vars.MEDIA_REPO }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: |
-          ARGS=""
-          [ -n "${{ inputs.episode }}" ] && ARGS="$ARGS --episode ${{ inputs.episode }}"
-          python pipeline/publish.py $ARGS
+        run: python cloud/publish.py ${{ inputs.video }}

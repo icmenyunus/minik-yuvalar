@@ -1,16 +1,8 @@
-# Minik Yuvalar
+# Stüdyo — Minik Yuvalar + Avel Gibi (Mac'siz)
 
-Kodla çizilen 3D hayvan yuvası videolarını her gün otomatik üreten ve Instagram'a yükleyen sistem.
+- **Panel (telefondan):** https://icmenyunus.github.io/minik-yuvalar/ — konular, saatler, izle, şimdi paylaş / durdur.
+- **uret** iş akışı (günde 2 kez): boş paylaşım saatlerini doldurur → metin (Claude) → ses (ElevenLabs) → video → kapak → Release → GitHub bildirimi.
+- **paylas** iş akışı (15 dakikada bir): saati gelen videoyu Instagram'a gönderir. Bildirim kaydı kapatılan video gönderilmez.
+- Veri: `data/db.json`. Avel motoru: `studio/engine`. Minik Yuvalar 2D motoru: `studio/minik2d`.
 
-- **Kurulum:** [docs/KURULUM.md](docs/KURULUM.md)
-- **Panel:** [STATUS.md](STATUS.md) — hangi bölüm nerede yayında, hatalar
-- **Kontrol:** Actions → `kontrol` → Run workflow (duraklat, devam et, şimdi üret/yayınla, tamamen kapat)
-- **Mac'ten kaldırmak:** `bash setup/kaldir.sh`
-- **Bölümler:** `episodes/<id>/` — `episode.json` (durum, açıklamalar, Instagram açıklaması), `scene.html` (3D sahne), `timeline.py` (çekimler), `overlay.py` (yazılar), `audio.py` (efektler)
-- **Durumlar:** `planned` → (gece Mac'te üretilir) → `ready` → (09:00 / 19:00) → `published`; hata olursa `failed` ve `error` alanı
-
-```
-engine/      3D render (Chrome + three.js) ve video birleştirme
-pipeline/    ses (ElevenLabs), kontroller, üretim, yayın
-.github/     produce (Mac, 02:00) · publish (09:00, 19:00) · Instagram token yenileme
-```
+Gerekli secret'lar: `ELEVENLABS_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `IG_MINIK_TOKEN`, `IG_AVEL_TOKEN` (isteğe bağlı `GH_PAT`: Instagram anahtarını otomatik yenilemek için).

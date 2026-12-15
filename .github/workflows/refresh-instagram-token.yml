@@ -1,19 +1,28 @@
-name: refresh-instagram-token
-# Instagram long-lived tokens last 60 days; renew on the 1st and 15th of every month
+name: instagram-token
+# Instagram anahtarlarını ayda iki kez yeniler (GH_PAT secret varsa yenisini kaydeder, yoksa uyarı kaydı açar)
 on:
   schedule:
     - cron: '0 3 1,15 * *'
   workflow_dispatch:
+permissions:
+  issues: write
 jobs:
-  refresh:
+  yenile:
     runs-on: ubuntu-latest
     steps:
-      - name: refresh and store
+      - name: yenile
         env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+          HAS_PAT: ${{ secrets.GH_PAT != '' }}
+          IG_MINIK_TOKEN: ${{ secrets.IG_MINIK_TOKEN }}
+          IG_AVEL_TOKEN: ${{ secrets.IG_AVEL_TOKEN }}
         run: |
-          NEW=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_ACCESS_TOKEN" | python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])')
-          [ -n "$NEW" ] || { echo "refresh failed"; exit 1; }
-          gh secret set IG_ACCESS_TOKEN --body "$NEW" -R "${{ github.repository }}"
-          echo "token renewed"
+          for name in IG_MINIK_TOKEN IG_AVEL_TOKEN; do
+            tok="${!name}"; [ -n "$tok" ] || continue
+            NEW=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$tok" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("access_token",""))' || true)
+            if [ -n "$NEW" ] && [ "$HAS_PAT" = "true" ]; then
+              gh secret set "$name" --body "$NEW" -R "${{ github.repository }}" && echo "$name yenilendi"
+            else
+              gh issue create -R "${{ github.repository }}" -t "⚠️ $name yenilenemedi" -b "@${{ github.repository_owner }} Instagram anahtarı otomatik yenilenemedi. Meta'dan yeni anahtar alıp secret'ı güncelle." || true
+            fi
+          done

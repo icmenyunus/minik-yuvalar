@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stüdyo · Minik Yuvalar + Avel Gibi</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#121110;--card:#1d1c19;--line:#33312c;--tx:#f1ede4;--mut:#a29c90;--acc:#f0b94a;--ok:#5ec27a;--bad:#e8605a;--blue:#6aa8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#121110ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center}
+header h1{font-size:17px;margin:0;flex:1}
+main{max-width:760px;margin:0 auto;padding:12px 12px 80px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px}.tabs button{flex:1}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#2a2824;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on,button.pri{background:var(--acc);color:#1a1608;border-color:var(--acc);font-weight:600}
+button.red{border-color:var(--bad);color:var(--bad)}button.sm{padding:5px 9px;font-size:13px}
+input,select,textarea{background:#151412;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px}
+.t{font-weight:600}.mut{color:var(--mut);font-size:13px}
+.pill{font-size:12px;border-radius:99px;padding:2px 8px;border:1px solid var(--line);white-space:nowrap}
+.plan{color:var(--blue);border-color:var(--blue)}.yayin{color:var(--ok);border-color:var(--ok)}.hata,.durdu,.kacti{color:var(--bad);border-color:var(--bad)}.uretiliyor{color:var(--acc);border-color:var(--acc)}
+img.cov{width:64px;height:114px;object-fit:cover;border-radius:8px;background:#000}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:10px 14px;border-radius:12px;display:none;max-width:90vw}
+.login{max-width:440px;margin:40px auto}.login ol{padding-left:18px;color:var(--mut)}
+details summary{cursor:pointer;color:var(--mut)}
+pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;padding:8px;max-height:260px;overflow:auto}
+</style></head><body>
+<header><h1>🎬 Stüdyo</h1><span id="sync" class="mut"></span><button class="sm" onclick="refresh()">↻</button></header>
+<main id="app"></main><div id="toast"></div>
+<script>
+// Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
+const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
+let TOKEN = localStorage.getItem('gh_pat') || '', DB = null, SHA = null, TAB = localStorage.getItem('tab') || 'minik';
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms); }
+async function gh(path, opt = {}) {
+  const r = await fetch(path.startsWith('http') ? path : API + path, {...opt, headers: {Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', ...(opt.headers || {})}});
+  if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 160));
+  return r.status === 204 ? null : r.json();
+}
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; for (let i = 0; i < b.length; i += 8192) x += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(x); };
+async function load() {
+  const f = await gh('/contents/data/db.json?ref=main&t=' + Date.now());
+  SHA = f.sha; DB = JSON.parse(f.content ? b64d(f.content) : await (await fetch(f.download_url + '?t=' + Date.now())).text());
+}
+// değiştir → kaydet; arada bot kaydettiyse güncel dosyaya aynı değişikliği yeniden uygula
+async function edit(fn, msg) {
+  for (let i = 0; i < 4; i++) {
+    await load(); fn(DB);
+    try { const r = await gh('/contents/data/db.json', {method: 'PUT', body: JSON.stringify({message: 'panel: ' + msg, content: b64e(JSON.stringify(DB, null, 1)), sha: SHA, branch: 'main'})}); SHA = r.content.sha; render(); toast('Kaydedildi ✓'); return; }
+    catch (e) { if (!String(e).startsWith('409') && !String(e).startsWith('422')) throw e; }
+  }
+  toast('Kaydedilemedi, tekrar dene');
+}
+async function run(wf, video) {
+  await gh(`/actions/workflows/${wf}.yml/dispatches`, {method: 'POST', body: JSON.stringify({ref: 'main', inputs: video ? {video} : {}})});
+  toast(wf === 'produce' ? 'Üretim başladı (~20 dk), bitince bildirim gelir' : 'Paylaşım başladı (1–3 dk)', 4000);
+}
+const V = id => DB.videos.find(v => v.id === id), asset = (v, n) => `https://github.com/${REPO}/releases/download/${v.release}/${n}`;
+const ST = {plan: 'planlı', yayin: 'yayında', uretiliyor: 'üretiliyor', hata: 'hata', durdu: 'durduruldu', kacti: 'saati kaçtı', hazir: 'hazır', metin: 'metin', ses: 'ses'};
+function vcard(v) {
+  const cloud = v.where === 'cloud', can = cloud && v.status === 'plan';
+  return `<div class="card"><div class="row">
+   ${v.release ? `<a href="${asset(v, 'video.mp4')}" target="_blank"><img class="cov" src="${asset(v, 'kapak.png')}" loading="lazy" alt=""></a>` : ''}
+   <div class="grow"><div class="t">${esc(v.title)}</div>
+    <div class="row mut"><span class="pill ${v.status}">${ST[v.status] || v.status}</span>${cloud ? '' : '<span class="pill">Mac</span>'}
+     ${v.igUrl ? `<a href="${v.igUrl}" target="_blank">Instagram ↗</a>` : ''}</div>
+    ${can || v.status === 'hata' || v.status === 'durdu' || v.status === 'kacti' ? `<div class="row" style="margin-top:8px">
+      <input type="date" value="${v.date || ''}" id="d_${v.id}"><input type="time" value="${v.time || ''}" id="t_${v.id}">
+      <button class="sm" onclick="setTime('${v.id}')">Saati kaydet</button></div>` : `<div class="mut">${esc(v.date || '')} ${esc(v.time || '')}</div>`}
+    <div class="row" style="margin-top:8px">
+      ${v.release ? `<a href="${asset(v, 'video.mp4')}" target="_blank"><button class="sm">▶ İzle</button></a>` : ''}
+      ${can ? `<button class="sm pri" onclick="postNow('${v.id}')">Şimdi paylaş</button><button class="sm red" onclick="stop('${v.id}')">Durdur</button>` : ''}
+      ${cloud && ['hata', 'durdu', 'kacti'].includes(v.status) ? `<button class="sm" onclick="replan('${v.id}')">Tekrar planla</button><button class="sm" onclick="regen('${v.id}')">Yeniden üret</button>` : ''}
+    </div>
+    ${v.error ? `<details><summary>hata ayrıntısı</summary><pre>${esc(v.error)}</pre></details>` : ''}
+    ${v.script ? `<details><summary>metin</summary><pre>${esc(v.script)}</pre></details>` : ''}
+   </div></div></div>`;
+}
+function render() {
+  if (!TOKEN) return loginView();
+  const ch = TAB, S = DB.settings, vs = DB.videos.filter(v => v.channel === ch);
+  const up = vs.filter(v => ['plan', 'uretiliyor', 'hata', 'durdu', 'kacti'].includes(v.status)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const done = vs.filter(v => v.status === 'yayin').sort((a, b) => (b.postedAt || b.date || '').localeCompare(a.postedAt || a.date || '')).slice(0, 8);
+  const tops = DB.topics.filter(t => t.channel === ch && t.status === 'bekliyor').sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+  $('#app').innerHTML = `<div class="tabs"><button class="${ch === 'minik' ? 'on' : ''}" onclick="tab('minik')">🐹 Minik Yuvalar</button><button class="${ch === 'avel' ? 'on' : ''}" onclick="tab('avel')">😤 Avel Gibi</button></div>
+   <div class="card"><div class="row"><div class="grow"><div class="t">Otomatik üretim</div><div class="mut">Günlük paylaşım saatleri · bildirimden sonra ${S.reviewMinutes} dk bekler</div></div>
+    <button class="${S.paused[ch] ? 'red' : 'on'}" onclick="togglePause()">${S.paused[ch] ? '⏸ Durdu' : '▶ Açık'}</button></div>
+    <div class="row" style="margin-top:8px">${S.slots[ch].map((s, i) => `<input type="time" value="${s}" onchange="setSlot(${i},this.value)">`).join('')}
+     <button class="sm" onclick="addSlot()">+ saat</button>${S.slots[ch].length > 1 ? '<button class="sm" onclick="delSlot()">– saat</button>' : ''}
+     <button class="sm" onclick="run('produce')">Şimdi üret</button></div></div>
+   <h2>Sıradaki</h2>${up.map(vcard).join('') || '<div class="mut">Planlı video yok. Otomatik üretim boş saatleri doldurur.</div>'}
+   <h2>Konu listesi (${tops.length})</h2>
+   <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>
+   ${tops.map((t, i) => `<div class="card row"><span class="mut">${i + 1}.</span><span class="grow">${esc(t.title)}</span>
+     <button class="sm" onclick="move('${t.id}',-1)">↑</button><button class="sm" onclick="move('${t.id}',1)">↓</button><button class="sm red" onclick="delTopic('${t.id}')">✕</button></div>`).join('')}
+   <h2>Son paylaşılanlar</h2>${done.map(vcard).join('')}
+   <p class="mut" style="margin-top:30px"><a href="https://github.com/${REPO}/actions" target="_blank">İşlem geçmişi</a> · <a href="#" onclick="logout()">Çıkış</a></p>`;
+  $('#sync').textContent = new Date().toLocaleTimeString('tr', {hour: '2-digit', minute: '2-digit'});
+}
+function loginView() {
+  $('#app').innerHTML = `<div class="login card"><div class="t">Giriş</div><p class="mut">Panel, GitHub anahtarınla çalışır. Anahtar sadece bu cihazda kalır.</p>
+   <ol><li>github.com → Settings → Developer settings → Fine-grained tokens → Generate new token</li>
+   <li>Repository access: <b>Only select repositories → minik-yuvalar</b></li>
+   <li>Permissions: <b>Contents</b>, <b>Actions</b>, <b>Issues</b> → Read and write</li></ol>
+   <div class="row"><input class="grow" id="pat" type="password" placeholder="github_pat_…"><button class="pri" onclick="login()">Gir</button></div></div>`;
+}
+async function login() { TOKEN = $('#pat').value.trim(); localStorage.setItem('gh_pat', TOKEN); try { await refresh(); } catch (e) { toast('Anahtar çalışmadı: ' + e.message, 5000); logout(); } }
+function logout() { localStorage.removeItem('gh_pat'); TOKEN = ''; render(); }
+async function refresh() { await load(); render(); }
+function tab(c) { TAB = c; localStorage.setItem('tab', c); render(); }
+const setTime = id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; }, 'saat ' + id);
+const replan = id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; v.status = 'plan'; delete v.error; }, 'tekrar planla ' + id);
+const regen = id => edit(db => { const v = db.videos.find(x => x.id === id); v.status = 'uretiliyor'; delete v.error; }, 'yeniden üret ' + id).then(() => run('produce', id));
+async function postNow(id) { if (!confirm('Bu video şimdi Instagram\'a gönderilsin mi?')) return; await run('publish', id); }
+async function stop(id) {
+  if (!confirm('Bu video paylaşılmasın mı?')) return;
+  const v = V(id); await edit(db => { db.videos.find(x => x.id === id).status = 'durdu'; }, 'durdur ' + id);
+  if (v.issue) gh('/issues/' + v.issue, {method: 'PATCH', body: JSON.stringify({state: 'closed'})}).catch(() => {});
+}
+const togglePause = () => edit(db => { db.settings.paused[TAB] = !db.settings.paused[TAB]; }, 'otomatik ' + TAB);
+const setSlot = (i, val) => edit(db => { db.settings.slots[TAB][i] = val; db.settings.slots[TAB].sort(); }, 'saatler ' + TAB);
+const addSlot = () => edit(db => { db.settings.slots[TAB].push('21:00'); db.settings.slots[TAB].sort(); }, 'saat ekle ' + TAB);
+const delSlot = () => edit(db => { db.settings.slots[TAB].pop(); }, 'saat sil ' + TAB);
+function addTopic() {
+  const title = $('#newt').value.trim(); if (!title) return;
+  edit(db => { const o = Math.min(0, ...db.topics.filter(t => t.channel === TAB).map(t => t.order ?? 0)) - 1;   // en üste
+    db.topics.push({id: (TAB === 'minik' ? 'mkt-' : 'avel-p') + Date.now().toString(36), channel: TAB, order: o, title, category: TAB === 'minik' ? title : '', status: 'bekliyor', notes: ''}); }, 'konu ekle');
+}
+const delTopic = id => confirm('Konu silinsin mi?') && edit(db => { db.topics = db.topics.filter(t => t.id !== id); }, 'konu sil');
+function move(id, d) {
+  edit(db => { const L = db.topics.filter(t => t.channel === TAB && t.status === 'bekliyor').sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+    const i = L.findIndex(t => t.id === id), j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; L.forEach((t, k) => t.order = k); }, 'sıra');
+}
+(TOKEN ? refresh() : Promise.resolve(render())).catch(e => { toast(e.message, 5000); });
+</script></body></html>

@@ -1,0 +1,61 @@
+"""Instagram Reels publisher (Instagram API with Instagram Login, resumable upload: no public video URL needed).
+Used by the panel for Avel Gibi and Minik Yuvalar (one account + token each, stored only in data/settings.json)."""
+import json
+import time
+import urllib.parse
+import urllib.request
+import urllib.error
+
+V = "v23.0"
+
+
+def _req(url, data=None, headers=None, method=None, timeout=300):
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method or ("POST" if data is not None else "GET"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        try:
+            m = json.loads(body).get("error", {}).get("message") or body
+        except ValueError:
+            m = body
+        raise RuntimeError(f"Instagram {e.code}: {m}"[:300])
+
+
+def refresh(token):
+    """long-lived token → new 60-day token (works once the token is ≥24 h old)"""
+    q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": token})
+    return _req(f"https://graph.instagram.com/refresh_access_token?{q}")["access_token"]
+
+
+def publish(user_id, token, video_path, caption, log=lambda m: None):
+    """returns {"id","permalink"}"""
+    size = __import__("os").path.getsize(video_path)
+    log("Instagram: video hazırlanıyor…")
+    c = _req(f"https://graph.instagram.com/{V}/{user_id}/media",
+             urllib.parse.urlencode({"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
+                                     "access_token": token}).encode())
+    cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{c['id']}"
+    log("Instagram: video yükleniyor…")
+    with open(video_path, "rb") as f:
+        data = f.read()
+    _req(uri, data, {"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size), "Content-Type": "application/octet-stream"}, timeout=600)
+    for i in range(60):
+        time.sleep(10)
+        st = _req(f"https://graph.instagram.com/{V}/{cid}?" + urllib.parse.urlencode({"fields": "status_code,status", "access_token": token}))
+        log(f"Instagram: işleniyor ({st.get('status_code')})…")
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram videoyu reddetti: {st.get('status')}")
+    else:
+        raise RuntimeError("Instagram 10 dakikada hazır olmadı")
+    log("Instagram: yayınlanıyor…")
+    m = _req(f"https://graph.instagram.com/{V}/{user_id}/media_publish", urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())
+    mid = m["id"]
+    try:
+        pl = _req(f"https://graph.instagram.com/{V}/{mid}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink", "")
+    except RuntimeError:
+        pl = ""
+    return {"id": mid, "permalink": pl}
