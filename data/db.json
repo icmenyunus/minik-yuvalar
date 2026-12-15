@@ -6216,7 +6216,172 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-16",
-   "time": "12:30"
+   "time": "12:30",
+   "script": "[confident] Avel sabah arabasına biniyo, anahtarı çeviriyo. [sarcastic] Avel diyo ki: Kaputa vurmak da neymiş, motorda kim olacak…\n\n[annoyed] Olum mal mısın? [serious] Soğuk gecede sıcak motor, sokak kedisinin en sevdiği yataktır.\n\nBak şimdi, [curious] araba durduktan sonra motorun çevresi bir süre ılık kalıyo. Sokak kedileri o sıcağa kaputun altına, tekerleğin üstüne sığınıyo.\n\n[dramatic] Sen kontağı çevirince kayış ve pervane dönmeye başlıyo. [sighs] Kedi çıkamazsa hem o zarar görüyo, hem araban.\n\n[whispers] Çoğu zaman minik bir miyavlama bile duymazsın. [mysterious] Kaputa iki vurmak ya da kısa korna çalmak, kediye çıkması için süre verir.\n\nKural basit: önce kaputa vur. Sonra çalıştır. Miyav duyarsan motoru kapat.\n\n[curious] Sen olsan önce ne yaparsın? A: kaputa vurup çalıştırırım, B: direkt çalıştırırım. [excited] Cevabını yoruma yaz, sokakta arabası olan avellere at gitsin.",
+   "plan": {
+    "style": "cine",
+    "tempo": 1.2,
+    "cuts": [
+     "smash",
+     "whip",
+     "cut",
+     "iris",
+     "cut",
+     "whip",
+     "cut"
+    ],
+    "hook": [
+     "KAPUTA VURMADAN",
+     "ÇALIŞTIRIYO MUSUN?"
+    ],
+    "hook_prop": {
+     "name": "car3d",
+     "args": {
+      "model": "sedan_black",
+      "view": "q_front"
+     },
+     "scale": 1.0
+    },
+    "hook_face": "smug",
+    "olum": {
+     "flash": false,
+     "hold": 2.0,
+     "chip": [
+      "KAPUTU KONTROL ETMEDİN",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "motor",
+      "SICAK YATAK",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "avel": false,
+      "chips": []
+     },
+     {
+      "avel": false,
+      "chips": []
+     },
+     {
+      "avel": false,
+      "chips": []
+     }
+    ],
+    "sets": {},
+    "clips": [
+     [
+      "kaput_p1",
+      2.0,
+      "Sabah, karlı sokak lambası altında kara sedan; elde anahtar kontağa gidiyo — kamera arkadan yavaşça ilerler"
+     ],
+     [
+      "kaput_p1b",
+      1.6,
+      "Anahtar yakın çekim, kontak çevriliyo — yavaş push, turuncu tek vurgu"
+     ],
+     [
+      "kaput_p1c",
+      2.2,
+      "Kapalı kaput, üstünde 3D tabela balonu: 'KAPUTA VURMAK DA NEYMİŞ' — kamera yana süzülür"
+     ],
+     [
+      "kaput_olum",
+      2.0,
+      "Kaputun altından iki parlayan göz, üstünde dev 'OLUM MAL MISIN?!' — vertigo"
+     ],
+     [
+      "kaput_p2",
+      2.0,
+      "Soğuk gece, karlı yol, motor bölmesinden turuncu sıcak ışık sızıyo — pull"
+     ],
+     [
+      "kaput_p3",
+      2.2,
+      "Kaputun altı kesit: motor turuncu ılık, sıcaklık göstergesi LED — push"
+     ],
+     [
+      "kaput_p3b",
+      2.2,
+      "Kedi silüeti tekerleğin üstüne sığınıyo, sokak lambası — tilt aşağı"
+     ],
+     [
+      "kaput_p4",
+      2.2,
+      "Kayış ve pervane dönmeye başlıyo, kırmızı uyarı ışığı — yakın push"
+     ],
+     [
+      "kaput_p4b",
+      2.2,
+      "Motor bölmesinde sıkışmış kedi gölgesi, araba titreşiyo — dutch"
+     ],
+     [
+      "kaput_p5",
+      2.2,
+      "Eller kaputa iki kez vuruyo, kaputtan toz kar kalkıyo — yan çekim"
+     ],
+     [
+      "kaput_p5b",
+      2.0,
+      "Direksiyonda korna işareti, kedi tekerlekten dışarı kaçıyo — pull"
+     ],
+     [
+      "kaput_p6",
+      2.0,
+      "Levha: 1 KAPUTA VUR — turuncu levha, kamera yaklaşır"
+     ],
+     [
+      "kaput_p6b",
+      1.8,
+      "Levha: 2 ÇALIŞTIR — kontak ışığı yanıyo"
+     ],
+     [
+      "kaput_p6c",
+      1.8,
+      "Levha: MİYAV = MOTORU KAPAT — kırmızı kapalı motor ışığı"
+     ],
+     [
+      "kaput_p7_ab",
+      4.0,
+      "A/B seçim kartı: A KAPUTA VUR, B DİREKT ÇALIŞTIR, 00:05 geri sayım — sabit kamera"
+     ]
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "KAPUTA VURMADAN",
+     "l2": "ÇALIŞTIRIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "car3d",
+      "args": {
+       "model": "sedan_black",
+       "view": "q_front"
+      }
+     },
+     "focus": [
+      0.5,
+      0.4
+     ]
+    },
+    "acts": []
+   },
+   "post": {
+    "ig_desc": "\"Kaputa vurmak da neymiş, direkt çalıştırırım\" 🚗\nKışın sokağa park eden herkese, arabası olan herkese gönder 👇\n\nKışın sokakta duran arabayı çalıştırmadan önce kaputa vurmak gerekir mi? Araba durduktan sonra motorun çevresi bir süre ılık kalıyo. Sokak kedileri soğuk gecede o sıcağa kaputun altına ya da tekerleğin üstüne sığınabiliyo.\n\nKontağı çevirince kayış ve pervane dönmeye başlıyo. Kedi çıkamazsa hem o zarar görüyo, hem de aracın.\n\nKural basit: önce kaputa iki kez vur ya da kısa korna çal, sonra çalıştır. Miyav duyarsan motoru kapat.\n\nSen olsan önce ne yaparsın? A: kaputa vururum, B: direkt çalıştırırım. Cevabını yoruma yaz. Kontağı direkt çeviren o avele at gitsin. 👇",
+    "ig_tags": "#avel #araba #kış #kedi #arababakımı",
+    "yt_title": "Kışın arabayı çalıştırmadan önce kaputa vurmak gerekir mi? 🐱🚗 #shorts",
+    "yt_desc": "Kışın sokakta park edilen arabaların motor bölmesi, durduktan sonra bir süre ılık kalabiliyo. Sokak kedileri soğuktan korunmak için kaputun altına ya da tekerleğin üstüne sığınabiliyo.\n\nÇalıştırmadan önce kaputa vurmak ya da kısa korna çalmak, hayvana çıkması için süre verir. Miyavlama duyarsan motoru kapat. Takip et, sokakta arabası olan arkadaşına gönder.\n\n#avel #araba #kış #shorts",
+    "yt_tags": "kışın araba çalıştırma, kaputa vurmak, arabada kedi, motor bölmesinde kedi, kış araba bakımı, sokak kedisi araba, araba kış önlemi, kedi kaputun altında, araba, shorts",
+    "yt_hashtags": "#avel #shorts #araba #kış #kedi #arababakımı #kaput",
+    "tt_desc": "Kışın arabayı çalıştırmadan önce kaputa vurmak gerekir mi? Soğukta kediler motor bölmesine sığınabiliyo, çalıştırmadan önce kaputa vur ya da kısa korna çal.",
+    "tt_tags": "#araba #kış #kedi #kaput #arababakımı",
+    "notes": "Sabit yorum: Cevap A. Önce kaputa iki kez vur ya da kısa korna çal, sonra çalıştır. Miyav duyarsan motoru kapat, kedi çıkmıyosa yardım iste. Not: konuyu 'kaputa vurmak' = kedi kontrolü diye yorumladım; kasıt gaza abanmak idiyse metin değişmeli."
+   },
+   "updated": "2026-12-15T15:08:20"
   },
   {
    "id": "av-1215150415-58",
