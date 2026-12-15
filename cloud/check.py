@@ -34,7 +34,7 @@ def ig(ch):
         want = C.load()["settings"]["ig"][ch]
         kind = "Facebook türü (EAA…)" if tok.startswith("EAA") else ("Instagram türü (IG…)" if tok.startswith("IG") else "bilinmeyen tür")
         try:   # [CHANGED] same endpoint the sender uses; Instagram's own error message is shown (never the token)
-            me = igpost._req(f"https://graph.instagram.com/v23.0/{want}?" + urllib.parse.urlencode({"fields": "username", "access_token": tok}))
+            me = igpost._req(f"https://{igpost.host(tok)}/v23.0/{want}?" + urllib.parse.urlencode({"fields": "username", "access_token": tok}))
         except RuntimeError as e:
             raise RuntimeError(f"{e} · anahtar {kind}, {len(tok)} karakter")
         return "@" + me.get("username", "") + f" · anahtar {kind}"

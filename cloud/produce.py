@@ -35,9 +35,25 @@ def new_video(db, ch, topic, when):
     db["videos"].append(v); topic["status"] = "secildi"; topic["videoId"] = vid
     return v
 
+# [CHANGED] The Mac rules now ask for 3D clips rendered on the Mac (style "cine"); the cloud has no clips,
+# so cloud videos use the 2D flow style of the boyun/HGS videos: real locations, cards, Avel acting every sentence.
+CLOUD_RULES = """
+
+=== BULUT MODU (bu kurallar yukarıdakilerin ÖNÜNDE gelir) ===
+Bu video Mac'siz, bulutta üretiliyo: 3D klip YOK. Şu kuralları YOK SAY: "3D'YE GEÇİŞ", "CINE STİLİ", "CINE METİN", "KANAL KURALI (Avel sadece kapakta)", plan.tempo, plan.clips, screen type "clip".
+- plan.style = "flow". Hiçbir set'te {"screen": {"type": "clip"}} ve plan.clips OLMAYACAK.
+- METİN YAPISI bölümündeki 7 paragraf düzeni geçerli (P1 "Avel diyo ki:", P2 "Olum mal mısın?", P3 "Bak şimdi,", P6 "Kural basit:", P7 "… avellere at gitsin."). A/B sorusu YOK.
+- Avel videoda VAR ve her cümlede bir şey yapar: hook, olum, rule ve final set'lerinde "avel": "center"; acts ve gerektiğinde bubbles yaz (AVEL ANİMASYONU ve AKIŞ MODU kuralları).
+- SAHNE KÜTÜPHANESİ'ndeki 2D mekanları (loc) kullan; konuyla ilgili mekanı seç (ev/ısınma → living, bedroom, kitchen; araba → parking, street; spor → gym). Her cümle ayrı çekim ("then"/"shots").
+- olum: Avel'in bulunduğu set, plan.olum.chip ve plan.olum.bottom yaz (ör. chip ["FATURA ARTAR", "red", "x"], bottom ["kelime", "KISA AÇIKLAMA", "amber"]).
+- facts: üç gerçek sahnesi; en az ikisi resimli kart (card) kullansın, kart konuyu gösterir (fatura/ödeme → doc, oran/sayı → stat, aşamalar → timeline, uyarı → alert …; listede olmayan kart türü UYDURMA). Diğerinde big + chips.
+- plan.rule (2–3 madde) ve plan.end (3 satır) yaz. Örnek akış: boyun/bel çıtlatma ve HGS videoları (Kasım 2026).
+"""
+
 def build_avel(v, d):
     import writer, template as T
-    if not v.get("script") or not v.get("plan"):
+    if CLOUD_RULES not in writer.AVEL_RULES: writer.AVEL_RULES += CLOUD_RULES
+    if not v.get("script") or not v.get("plan") or v["plan"].get("style") == "cine" or v["plan"].get("clips"):
         res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http, T.PROPS, notes=v.get("notes", ""))
         v.update(res); C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
     AI.tts(v["script"], DB["settings"]["voices"]["avel"], DB["settings"]["tts"], os.path.join(d, "ses.mp3"))

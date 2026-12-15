@@ -29,11 +29,17 @@ def refresh(token):
     return _req(f"https://graph.instagram.com/refresh_access_token?{q}")["access_token"]
 
 
+def host(token):
+    """[CHANGED] Instagram-login tokens (IG…) live on graph.instagram.com, Facebook-login tokens (EAA…) on graph.facebook.com"""
+    return "graph.facebook.com" if token.strip().startswith("EAA") else "graph.instagram.com"
+
+
 def publish(user_id, token, video_path, caption, log=lambda m: None):
     """returns {"id","permalink"}"""
+    token = token.strip(); G = host(token)
     size = __import__("os").path.getsize(video_path)
     log("Instagram: video hazırlanıyor…")
-    c = _req(f"https://graph.instagram.com/{V}/{user_id}/media",
+    c = _req(f"https://{G}/{V}/{user_id}/media",
              urllib.parse.urlencode({"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
                                      "access_token": token}).encode())
     cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{c['id']}"
@@ -43,7 +49,7 @@ def publish(user_id, token, video_path, caption, log=lambda m: None):
     _req(uri, data, {"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size), "Content-Type": "application/octet-stream"}, timeout=600)
     for i in range(60):
         time.sleep(10)
-        st = _req(f"https://graph.instagram.com/{V}/{cid}?" + urllib.parse.urlencode({"fields": "status_code,status", "access_token": token}))
+        st = _req(f"https://{G}/{V}/{cid}?" + urllib.parse.urlencode({"fields": "status_code,status", "access_token": token}))
         log(f"Instagram: işleniyor ({st.get('status_code')})…")
         if st.get("status_code") == "FINISHED":
             break
@@ -52,10 +58,10 @@ def publish(user_id, token, video_path, caption, log=lambda m: None):
     else:
         raise RuntimeError("Instagram 10 dakikada hazır olmadı")
     log("Instagram: yayınlanıyor…")
-    m = _req(f"https://graph.instagram.com/{V}/{user_id}/media_publish", urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())
+    m = _req(f"https://{G}/{V}/{user_id}/media_publish", urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())
     mid = m["id"]
     try:
-        pl = _req(f"https://graph.instagram.com/{V}/{mid}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink", "")
+        pl = _req(f"https://{G}/{V}/{mid}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink", "")
     except RuntimeError:
         pl = ""
     return {"id": mid, "permalink": pl}
