@@ -6880,7 +6880,364 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-16",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[confident] Avel dişini fırçalıyo, musluğa yapışıp ağzını bol bol çalkalıyo. Avel diyo ki: [smug] \"Köpük kalmasın, ağzım tertemiz olsun.\"\n\n[annoyed] Olum mal mısın? [sarcastic] Dişine sürdüğün macunu sudan geçirip lavaboya akıtıyosun.\n\n[serious] Bak şimdi, macundaki flor dişi güçlendiriyo. İki dakika fırçalayıp emeği lavaboya döküyosun. Bol suyla çalkalayınca o florun bir kısmını ağzından atıyosun, koruma azalıyo.\n\n[curious] Neden böyle yapıyosun? [chuckles] Çünkü köpük ağızda kalınca rahatsız ediyo, temizlik hissi suyla geliyo. Ama o köpük işini yapıyo, sen elinle yok ediyosun.\n\n[whispers] Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo. [mysterious] Gargara kullanıyosan onu da fırçadan hemen sonra değil, günün başka bir saatinde kullan.\n\nKural basit: [serious] Tükür, çalkalama. Ağzında köpük kalması normal. Gargarayı fırçadan ayrı kullan.\n\n[excited] Dişini fırçalayıp bol suyla çalkalayan kardeşin gibi avellere at gitsin. [laughs]",
+   "plan": {
+    "style": "flow",
+    "hook": [
+     "DİŞİ FIRÇALAYIP",
+     "BOL SU MU?"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "fırçalıyo",
+     "SENCE DOĞRU MU?"
+    ],
+    "olum": {
+     "chip": [
+      "FLOR GİDİYO",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "macunu",
+      "MACUN BOŞA AKIYO",
+      "amber"
+     ],
+     "flash": false
+    },
+    "sets": {
+     "hook": {
+      "loc": "bathroom",
+      "cam": "push",
+      "focus": "sink",
+      "mood": "day",
+      "fx": [],
+      "avel": "left",
+      "then": [
+       [
+        "diyo",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          1.8,
+          2.0
+         ]
+        }
+       ],
+       [
+        "köpük",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          2.2,
+          2.6
+         ]
+        }
+       ]
+      ]
+     },
+     "olum": {
+      "loc": "bathroom",
+      "mood": "alarm",
+      "avel": "center",
+      "fx": []
+     },
+     "rule": {
+      "loc": "bathroom",
+      "cam": "travel",
+      "focus": "sink",
+      "to": "avel",
+      "zoom": [
+       1.5,
+       1.8
+      ],
+      "mood": "warm",
+      "fx": [],
+      "avel": "center",
+      "then": [
+       [
+        "çalkalama",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          2.2,
+          2.5
+         ]
+        }
+       ],
+       [
+        "gargarayı",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          1.3,
+          1.5
+         ]
+        }
+       ]
+      ]
+     },
+     "final": {
+      "loc": "bathroom",
+      "cam": "pull",
+      "focus": "avel",
+      "mood": "day",
+      "fx": [],
+      "avel": "center"
+     }
+    },
+    "facts": [
+     {
+      "label": "FLOR NEREYE GİDİYO",
+      "set": {
+       "loc": "bathroom",
+       "cam": "pull",
+       "focus": "mirror",
+       "mood": "day",
+       "fx": [],
+       "avel": false
+      },
+      "card": {
+       "type": "timeline",
+       "title": "MACUNUN YOLU",
+       "steps": [
+        [
+         "flor",
+         "MACUN SÜRÜLÜR",
+         "FLOR DİŞTE",
+         "green"
+        ],
+        [
+         "çalkalayınca",
+         "BOL SU",
+         "FLOR AZALIR",
+         "red"
+        ]
+       ]
+      },
+      "chips": []
+     },
+     {
+      "label": "NEDEN ÖYLE HİSSEDİYON",
+      "set": {
+       "loc": "bathroom",
+       "cam": "travel",
+       "focus": "sink",
+       "to": "mirror",
+       "zoom": [
+        1.4,
+        1.7
+       ],
+       "mood": "day",
+       "fx": [],
+       "avel": false
+      },
+      "big": [
+       "köpük",
+       "KÖPÜK RAHATSIZ EDER"
+      ],
+      "chips": [
+       [
+        "köpük",
+        "KÖPÜK = SORUN DEĞİL",
+        "green",
+        "check"
+       ],
+       [
+        "temizlik",
+        "TEMİZLİK HİSSİ SUDAN",
+        "amber"
+       ],
+       [
+        "işini",
+        "MACUN İŞİNİ YAPIYO",
+        "dark"
+       ]
+      ]
+     },
+     {
+      "label": "DOĞRUSU",
+      "set": {
+       "loc": "bathroom",
+       "cam": "tilt",
+       "focus": "shower",
+       "mood": "day",
+       "fx": [],
+       "avel": false
+      },
+      "card": {
+       "type": "checklist",
+       "title": "DİŞ HEKİMİ ÖNERİSİ",
+       "items": [
+        [
+         "tükürmeyi",
+         "FAZLASINI TÜKÜR"
+        ],
+        [
+         "çalkalamamayı",
+         "ÇALKALAMA"
+        ],
+        [
+         "gargara",
+         "GARGARA AYRI ZAMAN"
+        ]
+       ]
+      },
+      "chips": []
+     }
+    ],
+    "rule": [
+     [
+      "tükür",
+      "1) TÜKÜR"
+     ],
+     [
+      "çalkalama",
+      "2) ÇALKALAMA"
+     ],
+     [
+      "gargarayı",
+      "3) GARGARA AYRI"
+     ]
+    ],
+    "end": [
+     "BOL SUYLA ÇALKALAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "DİŞİ FIRÇALAYIP",
+     "l2": "ÇALKALIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO"
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "dişini",
+      "do": "hold",
+      "dur": 1.4,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "musluğa",
+      "do": "drink",
+      "dur": 2.0,
+      "face": "drink",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.2,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "köpük",
+      "do": "no_no",
+      "dur": 1.6,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "akıtıyosun",
+      "do": "oops",
+      "dur": 1.6,
+      "face": "shy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "explain",
+      "dur": 1.3,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "tükür",
+      "do": "point_up",
+      "dur": 1.5,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "çalkalama",
+      "do": "no_no",
+      "dur": 1.5,
+      "face": "nope",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "gargarayı",
+      "do": "thumbs_up",
+      "dur": 1.8,
+      "face": "happy",
+      "prop": false
+     }
+    ],
+    "bubbles": [
+     {
+      "p": 1,
+      "at": "köpük",
+      "n": 1,
+      "text": "KÖPÜK KALMASIN!",
+      "side": 1,
+      "dur": 1.0
+     },
+     {
+      "p": 1,
+      "at": "tertemiz",
+      "n": 1,
+      "text": "TERTEMİZ!",
+      "side": -1,
+      "dur": 0.9
+     },
+     {
+      "p": 2,
+      "at": "akıtıyosun",
+      "n": 1,
+      "text": "FLOR GİTTİ!",
+      "side": 1,
+      "dur": 1.0
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Dişi fırçalayınca bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nFırçadan sonra ağzı bol suyla çalkalayınca macundaki florun bir kısmını da atmış oluyosun. Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo.\n\nDiş fırçalayınca ağzı çalkalamak yanlış mı diye soranlar için kısa kural: tükür, çalkalama. Gargara kullanıyosan fırçadan ayrı bir zamanda kullan.\n\nBol suyla çalkalayan o avele at gitsin. 👇",
+    "ig_tags": "#avel #dişsağlığı #diştemizliği #florlumacun #ağızbakımı",
+    "yt_title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı? 🪥 #shorts",
+    "yt_desc": "Diş fırçaladıktan sonra ağzı bol suyla çalkalamak yaygın bir alışkanlık. Ama macundaki flor dişte kalınca daha uzun süre koruma sağlıyo; bol su bu florun bir kısmını uzaklaştırıyo. Diş hekimleri genelde fazla macunu tükürmeyi ve sonra çalkalamamayı öneriyo.\n\nGargara kullanıyosan fırçadan hemen sonra değil, günün başka bir saatinde kullanmak daha iyi. Kişisel durumun için diş hekimine danış.\n\nTakip et, bol suyla çalkalayan arkadaşına gönder.\n\n#avel #dişsağlığı #diştemizliği #shorts",
+    "yt_tags": "diş fırçalama, fırçadan sonra çalkalamak, florlu macun, ağız bakımı, diş sağlığı, gargara ne zaman, diş macunu nasıl kullanılır, diş hekimi önerisi, shorts",
+    "yt_hashtags": "#avel #shorts #dişsağlığı #diştemizliği #florlumacun #ağızbakımı #diş",
+    "tt_desc": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı? Macundaki flor dişte kalsın diye tükürüp çalkalamamak öneriliyo.",
+    "tt_tags": "#dişsağlığı #diştemizliği #florlumacun #ağızbakımı"
+   },
+   "updated": "2026-12-15T19:34:52"
   }
  ],
  "topics": [
