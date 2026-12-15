@@ -74,8 +74,9 @@ function vcard(v) {
       <button class="sm" onclick="setTime('${v.id}')">Saati kaydet</button></div>` : `<div class="mut">${esc(v.date || '')} ${esc(v.time || '')}</div>`}
     <div class="row" style="margin-top:8px">
       ${v.release ? `<a href="${asset(v, 'video.mp4')}" target="_blank"><button class="sm">▶ İzle</button></a>` : ''}
-      ${v.release && v.status !== 'yayin' ? `<a href="${asset(v, 'video.mp4')}" download><button class="sm">⬇ Video</button></a><a href="${asset(v, 'kapak.png')}" download><button class="sm">⬇ Kapak</button></a>
-        <button class="sm" onclick="copyCap('${v.id}')">📋 Açıklama</button><button class="sm" onclick="manual('${v.id}')">✓ Elle paylaştım</button>` : ''}
+      ${v.release ? `<a href="${asset(v, 'video.mp4')}" download><button class="sm">⬇ Video</button></a><a href="${asset(v, 'kapak.png')}" download><button class="sm">⬇ Kapak</button></a>
+        <button class="sm" onclick="copyCap('${v.id}')">📋 Açıklama</button>` : ''}
+      ${v.release && v.status !== 'yayin' ? `<button class="sm" onclick="manual('${v.id}')">✓ Elle paylaştım</button>` : ''}
       ${can ? `<button class="sm pri" onclick="postNow('${v.id}')">Şimdi paylaş</button><button class="sm red" onclick="stop('${v.id}')">Durdur</button>` : ''}
       ${cloud && ['hata', 'durdu', 'kacti'].includes(v.status) ? `<button class="sm" onclick="replan('${v.id}')">Tekrar planla</button><button class="sm" onclick="regen('${v.id}')">Yeniden üret</button>` : ''}
     </div>
