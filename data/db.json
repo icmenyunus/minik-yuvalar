@@ -6454,10 +6454,11 @@
     "tt_desc": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı? Islak çamaşır odaya nem verir, peteği örter ve ısının yayılmasını engeller; küf riskini de artırabilir.",
     "tt_tags": "#petek #kombi #çamaşır #nem #kışbakımı"
    },
-   "updated": "2026-12-15T15:49:04",
+   "updated": "2026-12-15T16:47:22",
    "release": "v-av-1215151945-56",
    "caption": "\"Petek zaten yanıyo, çamaşırı üstüne sereyim\" 🧺\nPeteği kurutmalık yapan annene gönder 👇\n\nPeteğin üstünde çamaşır kurutmak faturayı artırır mı? Artırabilir. Islak çamaşır odaya birkaç litre su verir. O su buharlaşırken ısıyı harcar, oda geç ısınır, kombi daha uzun çalışır.\n\nÜstelik çamaşır peteği örter, sıcak hava odaya yayılamaz. Nem artınca camda su birikir, köşelerde küf başlayabilir.\n\nÇamaşırı peteğin yanına ser, makinede sıkmayı yüksek tut, odayı kısa süre havalandır.\n\n#avel #petek #kombi #kışbakımı #çamaşır",
-   "issue": 4
+   "issue": 4,
+   "error": "Instagram: ^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/igpost.py\", line 42, in publish\n    c = _req(f\"https://{G}/{V}/{user_id}/media\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/igpost.py\", line 23, in _req\n    raise RuntimeError(f\"Instagram {e.code}: {m}\"[:300])\nRuntimeError: Instagram 400: API access blocked.\n"
   }
  ],
  "topics": [
