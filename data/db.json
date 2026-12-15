@@ -5937,7 +5937,7 @@
    "no": 11,
    "title": "Civciv",
    "category": "Civciv",
-   "status": "plan",
+   "status": "yayin",
    "notes": "Yeniden üretim (yeni format): 1) ısı lambası yok 2) mutlu son 3) lamba fazla yakın, civcivler kaçıyor. Kanca: Civcivler neden bağırıyor?",
    "updated": "2026-12-15T10:53:32",
    "outDir": "/Users/yunusicmen/Downloads/MinikYuvalar_11_Civciv",
@@ -5962,7 +5962,9 @@
    "saves": null,
    "follows": null,
    "comments": null,
-   "where": "mac"
+   "where": "mac",
+   "postedAt": "2026-12-15T19:30:00+03:00",
+   "manual": true
   },
   {
    "id": "mk-12",
