@@ -1,7 +1,7 @@
 """Minik Yuvalar episode in the cloud: script (Claude) → voice (Alp) → word timings → Claude writes scene.py
 against studio/minik2d/engine.py and checks its own stills → render → cover. Returns the Instagram caption."""
 import os, re, sys, json, shutil, subprocess, importlib
-import common as C
+import cloudlib as C   # [FIX] studio/engine has its own common.py
 M2D = os.path.join(C.ROOT, "studio", "minik2d")
 
 def build(v, d, settings, AI):

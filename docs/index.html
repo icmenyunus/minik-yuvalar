@@ -55,8 +55,9 @@ async function edit(fn, msg) {
   }
   toast('Kaydedilemedi, tekrar dene');
 }
-async function run(wf, video) {
-  await gh(`/actions/workflows/${wf}.yml/dispatches`, {method: 'POST', body: JSON.stringify({ref: 'main', inputs: video ? {video} : {}})});
+async function run(wf, video, kanal) {
+  const inputs = video ? {video} : (kanal ? {kanal} : {});   // [CHANGED] Şimdi üret only for this tab's channel
+  await gh(`/actions/workflows/${wf}.yml/dispatches`, {method: 'POST', body: JSON.stringify({ref: 'main', inputs})});
   toast(wf === 'produce' ? 'Üretim başladı (~20 dk), bitince bildirim gelir' : 'Paylaşım başladı (1–3 dk)', 4000);
 }
 const V = id => DB.videos.find(v => v.id === id), asset = (v, n) => `https://github.com/${REPO}/releases/download/${v.release}/${n}`;
@@ -91,7 +92,7 @@ function render() {
     <button class="${S.paused[ch] ? 'red' : 'on'}" onclick="togglePause()">${S.paused[ch] ? '⏸ Durdu' : '▶ Açık'}</button></div>
     <div class="row" style="margin-top:8px">${S.slots[ch].map((s, i) => `<input type="time" value="${s}" onchange="setSlot(${i},this.value)">`).join('')}
      <button class="sm" onclick="addSlot()">+ saat</button>${S.slots[ch].length > 1 ? '<button class="sm" onclick="delSlot()">– saat</button>' : ''}
-     <button class="sm" onclick="run('produce')">Şimdi üret</button></div></div>
+     <button class="sm" onclick="run('produce', null, TAB)">Şimdi üret</button></div></div>
    <h2>Sıradaki</h2>${up.map(vcard).join('') || '<div class="mut">Planlı video yok. Otomatik üretim boş saatleri doldurur.</div>'}
    <h2>Konu listesi (${tops.length})</h2>
    <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>

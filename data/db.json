@@ -6065,47 +6065,6 @@
    "audioName": "ElevenLabs · Alp",
    "outDir": "/Users/yunusicmen/Downloads/MinikYuvalar_14_Mantis",
    "where": "mac"
-  },
-  {
-   "id": "av-1215143231",
-   "channel": "avel",
-   "no": 43,
-   "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
-   "category": "Ev / Kış",
-   "topicId": "avel-v02",
-   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
-   "status": "hata",
-   "where": "cloud",
-   "date": "2026-12-15",
-   "time": "18:15",
-   "error": "ine 56, in produce\n    caption = (build_avel if v[\"channel\"] == \"avel\" else build_minik)(v, d)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/produce.py\", line 39, in build_avel\n    import writer, template as T\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/engine/template.py\", line 18, in <module>\n    from common import olum, fit  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'olum' from 'common' (/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/common.py)\n",
-   "updated": "2026-12-15T14:32:35"
-  },
-  {
-   "id": "av-1215143231",
-   "channel": "avel",
-   "no": 44,
-   "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
-   "category": "Araba / Kış",
-   "topicId": "avel-v03",
-   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-16",
-   "time": "12:30"
-  },
-  {
-   "id": "av-1215143231",
-   "channel": "avel",
-   "no": 45,
-   "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
-   "category": "Vücut / Bakım",
-   "topicId": "avel-v04",
-   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-16",
-   "time": "18:15"
   }
  ],
  "topics": [
@@ -8794,9 +8753,8 @@
    "title": "Peteğin üstünde çamaşır kurutmak faturayı artırır mı?",
    "category": "Ev / Kış",
    "platform": "İkisi",
-   "status": "secildi",
-   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene",
-   "videoId": "av-1215143231"
+   "status": "bekliyor",
+   "notes": "Kime gönderilir: Peteği kurutmalık yapan annene"
   },
   {
    "id": "avel-v03",
@@ -8805,9 +8763,8 @@
    "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "secildi",
-   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
-   "videoId": "av-1215143231"
+   "status": "bekliyor",
+   "notes": "Kime gönderilir: Sokakta arabası olan herkese"
   },
   {
    "id": "avel-v04",
@@ -8816,9 +8773,8 @@
    "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "secildi",
-   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "videoId": "av-1215143231"
+   "status": "bekliyor",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine"
   },
   {
    "id": "avel-v05",

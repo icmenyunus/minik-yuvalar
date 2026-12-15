@@ -1,7 +1,7 @@
 """Post due videos to Instagram (every 15 min). A video whose notification issue was closed is cancelled."""
 import os, sys, datetime, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C
+import cloudlib as C   # [FIX] studio/engine has its own common.py
 sys.path.insert(0, os.path.join(C.ROOT, "studio"))
 import igpost
 

@@ -9,6 +9,9 @@ on:
       video:
         description: 'Sadece bu video id (boş = boş saatleri doldur)'
         required: false
+      kanal:
+        description: 'Sadece bu kanal: avel / minik (boş = ikisi)'
+        required: false
 permissions:
   contents: write
   issues: write
@@ -32,4 +35,4 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-        run: python cloud/produce.py ${{ inputs.video }}
+        run: python cloud/produce.py ${{ inputs.video }} ${{ inputs.kanal && format('--kanal={0}', inputs.kanal) || '' }}

@@ -3,17 +3,17 @@ python cloud/produce.py            → fill empty slots (scheduled run)
 python cloud/produce.py <videoId>  → (re)produce one video now (panel button)"""
 import os, sys, json, shutil, datetime, subprocess, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C
+import cloudlib as C   # [FIX] studio/engine has its own common.py
 STUDIO = os.path.join(C.ROOT, "studio"); sys.path.insert(0, STUDIO); sys.path.insert(0, os.path.join(STUDIO, "engine"))
 WORK = os.path.join(C.ROOT, "_work")
 
-def slots_ahead(db, ch):
+def slots_ahead(db, ch, hrs=None):
     """free (date, time) slots of a channel within the buffer window.
     [CHANGED] a video planned at another time of that day (e.g. on the Mac panel) uses up one of that day's slots"""
-    st = db["settings"]; hrs = st.get("bufferHours", 30); now = C.now()
+    st = db["settings"]; hrs = hrs or st.get("bufferHours", 30); now = C.now()
     planned = [(v.get("date"), v.get("time")) for v in db["videos"] if v.get("channel") == ch and v.get("status") in ("plan", "uretiliyor", "yayin")]
     out = []
-    for d in range(0, 3):
+    for d in range(0, 5):
         day = str((now + datetime.timedelta(days=d)).date())
         free = [hm for hm in st["slots"][ch] if (day, hm) not in planned]
         extra = sum(1 for dd, hm in planned if dd == day and hm not in st["slots"][ch])
@@ -29,7 +29,7 @@ def next_topic(db, ch):
 
 def new_video(db, ch, topic, when):
     nos = [v.get("no") for v in db["videos"] if v.get("channel") == ch and isinstance(v.get("no"), (int, float))]
-    vid = ("mk-" if ch == "minik" else "av-") + C.now().strftime("%m%d%H%M%S")
+    vid = ("mk-" if ch == "minik" else "av-") + C.now().strftime("%m%d%H%M%S") + f"-{len(db['videos'])}"   # [FIX] unique when several are queued in one run
     v = dict(id=vid, channel=ch, no=int(max(nos or [0])) + 1, title=topic["title"], category=topic.get("category", ""), topicId=topic["id"],
              notes=topic.get("notes", ""), status="uretiliyor", where="cloud", date=str(when.date()), time=when.strftime("%H:%M"))
     db["videos"].append(v); topic["status"] = "secildi"; topic["videoId"] = vid
@@ -70,13 +70,16 @@ def produce(vid):
 if __name__ == "__main__":
     import ai as AI
     C.sh("git", "pull", "-q", "--rebase", check=False)
-    if len(sys.argv) > 1:
-        produce(sys.argv[1]); sys.exit()
+    args = [a for a in sys.argv[1:] if not a.startswith("--kanal=")]
+    only = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--kanal=")), "")   # [CHANGED] panel: per-channel "Şimdi üret"
+    if args:
+        produce(args[0]); sys.exit()
     db = C.load(); jobs = []
     for ch in ("avel", "minik"):
+        if only and ch != only: continue
         if db["settings"].get("paused", {}).get(ch): continue
         if ch == "minik" and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "minik_cloud.py")): continue
-        for when in slots_ahead(db, ch):
+        for when in (slots_ahead(db, ch, 96)[:1] if only else slots_ahead(db, ch)):   # panel button: the next free slot, one video
             t = next_topic(db, ch)
             if not t: print(ch, ": konu kalmadı"); break
             jobs.append(new_video(db, ch, t, when)["id"])
