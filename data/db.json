@@ -6104,10 +6104,12 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v04",
    "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "status": "uretiliyor",
+   "status": "hata",
    "where": "cloud",
    "date": "2026-12-16",
-   "time": "18:15"
+   "time": "18:15",
+   "error": " build_avel\n    res = writer.write(v[\"title\"], v.get(\"category\", \"\"), \"\", {\"webSearch\": True, \"claudeModel\": \"\"}, AI.claude_http, T.PROPS, notes=v.get(\"notes\", \"\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/writer.py\", line 307, in write\n    {\"x-api-key\": settings[\"anthropicKey\"], \"anthropic-version\": \"2023-06-01\", \"content-type\": \"application/json\"}, body)\n                  ~~~~~~~~^^^^^^^^^^^^^^^^\nKeyError: 'anthropicKey'\n",
+   "updated": "2026-12-15T15:01:21"
   }
  ],
  "topics": [
