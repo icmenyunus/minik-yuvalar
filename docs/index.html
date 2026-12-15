@@ -81,6 +81,22 @@ function vcard(v) {
     ${v.script ? `<details><summary>metin</summary><pre>${esc(v.script)}</pre></details>` : ''}
    </div></div></div>`;
 }
+// [CHANGED] estimated posting time per waiting topic: the i-th topic takes the i-th free slot (same rule as cloud/produce.py)
+function freeSlots(ch, n) {
+  const S = DB.settings, slots = [...S.slots[ch]].sort(), out = [], now = new Date();
+  const planned = DB.videos.filter(v => v.channel === ch && ['plan', 'uretiliyor', 'yayin'].includes(v.status)).map(v => v.date + ' ' + v.time);
+  for (let d = 0; out.length < n && d < 120; d++) {
+    const day = new Date(now.getTime() + d * 864e5).toLocaleDateString('sv', {timeZone: 'Europe/Istanbul'});
+    let free = slots.filter(hm => !planned.includes(day + ' ' + hm));
+    const extra = planned.filter(p => p.startsWith(day) && !slots.includes(p.slice(11))).length; free = free.slice(extra);
+    for (const hm of free) {
+      const t = new Date(day + 'T' + hm + ':00+03:00');
+      if (t > now) out.push(t);
+    }
+  }
+  return out.slice(0, n);
+}
+const fmt = t => t.toLocaleString('tr', {timeZone: 'Europe/Istanbul', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
 function render() {
   if (!TOKEN) return loginView();
   const ch = TAB, S = DB.settings, vs = DB.videos.filter(v => v.channel === ch);
@@ -96,8 +112,8 @@ function render() {
    <h2>Sıradaki</h2>${up.map(vcard).join('') || '<div class="mut">Planlı video yok. Otomatik üretim boş saatleri doldurur.</div>'}
    <h2>Konu listesi (${tops.length})</h2>
    <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>
-   ${tops.map((t, i) => `<div class="card row"><span class="mut">${i + 1}.</span><span class="grow">${esc(t.title)}</span>
-     <button class="sm" onclick="move('${t.id}',-1)">↑</button><button class="sm" onclick="move('${t.id}',1)">↓</button><button class="sm red" onclick="delTopic('${t.id}')">✕</button></div>`).join('')}
+   ${(() => { const fs = freeSlots(ch, tops.length); return tops.map((t, i) => `<div class="card row"><span class="mut">${i + 1}.</span><span class="grow">${esc(t.title)}<br><span class="mut">${S.paused[ch] ? 'otomatik üretim durdu' : (fs[i] ? '≈ ' + fmt(fs[i]) : '')}</span></span>
+     <button class="sm" onclick="move('${t.id}',-1)">↑</button><button class="sm" onclick="move('${t.id}',1)">↓</button><button class="sm red" onclick="delTopic('${t.id}')">✕</button></div>`).join(''); })()}
    <h2>Son paylaşılanlar</h2>${done.map(vcard).join('')}
    <p class="mut" style="margin-top:30px"><a href="https://github.com/${REPO}/actions" target="_blank">İşlem geçmişi</a> · <a href="#" onclick="logout()">Çıkış</a></p>`;
   $('#sync').textContent = new Date().toLocaleTimeString('tr', {hour: '2-digit', minute: '2-digit'});
