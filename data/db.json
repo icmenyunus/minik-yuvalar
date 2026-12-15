@@ -6089,10 +6089,12 @@
    "category": "Araba / Kış",
    "topicId": "avel-v03",
    "notes": "Kime gönderilir: Sokakta arabası olan herkese",
-   "status": "uretiliyor",
+   "status": "hata",
    "where": "cloud",
    "date": "2026-12-16",
-   "time": "12:30"
+   "time": "12:30",
+   "error": " build_avel\n    res = writer.write(v[\"title\"], v.get(\"category\", \"\"), \"\", {\"webSearch\": True, \"claudeModel\": \"\"}, AI.claude_http, T.PROPS, notes=v.get(\"notes\", \"\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/studio/writer.py\", line 307, in write\n    {\"x-api-key\": settings[\"anthropicKey\"], \"anthropic-version\": \"2023-06-01\", \"content-type\": \"application/json\"}, body)\n                  ~~~~~~~~^^^^^^^^^^^^^^^^\nKeyError: 'anthropicKey'\n",
+   "updated": "2026-12-15T15:01:17"
   },
   {
    "id": "av-1215150110-58",
