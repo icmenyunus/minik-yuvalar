@@ -74,6 +74,8 @@ function vcard(v) {
       <button class="sm" onclick="setTime('${v.id}')">Saati kaydet</button></div>` : `<div class="mut">${esc(v.date || '')} ${esc(v.time || '')}</div>`}
     <div class="row" style="margin-top:8px">
       ${v.release ? `<a href="${asset(v, 'video.mp4')}" target="_blank"><button class="sm">▶ İzle</button></a>` : ''}
+      ${v.release && v.status !== 'yayin' ? `<a href="${asset(v, 'video.mp4')}" download><button class="sm">⬇ Video</button></a><a href="${asset(v, 'kapak.png')}" download><button class="sm">⬇ Kapak</button></a>
+        <button class="sm" onclick="copyCap('${v.id}')">📋 Açıklama</button><button class="sm" onclick="manual('${v.id}')">✓ Elle paylaştım</button>` : ''}
       ${can ? `<button class="sm pri" onclick="postNow('${v.id}')">Şimdi paylaş</button><button class="sm red" onclick="stop('${v.id}')">Durdur</button>` : ''}
       ${cloud && ['hata', 'durdu', 'kacti'].includes(v.status) ? `<button class="sm" onclick="replan('${v.id}')">Tekrar planla</button><button class="sm" onclick="regen('${v.id}')">Yeniden üret</button>` : ''}
     </div>
@@ -143,6 +145,14 @@ function tab(c) { TAB = c; localStorage.setItem('tab', c); render(); }
 const setTime = id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; }, 'saat ' + id);
 const replan = id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; v.status = 'plan'; delete v.error; }, 'tekrar planla ' + id);
 const regen = id => edit(db => { const v = db.videos.find(x => x.id === id); v.status = 'uretiliyor'; delete v.error; }, 'yeniden üret ' + id).then(() => run('produce', id));
+// [CHANGED] manual posting while Instagram's API is blocked: download, copy caption, then mark it so the bot never posts it again
+async function copyCap(id) { try { await navigator.clipboard.writeText(V(id).caption || ''); toast('Açıklama kopyalandı'); } catch (e) { prompt('Açıklamayı kopyala:', V(id).caption || ''); } }
+async function manual(id) {
+  if (!confirm('Bu videoyu Instagram\'a kendin yükledin mi? Sistem artık bunu paylaşmayacak.')) return;
+  const v = V(id);
+  await edit(db => { const x = db.videos.find(x => x.id === id); x.status = 'yayin'; x.postedAt = new Date().toLocaleString('sv', {timeZone: 'Europe/Istanbul'}).slice(0, 16); x.manual = true; delete x.error; }, 'elle paylaşıldı ' + id);
+  if (v.issue) gh('/issues/' + v.issue, {method: 'PATCH', body: JSON.stringify({state: 'closed'})}).catch(() => {});
+}
 async function postNow(id) { if (!confirm('Bu video şimdi Instagram\'a gönderilsin mi?')) return; await run('publish', id); }
 async function stop(id) {
   if (!confirm('Bu video paylaşılmasın mı?')) return;
