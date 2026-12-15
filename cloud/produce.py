@@ -8,15 +8,19 @@ STUDIO = os.path.join(C.ROOT, "studio"); sys.path.insert(0, STUDIO); sys.path.in
 WORK = os.path.join(C.ROOT, "_work")
 
 def slots_ahead(db, ch):
-    """free (date, time) slots of a channel within the buffer window"""
+    """free (date, time) slots of a channel within the buffer window.
+    [CHANGED] a video planned at another time of that day (e.g. on the Mac panel) uses up one of that day's slots"""
     st = db["settings"]; hrs = st.get("bufferHours", 30); now = C.now()
-    taken = {(v.get("date"), v.get("time")) for v in db["videos"] if v.get("channel") == ch and v.get("status") in ("plan", "uretiliyor", "yayin")}
+    planned = [(v.get("date"), v.get("time")) for v in db["videos"] if v.get("channel") == ch and v.get("status") in ("plan", "uretiliyor", "yayin")]
     out = []
     for d in range(0, 3):
-        day = (now + datetime.timedelta(days=d)).date()
-        for hm in st["slots"][ch]:
+        day = str((now + datetime.timedelta(days=d)).date())
+        free = [hm for hm in st["slots"][ch] if (day, hm) not in planned]
+        extra = sum(1 for dd, hm in planned if dd == day and hm not in st["slots"][ch])
+        free = free[extra:]
+        for hm in free:
             t = datetime.datetime.strptime(f"{day} {hm}", "%Y-%m-%d %H:%M").replace(tzinfo=C.TZ)
-            if now < t <= now + datetime.timedelta(hours=hrs) and (str(day), hm) not in taken: out.append(t)
+            if now < t <= now + datetime.timedelta(hours=hrs): out.append(t)
     return out
 
 def next_topic(db, ch):
