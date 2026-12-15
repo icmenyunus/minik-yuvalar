@@ -6464,6 +6464,32 @@
    "igId": "18117483752143738",
    "igUrl": "https://www.instagram.com/reel/Dg-MPIgCbtd/",
    "postedAt": "2026-12-15 16:59"
+  },
+  {
+   "id": "av-1215192501-57",
+   "channel": "avel",
+   "no": 44,
+   "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
+   "category": "Araba / Kış",
+   "topicId": "avel-v03",
+   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-16",
+   "time": "10:15"
+  },
+  {
+   "id": "av-1215192501-58",
+   "channel": "avel",
+   "no": 45,
+   "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v04",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-16",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -9163,8 +9189,9 @@
    "title": "Kışın kaputa vurmadan arabayı çalıştırmak",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Sokakta arabası olan herkese"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Sokakta arabası olan herkese",
+   "videoId": "av-1215192501-57"
   },
   {
    "id": "avel-v04",
@@ -9173,8 +9200,9 @@
    "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
+   "videoId": "av-1215192501-58"
   },
   {
    "id": "avel-v05",
