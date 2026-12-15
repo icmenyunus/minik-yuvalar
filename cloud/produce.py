@@ -55,7 +55,7 @@ def produce(vid):
     d = os.path.join(WORK, vid); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     caption = (build_avel if v["channel"] == "avel" else build_minik)(v, d)
     # smaller file for the upload (same look), cover from the engine
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "video.mp4"), "-c:v", "libx264", "-crf", "20", "-preset", "medium",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "video.mp4"), "-c:v", "libx264", "-crf", "21", "-maxrate", "9M", "-bufsize", "18M", "-preset", "medium",   # [FIX] film grain made 300+ MB files; cap ~9 Mbit/s for Instagram
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", os.path.join(d, "final.mp4")], check=True)
     os.replace(os.path.join(d, "final.mp4"), os.path.join(d, "video.mp4"))
     open(os.path.join(d, "aciklama.txt"), "w", encoding="utf-8").write(caption)
