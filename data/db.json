@@ -6069,13 +6069,13 @@
     "twist": "Kocaman cırcır böceği mantise saldırıyor",
     "env": "Fileli dikey kutu, ev odası"
    },
-   "updated": "2026-12-15T09:54:25",
+   "updated": "2026-12-16T18:33:40",
    "audioName": "ElevenLabs · Alp",
    "outDir": "/Users/yunusicmen/Downloads/MinikYuvalar_14_Mantis",
    "where": "cloud",
    "release": "repo:mac/mk-14",
    "caption": "Mantisi küçük bir kavanoza koydun, ama deri değiştirirken düşüp kalıyor 🦗\n\nÇünkü mantis tepeden baş aşağı asılarak deri değiştirir. Yer yoksa ya da tutunacak yer yoksa düşer.\n\n✅ Yükseklik: mantisin boyunun en az 3 katı\n✅ Üstü fileli kutu (asılıp tutunabilsin, hava alsın)\n✅ Tırmanacağı ince dallar\n✅ Her gün hafif su püskürtme (damlalardan su içer)\n✅ Av: boyunun en fazla üçte biri kadar sinek\n❌ Kocaman cırcır böceği → deri değiştiren mantise zarar verebilir\n✅ Yenmeyen avı bir gün içinde çıkar\n\nHer gün bir evcil hayvanın doğru yuvasını kuruyoruz. Takip et, mantis seven arkadaşına gönder 👇\n\n#mantis #peygamberdevesi #böcek #evcilhayvan #minikyuvalar",
-   "error": ""
+   "error": "Instagram: RuntimeError: Instagram 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
   },
   {
    "id": "av-1215151945-56",
