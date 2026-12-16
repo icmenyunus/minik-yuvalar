@@ -10714,7 +10714,7 @@
   {
    "id": "mkt-03",
    "channel": "minik",
-   "order": 1,
+   "order": 2,
    "title": "Çinçilla",
    "category": "Çinçilla",
    "status": "bekliyor",
@@ -10732,7 +10732,7 @@
   {
    "id": "mkt-05",
    "channel": "minik",
-   "order": 2,
+   "order": 1,
    "title": "Beta balığı",
    "category": "Beta balığı",
    "status": "bekliyor",
