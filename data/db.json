@@ -7562,40 +7562,6 @@
    "release": "v-mk-1216130435-61",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKanaryanın kafesi cereyanlı balkonda, kanarya da artık şarkı söylemiyor.\n❌ Cereyanlı köşe, tünek yemliğin üstünde\n✅ Rüzgârsız köşe, farklı kalınlıkta tünekler, sepya kemiği, tünekler kapların yanında\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#kanarya #kanaryabakımı #evcilhayvan #kuşbakımı #minikyuvalar",
    "issue": 11
-  },
-  {
-   "id": "mk-1216140103-62",
-   "channel": "minik",
-   "no": 16,
-   "title": "Köpek yavrusu",
-   "category": "Köpek yavrusu",
-   "topicId": "mkt-02",
-   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-17",
-   "time": "18:15",
-   "script": "[worried] Yavru köpeğin yatağını kapı önüne koydun, gece ağlıyor.\n[serious] Sürüsünden ayrılınca korkar, kapı önü de soğuk.\n[calm] Geri saralım.\n[warm] Yavru yakınlık ister, o yüzden yatağı yatağının yanına koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[gentle] Anne sıcaklığı arar, o yüzden yumuşak oyuncak koy.\n[calm] Mesanesi küçüktür, o yüzden yatağın yanına çiş pedi ser.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[curious] Ama gece yarısı yavru çişi için sızlanıyor.\n[worried] Azarlarsan korkar, tuvaleti saklamayı öğrenir.\n[calm] Geri saralım.\n[warm] Sessizce dışarı çıkar, övüp yatağına geri koy.\n[gentle] Şimdi yavru yatağında sakince uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!",
-   "post": {
-    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKöpek yavrusu gece ağlıyor çünkü yatağı kapı önünde.\n❌ Yatak kapı önünde\n✅ Yatak senin yatağının yanında, yumuşak oyuncak ve çiş pedi ile\nGece ağlarsa azarlama; sessizce dışarı çıkar, övüp geri yatır.\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#köpekyavrusu #yavrubakımı #evcilhayvan #köpek #minikyuvalar",
-    "ytTitle": "Köpek yavrusu geceleri neden ağlıyor? Yatağı yanlış yerde!",
-    "ytDesc": "Yavru köpeğin yatağı kapı önündeyse gece ağlaması normaldir.\nYatağı yanına almak ve yumuşak bir oyuncak vermek güven verir.\nGece tuvalet çıkışlarında azarlamak yerine sakin kal ve öv.\nSağlık sorunlarında veterinerine danış.\n#köpekyavrusu #yavrubakımı #evcilhayvan #köpek #minikyuvalar",
-    "ytTags": "köpek yavrusu, yavru köpek gece ağlıyor, köpek yatağı, yavru köpek bakımı, köpek yavrusu uyku, tuvalet eğitimi, evcil hayvan, köpek eğitimi, yavru köpek yatağı nereye konur, minik yuvalar"
-   },
-   "cover": {
-    "hook": [
-     "KÖPEĞİM GECE",
-     "NEDEN AĞLIYOR?"
-    ],
-    "color": "#5B8DEF"
-   },
-   "scene": {
-    "wrong": "Salonda köpek yavrusunun ince yatağı kapı önünde, soğuk zemin ve ayak sesleri; yavru yatakta oturmuş ağlıyor.",
-    "right": "Yatak sahibinin yatağının hemen yanında; yatağın içinde yumuşak peluş oyuncak; yanında çiş pedi.",
-    "twist": "Yavru gece yarısı uyanıp çişi için sızlanıyor; sahibi azarlarsa yavru korkar. Çözüm: sessizce dışarı çıkarıp övmek ve yatağa geri koymak.",
-    "env": "Ev: salon, gece, loş sarı lamba ışığı, kanepe ve halı"
-   },
-   "updated": "2026-12-16T14:01:42"
   }
  ],
  "topics": [
@@ -10741,10 +10707,9 @@
    "order": 2,
    "title": "Köpek yavrusu",
    "category": "Köpek yavrusu",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "lastError": "p in used:\n           ^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0062\n",
-   "videoId": "mk-1216140103-62"
+   "lastError": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0049\n"
   },
   {
    "id": "mkt-03",
