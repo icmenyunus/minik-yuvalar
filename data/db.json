@@ -6890,7 +6890,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v04",
    "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "status": "plan",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-16",
    "time": "18:15",
@@ -7103,7 +7103,7 @@
     ],
     "hook_prop": {
      "name": "puffer_jacket",
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -7247,14 +7247,14 @@
       "p": 1,
       "at": "diyo",
       "do": "thumbs_up",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug"
      },
      {
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0,
+      "dur": 2,
       "face": "closed"
      },
      {
@@ -7325,7 +7325,7 @@
      "args": {
       "pump": true
      },
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -7467,14 +7467,14 @@
       "p": 1,
       "at": "diyo",
       "do": "thumbs_up",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug"
      },
      {
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0,
+      "dur": 2,
       "face": "closed"
      },
      {
