@@ -7645,7 +7645,328 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-17",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[confident] Avel buzlu yolda ışığa yaklaşıyo, frene tak tak tak pompalıyo. Avel diyo ki: Buzda frene pompalayarak basılır abi.\n\n[annoyed] Olum mal mısın? Arabanda ABS varsa o işi senin ayağından çok daha hızlı yapıyo, sen karışınca sistemi bozuyosun.\n\n[serious] Bak şimdi, ABS'li arabada frene sert ve sabit bas, bırakma. Pedal titreyip ayağını geri itebilir, bu normal. Sistem çalışıyo demek.\n\n[curious] Pompalarsan ABS'nin işini kesiyosun. Tekerlek kilitlenir, araba direksiyonu dinlemeden kayar. Pompalama sadece ABS'siz eski arabalarda yapılır.\n\n[mysterious] Üstelik ABS çalışırken direksiyon dinler, yani engelden kaçabilirsin. Ama buzda duruş mesafesi uzar, o yüzden mesafeyi önceden aç.\n\nKural basit: Gazdan erken çek. ABS'li arabada sert ve sabit bas. Pedal titrerse bırakma.\n\n[mischievously] Yeni ehliyet alıp buzda hâlâ frene pompalayan avellere at gitsin. [chuckles]",
+   "plan": {
+    "style": "flow",
+    "hook": [
+     "FRENE ASILIP MI",
+     "POMPALIYO MUSUN?"
+    ],
+    "hook_prop": {
+     "name": "car3d",
+     "args": {
+      "model": "sedan_red",
+      "view": "q_rear"
+     },
+     "scale": 1.0
+    },
+    "hook_face": "smug",
+    "hook_chip": [
+     "pompalıyo",
+     "BUZDA FREN"
+    ],
+    "olum": {
+     "chip": [
+      "ABS'Yİ BOZUYOSUN",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "karışınca",
+      "SİSTEME KARIŞMA",
+      "amber"
+     ]
+    },
+    "sets": {
+     "hook": {
+      "loc": "intersection",
+      "cam": "push",
+      "focus": "car",
+      "mood": "cold",
+      "fx": [
+       "snow",
+       "breath"
+      ],
+      "avel": "left"
+     },
+     "olum": {
+      "loc": "intersection",
+      "mood": "alarm",
+      "avel": "center",
+      "fx": []
+     },
+     "rule": {
+      "loc": "car_interior",
+      "cam": "travel",
+      "focus": "wheel",
+      "mood": "warm",
+      "avel": "center",
+      "fx": []
+     },
+     "final": {
+      "loc": "intersection",
+      "cam": "pull",
+      "focus": "avel",
+      "mood": "day",
+      "avel": "center",
+      "fx": []
+     }
+    },
+    "facts": [
+     {
+      "set": {
+       "loc": "highway",
+       "cam": "tilt",
+       "focus": "road",
+       "mood": "cold",
+       "fx": [
+        "snow"
+       ],
+       "avel": false
+      },
+      "card": {
+       "type": "timeline",
+       "title": "ABS'Lİ ARABADA FREN",
+       "steps": [
+        [
+         "sert",
+         "SERT BAS",
+         "FREN GELİR",
+         "green"
+        ],
+        [
+         "sabit",
+         "SABİT TUT",
+         "BIRAKMA",
+         "green"
+        ],
+        [
+         "titreyip",
+         "PEDAL TİTRER",
+         "NORMAL",
+         "amber"
+        ]
+       ]
+      },
+      "chips": []
+     },
+     {
+      "set": {
+       "loc": "garage",
+       "cam": "focus",
+       "focus": "tires",
+       "mood": "night",
+       "avel": false,
+       "fx": []
+      },
+      "prop": {
+       "name": "tire",
+       "args": {
+        "text": "KİLİTLENDİ"
+       }
+      },
+      "big": [
+       "kilitlenir",
+       "LASTİK KİLİTLENİR"
+      ],
+      "chips": [
+       [
+        "pompalarsan",
+        "ABS DEVRE DIŞI",
+        "red",
+        "x"
+       ],
+       [
+        "eski",
+        "SADECE ABS'SİZ ARABA",
+        "amber"
+       ]
+      ]
+     },
+     {
+      "set": {
+       "loc": "street",
+       "cam": "push",
+       "focus": "road",
+       "mood": "cold",
+       "fx": [
+        "snow"
+       ],
+       "avel": false
+      },
+      "card": {
+       "type": "checklist",
+       "title": "BUZDA YOL",
+       "items": [
+        [
+         "direksiyon",
+         "DİREKSİYON DİNLER"
+        ],
+        [
+         "mesafeyi",
+         "MESAFEYİ AÇ"
+        ]
+       ]
+      },
+      "chips": []
+     }
+    ],
+    "rule": [
+     [
+      "gazdan",
+      "1) GAZDAN ERKEN ÇEK"
+     ],
+     [
+      "sert",
+      "2) SERT VE SABİT BAS"
+     ],
+     [
+      "titrerse",
+      "3) TİTREYİNCE BIRAKMA"
+     ]
+    ],
+    "end": [
+     "BUZDA POMPALAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "BUZDA FRENE",
+     "l2": "POMPALIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "car3d",
+      "args": {
+       "model": "sedan_red",
+       "view": "q_rear"
+      }
+     },
+     "focus": [
+      0.5,
+      0.72
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "cool",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "tak",
+      "do": "kick",
+      "dur": 1.5,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.2,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.5,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "sistemi",
+      "do": "head_shake",
+      "dur": 1.8,
+      "face": "angry",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "gazdan",
+      "do": "point_up",
+      "dur": 1.8,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "sert",
+      "do": "explain",
+      "dur": 2.0,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "titrerse",
+      "do": "nod",
+      "dur": 1.8,
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "yeni",
+      "do": "arms_cross",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "shrug",
+      "dur": 1.8,
+      "prop": false
+     }
+    ],
+    "bubbles": [
+     {
+      "p": 1,
+      "at": "tak",
+      "n": 1,
+      "text": "TAK TAK TAK!",
+      "side": 1,
+      "dur": 0.9
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "n": 1,
+      "text": "OLUM!",
+      "side": -1,
+      "dur": 0.8
+     },
+     {
+      "p": 3,
+      "at": "titreyip",
+      "n": 1,
+      "text": "BRRR!",
+      "side": 1,
+      "dur": 0.8
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Buzlu yolda frene pompalayarak basılır\" 🚗❄️\nYeni ehliyet alan arkadaşına gönder 👇\n\nBuzlu yolda frene asılmak mı, pompalamak mı? ABS'li bir arabada frene sert ve sabit basılır, bırakılmaz. Pedal titreyebilir, bu normaldir; ABS çalışıyo demek.\n\nPompalamak ABS'nin işini bozar. Pompalama eski, ABS'siz arabalar için bir tekniktir.\n\nBuzda her şey gibi duruş mesafesi de uzar. Gazdan erken çek, mesafeyi aç. Buzda pompalayan avellere at gitsin. 👇",
+    "ig_tags": "#avel #buzluyol #abs #kışsürüşü #ehliyet",
+    "yt_title": "Buzlu yolda frene asılmak mı, pompalamak mı? 🚗❄️ #shorts",
+    "yt_desc": "ABS'li araçlarda buzlu yolda fren yaparken pedala sert ve sabit basılır, pompalanmaz. Pedaldaki titreme ABS'nin çalıştığını gösterir. Pompalama tekniği ABS'siz eski araçlar içindir.\n\nBuzda duruş mesafesi uzar; gazdan erken çekmek ve takip mesafesini açmak en önemli alışkanlıktır. Takip et, yeni ehliyet alan arkadaşına gönder. #avel #shorts #abs #kışsürüşü",
+    "yt_tags": "buzlu yolda fren,abs nedir,frene pompalamak,kışın araba kullanmak,yeni ehliyet,buzda fren nasıl yapılır,kış lastiği,sürüş tüyoları,shorts",
+    "yt_hashtags": "#avel #shorts #abs #buzluyol #kışsürüşü #araba #ehliyet",
+    "tt_desc": "Buzlu yolda frene pompalayarak mı basılır? ABS'li arabada sert ve sabit basılır, pedal titrerse bırakma. Yeni ehliyet alana gönder.",
+    "tt_tags": "#abs #buzluyol #kışsürüşü #ehliyet #araba",
+    "notes": "Doğrulama: ABS'li araçlarda genel öneri sert ve sabit fren, pompalamamak; pompalama ABS'siz araçlar için. Rakam ve ceza yazılmadı."
+   },
+   "updated": "2026-12-16T13:19:12"
   },
   {
    "id": "mk-1216130435-61",
