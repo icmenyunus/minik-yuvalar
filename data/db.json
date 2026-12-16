@@ -7782,7 +7782,28 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-17",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[worried] Beta balığını vazoya koydun, ısıtıcı yok ve kıpırdamıyor.\n[serious] Beta tropik sulardan gelir, soğukta uyuşur.\n[calm] Geri saralım.\n[confident] Beta sıcak su ister. O yüzden ısıtıcılı, yirmi litrelik akvaryum kur.\n[cheerful] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[gentle] Yüzgeçleri incedir. O yüzden sert plastik yerine ipek bitki koy.\n[curious] Yüzeyden nefes alır. O yüzden suyu kenardan biraz aşağıda tut.\n[excited] İşte şimdi mutlu bir beta!\n[worried] Ama beta heyecanlanınca sudan dışarı zıplıyor.\n[annoyed] Üstü açık, kaçış yolu hazır!\n[calm] Geri saralım.\n[serious] Zıplamaya karşı havalandırma delikli bir kapak tak.\n[warm] Şimdi beta yaprağın altında huzurla dinleniyor.\n[excited] Betalı arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBeta balığı vazoda yaşamaz, tropik sudan gelir.\n❌ Vazo, ısıtıcısız, açık üst\n✅ Isıtıcılı akvaryum, ipek bitki, delikli kapak\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Köpek yavrusu\n#minikyuvalar #betabalığı #akvaryum #evcilhayvan #balık",
+    "ytTitle": "Beta balığı vazoda neden kıpırdamıyor?",
+    "ytDesc": "Beta balığını vazoya koymak büyük bir hata.\nİşte ısıtıcılı, güvenli ve doğru beta yuvası.\nİpek bitki, hafif akış ve delikli kapak şart.\nHer gün bir evcil hayvan, doğru yuvasıyla.\n#betabalığı #akvaryum #evcilhayvan #minikyuvalar #balık",
+    "ytTags": "beta balığı, beta balığı bakımı, beta vazoda yaşar mı, akvaryum kurulumu, beta akvaryumu, ısıtıcı, balık bakımı, evcil hayvan, minik yuvalar, yeni başlayanlar"
+   },
+   "cover": {
+    "hook": [
+     "BETAM NEDEN",
+     "KIPIRDAMIYOR?"
+    ],
+    "color": "#3DA5FF"
+   },
+   "scene": {
+    "wrong": "Çalışma masasında cam vazo, içinde az su, tek beta, ısıtıcı ve filtre yok, üstü tamamen açık, birkaç renkli süs taşı.",
+    "right": "Isıtıcılı yirmi litrelik akvaryum, hafif akışlı filtre, ipek bitkiler, geniş yapraklı dinlenme yeri, su seviyesi kenarın biraz altında, sonda delikli kapak.",
+    "twist": "Üstü açık akvaryumdan beta zıplayıp masaya düşmek üzere; çözüm havalandırma delikli kapak.",
+    "env": "Çalışma masası, yanında lamba, defter ve laptop, akşam ışığı"
+   },
+   "updated": "2026-12-16T23:07:09"
   }
  ],
  "topics": [
