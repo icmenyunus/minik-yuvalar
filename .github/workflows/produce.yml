@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency: { group: uret, cancel-in-progress: false }
+concurrency: { group: "uret-${{ inputs.video || 'otomatik' }}", cancel-in-progress: false }   # [CHANGED] farklı videolar paralel üretilir, sıradaki iptal olmaz
 jobs:
   uret:
     runs-on: ubuntu-latest

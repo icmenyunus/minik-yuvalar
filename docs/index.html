@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-16a';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-16b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -84,6 +84,7 @@ function vcard(v) {
       ${v.release && v.status !== 'yayin' ? `<button class="sm" onclick="manual('${v.id}')">✓ Elle paylaştım</button>` : ''}
       ${can ? `<button class="sm pri" onclick="postNow('${v.id}')">Şimdi paylaş</button><button class="sm red" onclick="stop('${v.id}')">Durdur</button>` : ''}
       ${cloud && ['hata', 'durdu', 'kacti'].includes(v.status) ? `<button class="sm" onclick="replan('${v.id}')">Tekrar planla</button><button class="sm" onclick="regen('${v.id}')">Yeniden üret</button>` : ''}
+      ${cloud && v.status === 'plan' ? `<button class="sm" onclick="regen('${v.id}')">Yeniden üret</button>` : ''}
     </div>
     ${v.error ? `<details><summary>hata ayrıntısı</summary><pre>${esc(v.error)}</pre></details>` : ''}
     ${v.script ? `<details><summary>metin</summary><pre>${esc(v.script)}</pre></details>` : ''}

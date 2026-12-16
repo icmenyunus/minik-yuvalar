@@ -161,8 +161,12 @@ if __name__ == "__main__":
     if args:   # [CHANGED] virgülle birden çok video: "id1,id2"
         bad = 0
         for vid_ in [x.strip() for x in args[0].split(",") if x.strip()]:
+            old_ = next((x for x in C.load()["videos"] if x["id"] == vid_), {})
+            C.update(vid_, status="uretiliyor")             # [CHANGED] panelde "üretiliyor" görünsün, bekçi bu arada paylaşmasın
             try: produce(vid_)
-            except Exception: traceback.print_exc(); bad += 1
+            except Exception:
+                traceback.print_exc(); bad += 1
+                C.update(vid_, status="plan" if old_.get("release") else "hata", error=traceback.format_exc()[-300:])   # [FIX] eski video planda kalır
         sys.exit(1 if bad else 0)
     db = C.load(); jobs = []
     for ch in ("avel", "minik"):
