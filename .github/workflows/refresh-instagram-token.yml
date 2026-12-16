@@ -1,28 +1,34 @@
 name: instagram-token
-# Instagram anahtarlarını ayda iki kez yeniler (GH_PAT secret varsa yenisini kaydeder, yoksa uyarı kaydı açar)
+# [CHANGED] Facebook türü (EAA…) anahtarlar yenilenemez → sadece bitiş tarihine bakar, 10 günden az kaldıysa uyarır.
+# Instagram türü (IG…) anahtarlar yenilenir (GH_PAT varsa secret'a yazılır).
 on:
   schedule:
-    - cron: '0 3 1,15 * *'
+    - cron: '0 6 * * 1'   # [CHANGED] her pazartesi 09:00 TR
   workflow_dispatch:
 permissions:
   issues: write
+  contents: read
 jobs:
   yenile:
     runs-on: ubuntu-latest
     steps:
-      - name: yenile
+      - uses: actions/checkout@v4
+      - name: kontrol et
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
           HAS_PAT: ${{ secrets.GH_PAT != '' }}
           IG_MINIK_TOKEN: ${{ secrets.IG_MINIK_TOKEN }}
           IG_AVEL_TOKEN: ${{ secrets.IG_AVEL_TOKEN }}
         run: |
-          for name in IG_MINIK_TOKEN IG_AVEL_TOKEN; do
-            tok="${!name}"; [ -n "$tok" ] || continue
-            NEW=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$tok" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("access_token",""))' || true)
-            if [ -n "$NEW" ] && [ "$HAS_PAT" = "true" ]; then
-              gh secret set "$name" --body "$NEW" -R "${{ github.repository }}" && echo "$name yenilendi"
-            else
-              gh issue create -R "${{ github.repository }}" -t "⚠️ $name yenilenemedi" -b "@${{ github.repository_owner }} Instagram anahtarı otomatik yenilenemedi. Meta'dan yeni anahtar alıp secret'ı güncelle." || true
+          python3 cloud/token_check.py > /tmp/sonuc.txt
+          cut -f1,3 /tmp/sonuc.txt
+          while IFS=$'\t' read -r name state msg; do
+            if [[ "$state" == yeni:* ]] && [ "$HAS_PAT" = "true" ]; then
+              gh secret set "$name" -R "${{ github.repository }}" < "${state#yeni:}" && echo "$name kaydedildi"
+            elif [[ "$state" == yeni:* ]] || [ "$state" = "uyari" ]; then
+              title="⚠️ $name yakında bitiyor / yenilenemedi"
+              # [FIX] aynı başlıkla açık kayıt varsa tekrar açma
+              open=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq "[.[] | select(.title==\"$title\")] | length")
+              [ "$open" = "0" ] && gh issue create -R "${{ github.repository }}" -t "$title" -b "@${{ github.repository_owner }} $msg — Meta'dan yeni anahtar alıp secret'ı güncelle." || true
             fi
-          done
+          done < /tmp/sonuc.txt

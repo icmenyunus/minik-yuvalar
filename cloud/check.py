@@ -37,7 +37,10 @@ def ig(ch):
             me = igpost._req(f"https://{igpost.host(tok)}/v23.0/{want}?" + urllib.parse.urlencode({"fields": "username", "access_token": tok}))
         except RuntimeError as e:
             raise RuntimeError(f"{e} · anahtar {kind}, {len(tok)} karakter")
-        return "@" + me.get("username", "") + f" · anahtar {kind}"
+        sys.path.insert(0, os.path.dirname(__file__)); import token_check   # [CHANGED] anahtar bitiş tarihi
+        try: bitis = token_check.describe(tok)[0]
+        except Exception as e: bitis = "okunamadı: " + str(e)[:80]
+        return "@" + me.get("username", "") + f" · anahtar {kind} · bitiş: {bitis}"
     return f
 
 def engines():
