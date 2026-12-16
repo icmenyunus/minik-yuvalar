@@ -2,18 +2,24 @@
 EAA… (Facebook türü) anahtarlar yenilenemez; süresi debug_token ile okunur.
 IG… (Instagram türü) anahtarlar refresh_access_token ile yenilenir.
 Çıktı: her satır  AD<TAB>durum<TAB>mesaj   (durum: ok | yeni:<token dosyası> | uyari)"""
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 WARN_DAYS = 10
 
 def _get(url):
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:   # [FIX] Meta'nın kendi hata mesajını göster (anahtar yazılmaz)
+        try: msg = json.load(e).get("error", {}).get("message", "")
+        except Exception: msg = ""
+        raise RuntimeError(f"HTTP {e.code}: {msg}" if msg else f"HTTP {e.code}")
 
 def expiry(tok):
     """EAA anahtar için bitiş zamanı (epoch). 0 = süresiz. Hata olursa exception."""
     q = urllib.parse.urlencode({"input_token": tok, "access_token": tok})
-    d = _get("https://graph.facebook.com/debug_token?" + q)["data"]
+    d = _get("https://graph.facebook.com/v23.0/debug_token?"  # [FIX] sürümlü adres
+                  + q)["data"]
     if not d.get("is_valid", False):
         raise RuntimeError("anahtar geçersiz: " + str(d.get("error", {}).get("message", "")))
     return int(d.get("expires_at") or 0)
