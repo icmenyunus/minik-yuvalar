@@ -7810,7 +7810,28 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-17",
-   "time": "10:15"
+   "time": "10:15",
+   "script": "[worried] Kanaryanın kafesini cereyanlı balkona koydun ve artık şarkı söylemiyor.\n[serious] Kanaryalar rüzgârda üşür, üşüyen kanarya susar.\n[calm] Geri saralım.\n[gentle] Kanarya rüzgârsız yer sever, o yüzden kafesi korunaklı köşeye al.\n[warm] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[curious] Kanarya sürekli zıplar, o yüzden farklı kalınlıkta üç dal tünek tak.\n[gentle] Gaga sürekli uzar, o yüzden kafese bir sepya kemiği as.\n[excited] İşte şimdi mutlu bir kanarya!\n[serious] Ama tüneği yemlikle suluğun tam üstüne koymuşsun.\n[annoyed] Kanarya orada tünerse pisliği kaplara düşer.\n[calm] Geri saralım.\n[gentle] Tünekleri kapların yanına koy, üstüne değil.\n[warm] Şimdi kanarya rahatça tüneyip şarkı söylüyor!\n[excited] Kanarya olan arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKanaryanın kafesi cereyanlı balkonda, kanarya da artık şarkı söylemiyor.\n❌ Cereyanlı köşe, tünek yemliğin üstünde\n✅ Rüzgârsız köşe, farklı kalınlıkta tünekler, sepya kemiği, tünekler kapların yanında\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#kanarya #kanaryabakımı #evcilhayvan #kuşbakımı #minikyuvalar",
+    "ytTitle": "Kanaryam Neden Şarkı Söylemiyor? Balkondaki Gizli Hata",
+    "ytDesc": "Kanaryanın kafesi cereyanlı balkonda durursa üşür ve susar.\nRüzgârsız köşe, farklı kalınlıkta tünekler ve sepya kemiği ile doğru yuvayı kurduk.\nSon sahnedeki küçük hataya dikkat et!\nSağlık sorunlarında veterinere danış.\n#kanarya #kanaryabakımı #evcilhayvan #petcare #minikyuvalar",
+    "ytTags": "kanarya, kanarya bakımı, kanarya kafesi, kanarya neden şarkı söylemez, kanarya tüneği, sepya kemiği, balkonda kanarya, evcil hayvan, minik yuvalar, kanarya yuvası"
+   },
+   "cover": {
+    "hook": [
+     "KANARYAM NEDEN",
+     "SUSTU?"
+    ],
+    "color": "#FFD23F"
+   },
+   "scene": {
+    "wrong": "Balkonda açık, rüzgâr alan bir köşede asılı kafes; içinde tek düz tünek, boş ve soluk görünen ortam; tüyleri kabarık, üşümüş bir sarı kanarya.",
+    "right": "Balkonun rüzgâr almayan, aydınlık köşesinde kafes; farklı kalınlıkta üç doğal dal tünek; kafese asılı sepya kemiği; yemlik ve suluk ayrı kaplarda.",
+    "twist": "Tünek yemlik ve suluğun tam üstüne yerleşmiş; kanarya orada tüneyince pislik kapların içine düşüyor. Çözüm: tünekler kapların yanına kaydırılır.",
+    "env": "Camlı, korunaklı balkon köşesi; kış akşamı ışığı, duvar dibinde küçük bir sehpa."
+   },
+   "updated": "2026-12-16T13:31:33"
   },
   {
    "id": "mk-1216130435-62",
