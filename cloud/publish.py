@@ -44,8 +44,14 @@ def post(vid, force):
         C.download(v["release"], "video.mp4", d)
         with GIT: cover = cover_url(v, d)
         at = None if force or not t else t.timestamp()
-        res = igpost.publish(C.load()["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""),
-                             log=lambda m: print(vid, m), cover_url=cover, at=at)
+        for k in range(3):   # [FIX] Instagram bazen "ProcessingFailedError" veriyo: 3 dk arayla 3 deneme
+            try:
+                res = igpost.publish(C.load()["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""),
+                                     log=lambda m: print(vid, m), cover_url=cover, at=at)
+                break
+            except Exception:
+                if k == 2: raise
+                traceback.print_exc(); print(vid, "tekrar denenecek"); time.sleep(180)
         with GIT:
             C.update(vid, status="yayin", igId=res.get("id"), igUrl=res.get("permalink"), postedAt=C.now().strftime("%Y-%m-%d %H:%M"), error="")   # [FIX] clear an earlier failed try
             if v.get("issue"): C.comment_close(v["issue"], f"✅ Paylaşıldı: {res.get('permalink') or ''}")
