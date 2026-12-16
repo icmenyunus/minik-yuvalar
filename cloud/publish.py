@@ -67,5 +67,35 @@ def main(force=None):
     for j in jobs: j.start()          # aynı saatteki iki kanal birlikte, tam saatinde
     for j in jobs: j.join()
 
+def watch(hours=5.2):
+    """[CHANGED] GitHub'ın 15 dk'lık zamanlayıcısı güvenilmez (saatlerce atlıyor). Bekçi: ~5 saat açık kalır,
+    her dakika planı okur, saati yaklaşan videoyu tam saatinde paylaşır; 02:00 ve 14:00'te üretimi başlatır.
+    Bitince workflow kendini yeniden başlatır."""
+    end = C.now() + datetime.timedelta(hours=hours); started, jobs, fired = set(), [], set()
+    while C.now() < end:
+        try:
+            with GIT:
+                C.sh("git", "pull", "-q", "--rebase", check=False)
+                vids = [dict(v) for v in C.load()["videos"]]
+            now = C.now()
+            for v in vids:
+                if v.get("where") != "cloud" or v.get("status") != "plan" or v["id"] in started: continue
+                t = C.due(v)
+                if not t or t > now + LEAD or t > end: continue        # sonraki bekçiye kalır
+                if now - t > datetime.timedelta(hours=6):
+                    with GIT: C.update(v["id"], status="kacti")
+                    started.add(v["id"]); continue
+                started.add(v["id"]); j = threading.Thread(target=post, args=(v["id"], None)); j.start(); jobs.append(j)
+            key = now.strftime("%Y-%m-%d %H")
+            if now.hour in (2, 14) and now.minute < 30 and key not in fired:   # üretim zamanı
+                fired.add(key); print("üretim başlatılıyor", key)
+                C.sh("gh", "workflow", "run", "produce.yml", "--ref", "main", "-R", C.REPO, check=False)
+        except Exception:
+            traceback.print_exc()
+        time.sleep(60)
+    for j in jobs: j.join()
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    a = sys.argv[1] if len(sys.argv) > 1 else ""
+    if a == "--watch": watch()
+    else: main(a or None)

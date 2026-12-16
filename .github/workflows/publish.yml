@@ -1,28 +1,38 @@
 name: paylas
-# Her 15 dakikada bakar; saati 60 dk içinde olan videoyu önceden yükler ve TAM saatinde yayınlar. Bildirim kaydı kapatılan video gönderilmez.
+# [CHANGED] Bekçi: ~5 saat açık kalır, videoyu TAM saatinde paylaşır, 02:00/14:00'te üretimi başlatır, bitince kendini yeniden başlatır.
+# GitHub'ın zamanlayıcısı sadece bekçi durursa yeniden başlatmak için yedek. "video" verilirse o videoyu hemen paylaşır.
 on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       video:
-        description: 'Bu videoyu şimdi paylaş (id)'
+        description: 'Bu videoyu şimdi paylaş (id) — boş = bekçiyi başlat'
         required: false
 permissions:
   contents: write
   issues: write
-concurrency: { group: "paylas-${{ inputs.video || 'zamanli' }}", cancel-in-progress: false }   # [CHANGED] 'Şimdi paylaş' bekleyen çalışmanın arkasında kalmasın
+  actions: write
+concurrency: { group: "paylas-${{ inputs.video || 'bekci' }}", cancel-in-progress: false }
 jobs:
   paylas:
     runs-on: ubuntu-latest
-    timeout-minutes: 100   # [CHANGED] saatini bekleyebilsin
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: paylaş
         env:
           IG_MINIK_TOKEN: ${{ secrets.IG_MINIK_TOKEN }}
           IG_AVEL_TOKEN: ${{ secrets.IG_AVEL_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-        run: python cloud/publish.py ${{ inputs.video }}
+        run: |
+          git config user.name minik-bot; git config user.email bot@users.noreply.github.com
+          python cloud/publish.py ${{ inputs.video || '--watch' }}
+      - name: bekçiyi yeniden başlat
+        if: ${{ !inputs.video && !cancelled() }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run publish.yml --ref main -R ${{ github.repository }}
