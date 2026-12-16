@@ -7562,6 +7562,19 @@
    "release": "v-mk-1216130435-61",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKanaryanın kafesi cereyanlı balkonda, kanarya da artık şarkı söylemiyor.\n❌ Cereyanlı köşe, tünek yemliğin üstünde\n✅ Rüzgârsız köşe, farklı kalınlıkta tünekler, sepya kemiği, tünekler kapların yanında\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#kanarya #kanaryabakımı #evcilhayvan #kuşbakımı #minikyuvalar",
    "issue": 11
+  },
+  {
+   "id": "mk-1216140103-62",
+   "channel": "minik",
+   "no": 16,
+   "title": "Köpek yavrusu",
+   "category": "Köpek yavrusu",
+   "topicId": "mkt-02",
+   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-17",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -10707,9 +10720,10 @@
    "order": 2,
    "title": "Köpek yavrusu",
    "category": "Köpek yavrusu",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "lastError": "p in used:\n           ^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0062\n"
+   "lastError": "p in used:\n           ^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0062\n",
+   "videoId": "mk-1216140103-62"
   },
   {
    "id": "mkt-03",
