@@ -34,7 +34,7 @@ def host(token):
     return "graph.facebook.com" if token.strip().startswith("EAA") else "graph.instagram.com"
 
 
-def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=None, at=None):
+def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=None, at=None, video_url=None):
     """returns {"id","permalink"}. at: epoch saniye — video önceden yüklenir, tam bu anda yayınlanır"""
     token = token.strip(); G = host(token)
     size = __import__("os").path.getsize(video_path)
@@ -47,7 +47,16 @@ def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=N
     log("Instagram: video yükleniyor…")
     with open(video_path, "rb") as f:
         data = f.read()
-    _req(uri, data, {"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size), "Content-Type": "application/octet-stream"}, timeout=600)
+    try:
+        _req(uri, data, {"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size), "Content-Type": "application/octet-stream"}, timeout=600)
+    except RuntimeError as e:   # [FIX] yükleme sunucusu "ProcessingFailedError" verirse: Instagram videoyu herkese açık linkten kendisi çeksin
+        if not video_url: raise
+        log(f"Instagram: yükleme reddedildi ({str(e)[:80]}), linkten deneniyor…")
+        c = _req(f"https://{G}/{V}/{user_id}/media",
+                 urllib.parse.urlencode(dict({"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true",
+                                              "access_token": token, "is_ai_generated": "true"},
+                                             **({"cover_url": cover_url} if cover_url else {}))).encode())
+        cid = c["id"]
     for i in range(60):
         time.sleep(10)
         st = _req(f"https://{G}/{V}/{cid}?" + urllib.parse.urlencode({"fields": "status_code,status", "access_token": token}))

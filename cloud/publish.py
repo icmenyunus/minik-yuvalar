@@ -44,10 +44,12 @@ def post(vid, force):
         C.download(v["release"], "video.mp4", d)
         with GIT: cover = cover_url(v, d)
         at = None if force or not t else t.timestamp()
+        rel = v["release"]   # [FIX] yedek yol: Instagram videoyu bu linkten çeker
+        vurl = f"https://raw.githubusercontent.com/{C.REPO}/main/{rel[5:]}/video.mp4" if rel.startswith("repo:") else f"https://github.com/{C.REPO}/releases/download/{rel}/video.mp4"
         for k in range(3):   # [FIX] Instagram bazen "ProcessingFailedError" veriyo: 3 dk arayla 3 deneme
             try:
                 res = igpost.publish(C.load()["settings"]["ig"][v["channel"]], tok, os.path.join(d, "video.mp4"), v.get("caption", ""),
-                                     log=lambda m: print(vid, m), cover_url=cover, at=at)
+                                     log=lambda m: print(vid, m), cover_url=cover, at=at, video_url=vurl)
                 break
             except Exception:
                 if k == 2: raise
