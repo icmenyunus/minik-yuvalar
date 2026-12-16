@@ -732,7 +732,7 @@ def cover(plan, out):
     if pr is not None and c.get("style", "focus") == "focus":  # [CHANGED] v3 cover: the mistake is the hero + hotspot ring
         from cover2 import make_cover_focus
         return make_cover_focus(out, c.get("theme", "red"), c.get("l1", hl[0]), c.get("l2", hl[1]), pr,
-                                tuple(c.get("focus", (0.5, 0.45))), tag=c.get("tag"), face=c.get("face", "shock"), top=c.get("top"))
+                                tuple(c.get("focus", (0.5, 0.45))), tag=c.get("tag"), face=c.get("face", "shock"), top=c.get("top"), marks=c.get("marks", True))
     sc = fitted(pr, 520, 520, c.get("scale", 1.0)) if pr is not None else 1.0
     make_cover(out, c.get("theme", "red"), c.get("l1", hl[0]), c.get("l2", hl[1]), c.get("face", "shock"), pr,
                tuple(c.get("xy", (770, 950))), sc, c.get("rot", 0), tag=c.get("tag"), badge=c.get("badge"),

@@ -7014,7 +7014,8 @@
      "top": "HERKES BÖYLE YAPIYO",
      "prop": {
       "name": "toothbrush"
-     }
+     },
+     "marks": true
     },
     "acts": [
      {
@@ -7233,7 +7234,8 @@
      "focus": [
       0.5,
       0.45
-     ]
+     ],
+     "marks": true
     },
     "acts": [
      {
@@ -7453,7 +7455,8 @@
      "focus": [
       0.5,
       0.6
-     ]
+     ],
+     "marks": true
     },
     "acts": [
      {

@@ -117,7 +117,7 @@ def make_cover(out, theme, l1, l2, face, prop=None, prop_xy=(780, 980), prop_sca
     cv.convert("RGB").save(out, quality=95)
 
 
-def make_cover_focus(out, theme, l1, l2, prop, focus=(0.5, 0.5), tag=None, face="shock", top=None):
+def make_cover_focus(out, theme, l1, l2, prop, focus=(0.5, 0.5), tag=None, face="shock", top=None, marks=True):  # [CHANGED] marks=False: kırmızı halka, "?" ve kırmızı etiket yok
     """[CHANGED] cover v3: the mistake itself is the hero. Big prop in the middle, red ring on the moment that matters
     (curiosity hotspot, never the result), animated-rig Avel reacting at the bottom, tag chip, optional top label."""
     import puppet as pp
@@ -130,13 +130,14 @@ def make_cover_focus(out, theme, l1, l2, prop, focus=(0.5, 0.5), tag=None, face=
         px, py = int(W / 2 + 40 - ps.width / 2), int(930 - ps.height / 2)
         cv.alpha_composite(ps, (px, py))
         # hotspot ring + '?' sticker
-        fx = px + (ps.width - p.width) / 2 + focus[0] * p.width
-        fy = py + (ps.height - p.height) / 2 + focus[1] * p.height
-        d = ImageDraw.Draw(cv)
-        for wdt, col in ((34, OL), (20, (235, 35, 45, 255))):
-            d.ellipse((fx - 120, fy - 120, fx + 120, fy + 120), outline=col, width=wdt)
-        q = chip("?", (255, 214, 10, 255), size=110)
-        cv.alpha_composite(q, (int(fx - 120 - q.width), int(fy - 150)))
+        if marks:
+            fx = px + (ps.width - p.width) / 2 + focus[0] * p.width
+            fy = py + (ps.height - p.height) / 2 + focus[1] * p.height
+            d = ImageDraw.Draw(cv)
+            for wdt, col in ((34, OL), (20, (235, 35, 45, 255))):
+                d.ellipse((fx - 120, fy - 120, fx + 120, fy + 120), outline=col, width=wdt)
+            q = chip("?", (255, 214, 10, 255), size=110)
+            cv.alpha_composite(q, (int(fx - 120 - q.width), int(fy - 150)))
     # Avel reacting (hands up, shocked) bottom-left
     g = pp.gesture("shock", 0.8, 1.6) if face == "shock" else {"expr": face}
     g.pop("hop", None); g.pop("squash", None); g["expr"] = face; g["lean"] = 0
@@ -148,7 +149,7 @@ def make_cover_focus(out, theme, l1, l2, prop, focus=(0.5, 0.5), tag=None, face=
     if top:  # small label above the band
         tl = chip(top, (255, 214, 10, 255), size=56)
         cv.alpha_composite(tl, (int(W / 2 - tl.width / 2), 40))
-    if tag:
+    if tag and marks:
         tg = chip(tag, (225, 40, 50, 255), size=76).rotate(5, expand=True, resample=Image.BICUBIC)
         cv.alpha_composite(tg, (int(W - tg.width - 30), 1560))
     cv.convert("RGB").save(out, quality=95)

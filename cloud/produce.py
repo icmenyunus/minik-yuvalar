@@ -117,6 +117,7 @@ def build_avel(v, d):
     if isinstance(om, dict) and "screen" not in om:
         om = {k: x for k, x in om.items() if k not in ("cam", "focus", "to", "zoom", "then", "shots")}
         om.update(avel="center", avel_x=540); v["plan"]["sets"]["olum"] = om
+    v["plan"].setdefault("cover", {}).setdefault("marks", False)   # [CHANGED] kapakta kırmızı halka/"?"/kırmızı etiket yok (16.12 sonrası)
     AI.tts(v["script"], DB["settings"]["voices"]["avel"], DB["settings"]["tts"], os.path.join(d, "ses.mp3"))
     T.build(v["plan"], v["script"], os.path.join(d, "ses.mp3"), d, no=v.get("no"), log=print)
     post = v.get("post") or {}
