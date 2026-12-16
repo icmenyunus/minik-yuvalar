@@ -12,7 +12,8 @@ def cover_url(v, d):
     try:
         C.download(v["release"], "kapak.png", d)
         os.makedirs(os.path.join(C.ROOT, "covers"), exist_ok=True); rel = f"covers/{v['id']}.jpg"
-        C.sh("ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "kapak.png"), "-q:v", "3", os.path.join(C.ROOT, rel))
+        from PIL import Image   # [FIX] ffmpeg yerine
+        Image.open(os.path.join(d, "kapak.png")).convert("RGB").save(os.path.join(C.ROOT, rel), quality=88)
         C.sh("git", "add", rel); C.sh("git", "-c", "user.name=minik-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", f"kapak {v['id']}")
         C.sh("git", "pull", "-q", "--rebase"); C.sh("git", "push", "-q")
         return f"https://raw.githubusercontent.com/{C.REPO}/main/{rel}"

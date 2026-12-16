@@ -23,8 +23,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: ffmpeg
-        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: pillow   # [FIX] apt ile ffmpeg kurulumu 15+ dk takılıyodu; kapak dönüştürme artık Pillow ile
+        timeout-minutes: 3
+        run: pip install -q pillow
       - name: paylaş
         env:
           IG_MINIK_TOKEN: ${{ secrets.IG_MINIK_TOKEN }}
