@@ -7266,7 +7266,370 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-17",
-   "time": "10:15"
+   "time": "10:15",
+   "script": "[confident] Avel kalın şişme montuyla arabaya biniyo, kemeri montun üstünden bağlıyo. Çocuğu da aynı şekilde koltuğa kayışlıyo. Avel diyo ki: [sarcastic] Mont kalın, kemer takılı, bana bir şey olmaz.\n\n[annoyed] Olum mal mısın? [sighs] O kemer seni değil, montun içindeki havayı sıkıyo.\n\n[serious] Bak şimdi, kalın montun dolgusu havayla dolu. Kaza anında kuvvet gelince dolgu ezilip sıkışıyo, kemer ya da koşum gevşiyo.\n\n[curious] Bağlıyken sıkı hissediyosun, çünkü mont yumuşak duruyo. Ama kemerle vücudun arasında görünmeyen bir boşluk kalıyo.\n\n[whispers] Çocukta iş daha ciddi, küçük vücut gevşek koşumdan kayabilir. [mysterious] Test basit: montlu bağla, montu çıkar, ayarına dokunmadan tekrar bağla. Gevşek kalıyosa mont boşluk yapıyo.\n\nKural basit: Montu çıkar. Çocuğu bağla, montu ya da battaniyeyi üstüne ört. Omuzdaki kayışı parmağınla tutam yapabiliyosan gevşektir.\n\n[chuckles] Çocuğunu montla bağlayan diğer avellere at gitsin.",
+   "plan": {
+    "style": "flow",
+    "hook": [
+     "KALIN MONTLA",
+     "KEMER TAKILIR MI?"
+    ],
+    "hook_prop": {
+     "name": "car3d",
+     "args": {
+      "model": "sedan_blue",
+      "view": "q_front"
+     },
+     "scale": 1.0
+    },
+    "hook_face": "smug",
+    "hook_chip": [
+     "kemeri",
+     "MONTUN ÜSTÜNDEN"
+    ],
+    "sets": {
+     "hook": {
+      "loc": "parking",
+      "cam": "push",
+      "focus": "car",
+      "mood": "night",
+      "fx": [],
+      "avel": "left",
+      "then": [
+       [
+        "kemeri",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          2.2,
+          2.6
+         ]
+        }
+       ],
+       [
+        "çocuğu",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          1.3,
+          1.5
+         ]
+        }
+       ],
+       [
+        "diyo",
+        {
+         "focus": "avel",
+         "to": "avel",
+         "zoom": [
+          1.8,
+          2.0
+         ]
+        }
+       ]
+      ]
+     },
+     "olum": {
+      "loc": "parking",
+      "mood": "alarm",
+      "avel": "center",
+      "fx": []
+     },
+     "rule": {
+      "loc": "street",
+      "cam": "travel",
+      "focus": "road",
+      "to": "road",
+      "zoom": [
+       1.7,
+       1.9
+      ],
+      "mood": "day",
+      "fx": [],
+      "avel": "center"
+     },
+     "final": {
+      "loc": "parking",
+      "cam": "pull",
+      "focus": "avel",
+      "mood": "day",
+      "fx": [],
+      "avel": "center"
+     }
+    },
+    "olum": {
+     "chip": [
+      "KEMER GEVŞİYO",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "havayı",
+      "MONT = HAVA",
+      "amber"
+     ],
+     "flash": false
+    },
+    "facts": [
+     {
+      "set": {
+       "loc": "intersection",
+       "cam": "travel",
+       "focus": "car",
+       "to": "crossing",
+       "zoom": [
+        1.4,
+        1.6
+       ],
+       "mood": "day",
+       "fx": [],
+       "avel": false
+      },
+      "card": {
+       "type": "timeline",
+       "title": "KAZA ANINDA",
+       "steps": [
+        [
+         "kaza",
+         "KAZA ANI",
+         "KUVVET GELİYO",
+         "amber"
+        ],
+        [
+         "dolgu",
+         "MONT EZİLİYO",
+         "HAVA ÇIKIYO",
+         "amber"
+        ],
+        [
+         "gevşiyo",
+         "KEMER GEVŞİYO",
+         "BOŞLUK KALIYO",
+         "red"
+        ]
+       ]
+      },
+      "chips": []
+     },
+     {
+      "set": {
+       "loc": "garage",
+       "cam": "focus",
+       "focus": "car",
+       "mood": "warm",
+       "fx": [],
+       "avel": false
+      },
+      "prop": {
+       "name": "car3d",
+       "args": {
+        "model": "sedan_white",
+        "view": "side"
+       }
+      },
+      "big": [
+       "boşluk",
+       "GÖRÜNMEZ BOŞLUK"
+      ],
+      "chips": [
+       [
+        "yumuşak",
+        "YUMUŞAK = SIKI DEĞİL",
+        "amber",
+        "x"
+       ],
+       [
+        "hissediyosun",
+        "SIKI HİSSEDİYOSUN",
+        "dark"
+       ],
+       [
+        "kemerle",
+        "KEMERLE VÜCUT ARASI",
+        "red"
+       ]
+      ]
+     },
+     {
+      "set": {
+       "loc": "car_interior",
+       "cam": "travel",
+       "focus": "dash",
+       "to": "mirror",
+       "zoom": [
+        1.5,
+        1.8
+       ],
+       "mood": "day",
+       "fx": [],
+       "avel": false
+      },
+      "card": {
+       "type": "checklist",
+       "title": "KOŞUM TESTİ",
+       "items": [
+        [
+         "montlu",
+         "MONTLU BAĞLA"
+        ],
+        [
+         "çıkar",
+         "MONTU ÇIKAR"
+        ],
+        [
+         "tekrar",
+         "TEKRAR BAĞLA, GEVŞEK Mİ?"
+        ]
+       ]
+      },
+      "chips": []
+     }
+    ],
+    "rule": [
+     [
+      "montu",
+      "1) MONTU ÇIKAR"
+     ],
+     [
+      "bağla",
+      "2) ÖNCE BAĞLA"
+     ],
+     [
+      "ört",
+      "3) ÜSTÜNE ÖRT"
+     ]
+    ],
+    "end": [
+     "MONTLA BAĞLAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "KALIN MONTLA",
+     "l2": "KEMER TAKAR MISIN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "car3d",
+      "args": {
+       "model": "sedan_blue",
+       "view": "q_front"
+      }
+     },
+     "focus": [
+      0.5,
+      0.45
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "wear_coat",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "arabaya",
+      "do": "sit",
+      "dur": 1.6,
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "kemeri",
+      "do": "show",
+      "dur": 1.6,
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "çocuğu",
+      "do": "point_right",
+      "dur": 1.4,
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.4,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "mal",
+      "do": "facepalm",
+      "dur": 2.2,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.3,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "çıkar",
+      "do": "explain",
+      "dur": 1.5,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "bağla",
+      "do": "nod",
+      "dur": 1.3,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "ört",
+      "do": "thumbs_up",
+      "dur": 1.6,
+      "prop": false
+     }
+    ],
+    "bubbles": [
+     {
+      "p": 1,
+      "at": "kemeri",
+      "n": 1,
+      "text": "ÇIT!",
+      "side": 1,
+      "dur": 0.9
+     },
+     {
+      "p": 6,
+      "at": "bağla",
+      "n": 1,
+      "text": "TAK!",
+      "side": -1,
+      "dur": 0.9
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Mont kalın, kemer takılı, bana bir şey olmaz\" 🧥🚗\nÇocuğunu montla bağlayan ablana gönder 👇\n\nKalın şişme montun dolgusu havayla dolu. Kaza anında kuvvet gelince dolgu ezilir, kemer ya da çocuk koltuğunun koşumu gevşer. Bağlıyken sıkı hissedersin ama mont ile vücut arasında görünmeyen bir boşluk kalır.\n\nKış arabada kalın montla emniyet kemeri takmak güvenli mi diye soruyosan: montu çıkar, çocuğu bağla, montu ya da battaniyeyi üstüne ört. Omuzdaki kayışı parmağınla tutam yapabiliyosan gevşektir.\n\nÇocuğunu montla bağlayan o avele at gitsin. 👇",
+    "ig_tags": "#avel #emniyetkemeri #cocukkoltugu #arabaguvenligi #kisaraba",
+    "yt_title": "Kalın montla emniyet kemeri takılır mı? 🧥🚗 #shorts",
+    "yt_desc": "Kalın şişme mont, emniyet kemeri ya da çocuk koltuğu koşumu ile vücut arasında boşluk bırakabilir. Kaza anında mont dolgusu ezilince kemer gevşeyebilir.\n\nGüvenli yol: montu çıkarıp bağlanmak, ardından montu ya da battaniyeyi üstüne örtmek. Omuzdaki koşum kayışını parmakla tutam yapabiliyorsan gevşektir. Takip et, çocuğunu montla bağlayan arkadaşına gönder.\n\n#avel #emniyetkemeri #cocukkoltugu #kisaraba",
+    "yt_tags": "emniyet kemeri, kalın mont, çocuk koltuğu, çocuk oto koltuğu, kışın araba, araba güvenliği, koşum, kaza, mont ile kemer, shorts",
+    "yt_hashtags": "#avel #shorts #emniyetkemeri #cocukkoltugu #arabaguvenligi #kisaraba #mont",
+    "tt_desc": "Kalın montla emniyet kemeri takılır mı? Mont dolgusu kaza anında ezilir, kemer ve koşum gevşer. Montu çıkar, çocuğu bağla, montu üstüne ört.",
+    "tt_tags": "#emniyetkemeri #cocukkoltugu #arabaguvenligi #kisaraba #mont"
+   },
+   "updated": "2026-12-16T13:05:44"
   },
   {
    "id": "av-1216130435-60",
