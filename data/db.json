@@ -7470,7 +7470,7 @@
    "category": "Araba / Kış",
    "topicId": "avel-v07",
    "notes": "Kime gönderilir: Yeni ehliyet alan arkadaşına",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-17",
    "time": "18:15",
@@ -7794,9 +7794,10 @@
     "tt_tags": "#abs #buzluyol #kışsürüşü #ehliyet #araba",
     "notes": "Doğrulama: ABS'li araçlarda genel öneri sert ve sabit fren, pompalamamak; pompalama ABS'siz araçlar için. Rakam ve ceza yazılmadı."
    },
-   "updated": "2026-12-16T13:31:02",
+   "updated": "2026-12-16T13:31:04",
    "release": "v-av-1216130435-60",
-   "caption": "\"Buzlu yolda frene pompalayarak basılır\" 🚗❄️\nYeni ehliyet alan arkadaşına gönder 👇\n\nBuzlu yolda frene asılmak mı, pompalamak mı? ABS'li bir arabada frene sert ve sabit basılır, bırakılmaz. Pedal titreyebilir, bu normaldir; ABS çalışıyo demek.\n\nPompalamak ABS'nin işini bozar. Pompalama eski, ABS'siz arabalar için bir tekniktir.\n\nBuzda her şey gibi duruş mesafesi de uzar. Gazdan erken çek, mesafeyi aç. Buzda pompalayan avellere at gitsin. 👇\n\n#avel #buzluyol #abs #kışsürüşü #ehliyet"
+   "caption": "\"Buzlu yolda frene pompalayarak basılır\" 🚗❄️\nYeni ehliyet alan arkadaşına gönder 👇\n\nBuzlu yolda frene asılmak mı, pompalamak mı? ABS'li bir arabada frene sert ve sabit basılır, bırakılmaz. Pedal titreyebilir, bu normaldir; ABS çalışıyo demek.\n\nPompalamak ABS'nin işini bozar. Pompalama eski, ABS'siz arabalar için bir tekniktir.\n\nBuzda her şey gibi duruş mesafesi de uzar. Gazdan erken çek, mesafeyi aç. Buzda pompalayan avellere at gitsin. 👇\n\n#avel #buzluyol #abs #kışsürüşü #ehliyet",
+   "issue": 10
   },
   {
    "id": "mk-1216130435-61",
