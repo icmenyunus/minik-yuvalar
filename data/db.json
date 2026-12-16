@@ -6890,7 +6890,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v04",
    "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "status": "plan",
+   "status": "durdu",
    "where": "cloud",
    "date": "2026-12-16",
    "time": "18:15",
@@ -7083,7 +7083,7 @@
    "release": "v-av-1215192501-58",
    "caption": "\"Dişi fırçalayınca bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nFırçadan sonra ağzı bol suyla çalkalayınca macundaki florun bir kısmını da atmış oluyosun. Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo.\n\nDiş fırçalayınca ağzı çalkalamak yanlış mı diye soranlar için kısa kural: tükür, çalkalama. Gargara kullanıyosan fırçadan ayrı bir zamanda kullan.\n\nBol suyla çalkalayan o avele at gitsin. 👇\n\n#avel #dişsağlığı #diştemizliği #florlumacun #ağızbakımı",
    "issue": 14,
-   "error": "Instagram: RuntimeError: Instagram 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+   "error": "yerine av-1215192501-58b paylaşılıyor"
   },
   {
    "id": "av-1216130435-59",
@@ -7563,6 +7563,208 @@
    "release": "v-mk-1216130435-61",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKanaryanın kafesi cereyanlı balkonda, kanarya da artık şarkı söylemiyor.\n❌ Cereyanlı köşe, tünek yemliğin üstünde\n✅ Rüzgârsız köşe, farklı kalınlıkta tünekler, sepya kemiği, tünekler kapların yanında\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#kanarya #kanaryabakımı #evcilhayvan #kuşbakımı #minikyuvalar",
    "issue": 11
+  },
+  {
+   "id": "av-1215192501-58b",
+   "channel": "avel",
+   "no": 45,
+   "title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v04",
+   "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
+   "status": "plan",
+   "where": "cloud",
+   "date": "2026-12-16",
+   "time": "18:15",
+   "script": "[confident] Avel dişini fırçalıyo, musluğa yapışıp ağzını bol bol çalkalıyo. Avel diyo ki: [smug] \"Köpük kalmasın, ağzım tertemiz olsun.\"\n\n[annoyed] Olum mal mısın? [sarcastic] Dişine sürdüğün macunu sudan geçirip lavaboya akıtıyosun.\n\n[serious] Bak şimdi, macundaki flor dişi güçlendiriyo. İki dakika fırçalayıp emeği lavaboya döküyosun. Bol suyla çalkalayınca o florun bir kısmını ağzından atıyosun, koruma azalıyo.\n\n[curious] Neden böyle yapıyosun? [chuckles] Çünkü köpük ağızda kalınca rahatsız ediyo, temizlik hissi suyla geliyo. Ama o köpük işini yapıyo, sen elinle yok ediyosun.\n\n[whispers] Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo. [mysterious] Gargara kullanıyosan onu da fırçadan hemen sonra değil, günün başka bir saatinde kullan.\n\nKural basit: [serious] Tükür, çalkalama. Ağzında köpük kalması normal. Gargarayı fırçadan ayrı kullan.\n\n[excited] Dişini fırçalayıp bol suyla çalkalayan kardeşin gibi avellere at gitsin. [laughs]",
+   "plan": {
+    "hook": [
+     "DİŞİ FIRÇALAYIP",
+     "BOL SU MU?"
+    ],
+    "hook_prop": {
+     "name": "toothbrush",
+     "scale": 1.3
+    },
+    "hook_face": "smug",
+    "hook_chip": [
+     "köpük",
+     "KÖPÜK KALMASIN!"
+    ],
+    "olum": {
+     "chip": [
+      "FLOR GİDİYO",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "macunu",
+      "MACUN BOŞA AKIYO",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "FLOR NEREYE GİDİYO?",
+      "prop": {
+       "name": "tooth_diagram",
+       "args": {
+        "mode": "rinse"
+       },
+       "scale": 1.15,
+       "y": 690
+      },
+      "chips": [
+       [
+        "güçlendiriyo",
+        "FLOR DİŞİ GÜÇLENDİRİR",
+        "green",
+        "check"
+       ],
+       [
+        "çalkalayınca",
+        "SU FLORU ATAR",
+        "red",
+        "x"
+       ]
+      ]
+     },
+     {
+      "label": "NEDEN ÇALKALIYOSUN?",
+      "prop": {
+       "name": "tooth_diagram",
+       "args": {
+        "mode": "foam"
+       },
+       "scale": 1.15,
+       "y": 690
+      },
+      "chips": [
+       [
+        "rahatsız",
+        "KÖPÜK RAHATSIZ EDER",
+        "dark"
+       ],
+       [
+        "işini",
+        "KÖPÜK İŞİNİ YAPIYO",
+        "green",
+        "check"
+       ]
+      ]
+     },
+     {
+      "label": "DİŞ HEKİMİ DİYO Kİ",
+      "big": [
+       "tükürmeyi",
+       "TÜKÜR, ÇALKALAMA"
+      ],
+      "chips": [
+       [
+        "gargara",
+        "GARGARA AYRI SAATTE",
+        "amber"
+       ]
+      ]
+     }
+    ],
+    "rule": [
+     [
+      "tükür",
+      "1) TÜKÜR, ÇALKALAMA"
+     ],
+     [
+      "köpük",
+      "2) KÖPÜK KALSIN"
+     ],
+     [
+      "gargarayı",
+      "3) GARGARA AYRI"
+     ]
+    ],
+    "end": [
+     "BOL SUYLA ÇALKALAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "DİŞİ FIRÇALAYIP",
+     "l2": "ÇALKALIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "toothbrush"
+     },
+     "marks": true
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "dişini",
+      "do": "hold",
+      "dur": 1.4,
+      "face": "smug"
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.2,
+      "face": "smug"
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2,
+      "face": "closed"
+     },
+     {
+      "p": 2,
+      "at": "akıtıyosun",
+      "do": "oops",
+      "dur": 1.6,
+      "face": "shy"
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "explain",
+      "dur": 1.3,
+      "face": "neutral"
+     },
+     {
+      "p": 6,
+      "at": "tükür",
+      "do": "point_up",
+      "dur": 1.5,
+      "face": "happy"
+     },
+     {
+      "p": 6,
+      "at": "gargarayı",
+      "do": "thumbs_up",
+      "dur": 1.8,
+      "face": "happy"
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Dişi fırçalayınca bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nFırçadan sonra ağzı bol suyla çalkalayınca macundaki florun bir kısmını da atmış oluyosun. Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo.\n\nDiş fırçalayınca ağzı çalkalamak yanlış mı diye soranlar için kısa kural: tükür, çalkalama. Gargara kullanıyosan fırçadan ayrı bir zamanda kullan.\n\nBol suyla çalkalayan o avele at gitsin. 👇",
+    "ig_tags": "#avel #dişsağlığı #diştemizliği #florlumacun #ağızbakımı",
+    "yt_title": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı? 🪥 #shorts",
+    "yt_desc": "Diş fırçaladıktan sonra ağzı bol suyla çalkalamak yaygın bir alışkanlık. Ama macundaki flor dişte kalınca daha uzun süre koruma sağlıyo; bol su bu florun bir kısmını uzaklaştırıyo. Diş hekimleri genelde fazla macunu tükürmeyi ve sonra çalkalamamayı öneriyo.\n\nGargara kullanıyosan fırçadan hemen sonra değil, günün başka bir saatinde kullanmak daha iyi. Kişisel durumun için diş hekimine danış.\n\nTakip et, bol suyla çalkalayan arkadaşına gönder.\n\n#avel #dişsağlığı #diştemizliği #shorts",
+    "yt_tags": "diş fırçalama, fırçadan sonra çalkalamak, florlu macun, ağız bakımı, diş sağlığı, gargara ne zaman, diş macunu nasıl kullanılır, diş hekimi önerisi, shorts",
+    "yt_hashtags": "#avel #shorts #dişsağlığı #diştemizliği #florlumacun #ağızbakımı #diş",
+    "tt_desc": "Dişi fırçaladıktan sonra ağzı suyla çalkalamak yanlış mı? Macundaki flor dişte kalsın diye tükürüp çalkalamamak öneriliyo.",
+    "tt_tags": "#dişsağlığı #diştemizliği #florlumacun #ağızbakımı"
+   },
+   "updated": "2026-12-16T18:03:39",
+   "release": "v-av-1215192501-58",
+   "caption": "\"Dişi fırçalayınca bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nFırçadan sonra ağzı bol suyla çalkalayınca macundaki florun bir kısmını da atmış oluyosun. Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo.\n\nDiş fırçalayınca ağzı çalkalamak yanlış mı diye soranlar için kısa kural: tükür, çalkalama. Gargara kullanıyosan fırçadan ayrı bir zamanda kullan.\n\nBol suyla çalkalayan o avele at gitsin. 👇\n\n#avel #dişsağlığı #diştemizliği #florlumacun #ağızbakımı",
+   "error": ""
   }
  ],
  "topics": [
