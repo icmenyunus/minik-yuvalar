@@ -6929,8 +6929,8 @@
        "args": {
         "mode": "rinse"
        },
-       "scale": 1.45,
-       "y": 700
+       "scale": 1.15,
+       "y": 690
       },
       "chips": [
        [
@@ -6954,8 +6954,8 @@
        "args": {
         "mode": "foam"
        },
-       "scale": 1.45,
-       "y": 700
+       "scale": 1.15,
+       "y": 690
       },
       "chips": [
        [
@@ -7097,17 +7097,12 @@
    "time": "10:15",
    "script": "[confident] Avel kalın şişme montuyla arabaya biniyo, kemeri montun üstünden bağlıyo. Çocuğu da aynı şekilde koltuğa kayışlıyo. Avel diyo ki: [sarcastic] Mont kalın, kemer takılı, bana bir şey olmaz.\n\n[annoyed] Olum mal mısın? [sighs] O kemer seni değil, montun içindeki havayı sıkıyo.\n\n[serious] Bak şimdi, kalın montun dolgusu havayla dolu. Kaza anında kuvvet gelince dolgu ezilip sıkışıyo, kemer ya da koşum gevşiyo.\n\n[curious] Bağlıyken sıkı hissediyosun, çünkü mont yumuşak duruyo. Ama kemerle vücudun arasında görünmeyen bir boşluk kalıyo.\n\n[whispers] Çocukta iş daha ciddi, küçük vücut gevşek koşumdan kayabilir. [mysterious] Test basit: montlu bağla, montu çıkar, ayarına dokunmadan tekrar bağla. Gevşek kalıyosa mont boşluk yapıyo.\n\nKural basit: Montu çıkar. Çocuğu bağla, montu ya da battaniyeyi üstüne ört. Omuzdaki kayışı parmağınla tutam yapabiliyosan gevşektir.\n\n[chuckles] Çocuğunu montla bağlayan diğer avellere at gitsin.",
    "plan": {
-    "style": "flow",
     "hook": [
      "KALIN MONTLA",
      "KEMER TAKILIR MI?"
     ],
     "hook_prop": {
-     "name": "car3d",
-     "args": {
-      "model": "sedan_blue",
-      "view": "q_front"
-     },
+     "name": "puffer_jacket",
      "scale": 1.0
     },
     "hook_face": "smug",
@@ -7115,78 +7110,6 @@
      "kemeri",
      "MONTUN ÜSTÜNDEN"
     ],
-    "sets": {
-     "hook": {
-      "loc": "parking",
-      "cam": "push",
-      "focus": "car",
-      "mood": "night",
-      "fx": [],
-      "avel": "left",
-      "then": [
-       [
-        "kemeri",
-        {
-         "focus": "avel",
-         "to": "avel",
-         "zoom": [
-          2.2,
-          2.6
-         ]
-        }
-       ],
-       [
-        "çocuğu",
-        {
-         "focus": "avel",
-         "to": "avel",
-         "zoom": [
-          1.3,
-          1.5
-         ]
-        }
-       ],
-       [
-        "diyo",
-        {
-         "focus": "avel",
-         "to": "avel",
-         "zoom": [
-          1.8,
-          2.0
-         ]
-        }
-       ]
-      ]
-     },
-     "olum": {
-      "loc": "parking",
-      "mood": "alarm",
-      "avel": "center",
-      "fx": []
-     },
-     "rule": {
-      "loc": "street",
-      "cam": "travel",
-      "focus": "road",
-      "to": "road",
-      "zoom": [
-       1.7,
-       1.9
-      ],
-      "mood": "day",
-      "fx": [],
-      "avel": "center"
-     },
-     "final": {
-      "loc": "parking",
-      "cam": "pull",
-      "focus": "avel",
-      "mood": "day",
-      "fx": [],
-      "avel": "center"
-     }
-    },
     "olum": {
      "chip": [
       "KEMER GEVŞİYO",
@@ -7197,122 +7120,85 @@
       "havayı",
       "MONT = HAVA",
       "amber"
-     ],
-     "flash": false
+     ]
     },
     "facts": [
      {
-      "set": {
-       "loc": "intersection",
-       "cam": "travel",
-       "focus": "car",
-       "to": "crossing",
-       "zoom": [
-        1.4,
-        1.6
-       ],
-       "mood": "day",
-       "fx": [],
-       "avel": false
-      },
-      "card": {
-       "type": "timeline",
-       "title": "KAZA ANINDA",
-       "steps": [
-        [
-         "kaza",
-         "KAZA ANI",
-         "KUVVET GELİYO",
-         "amber"
-        ],
-        [
-         "dolgu",
-         "MONT EZİLİYO",
-         "HAVA ÇIKIYO",
-         "amber"
-        ],
-        [
-         "gevşiyo",
-         "KEMER GEVŞİYO",
-         "BOŞLUK KALIYO",
-         "red"
-        ]
-       ]
-      },
-      "chips": []
-     },
-     {
-      "set": {
-       "loc": "garage",
-       "cam": "focus",
-       "focus": "car",
-       "mood": "warm",
-       "fx": [],
-       "avel": false
-      },
+      "label": "KAZA ANINDA NE OLUYO?",
       "prop": {
-       "name": "car3d",
+       "name": "belt_diagram",
        "args": {
-        "model": "sedan_white",
-        "view": "side"
-       }
+        "mode": "squash"
+       },
+       "scale": 1.15,
+       "y": 690
       },
-      "big": [
-       "boşluk",
-       "GÖRÜNMEZ BOŞLUK"
-      ],
       "chips": [
        [
-        "yumuşak",
-        "YUMUŞAK = SIKI DEĞİL",
-        "amber",
-        "x"
-       ],
-       [
-        "hissediyosun",
-        "SIKI HİSSEDİYOSUN",
+        "havayla",
+        "DOLGU = HAVA",
         "dark"
        ],
        [
-        "kemerle",
-        "KEMERLE VÜCUT ARASI",
-        "red"
+        "ezilip",
+        "EZİLİR, KEMER GEVŞER",
+        "red",
+        "x"
        ]
       ]
      },
      {
-      "set": {
-       "loc": "car_interior",
-       "cam": "travel",
-       "focus": "dash",
-       "to": "mirror",
-       "zoom": [
-        1.5,
-        1.8
+      "label": "NEDEN SIKI HİSSEDİYON?",
+      "prop": {
+       "name": "belt_diagram",
+       "args": {
+        "mode": "gap"
+       },
+       "scale": 1.15,
+       "y": 690
+      },
+      "chips": [
+       [
+        "yumuşak",
+        "YUMUŞAK = SIKI DEĞİL",
+        "amber"
        ],
-       "mood": "day",
-       "fx": [],
-       "avel": false
-      },
-      "card": {
-       "type": "checklist",
-       "title": "KOŞUM TESTİ",
-       "items": [
-        [
-         "montlu",
-         "MONTLU BAĞLA"
-        ],
-        [
-         "çıkar",
-         "MONTU ÇIKAR"
-        ],
-        [
-         "tekrar",
-         "TEKRAR BAĞLA, GEVŞEK Mİ?"
-        ]
+       [
+        "boşluk",
+        "GÖRÜNMEZ BOŞLUK",
+        "red",
+        "x"
        ]
+      ]
+     },
+     {
+      "label": "KOŞUM TESTİ",
+      "prop": {
+       "name": "belt_diagram",
+       "args": {
+        "mode": "test"
+       },
+       "scale": 1.15,
+       "y": 690
       },
-      "chips": []
+      "chips": [
+       [
+        "montlu",
+        "1) MONTLU BAĞLA",
+        "dark"
+       ],
+       [
+        "çıkar",
+        "2) ÇIKAR, TEKRAR BAĞLA",
+        "dark"
+       ],
+       [
+        "kalıyosa",
+        "GEVŞEKSE SUÇLU MONT",
+        "red",
+        "x"
+       ]
+      ]
      }
     ],
     "rule": [
@@ -7322,11 +7208,11 @@
      ],
      [
       "bağla",
-      "2) ÖNCE BAĞLA"
+      "2) BAĞLA, SONRA ÜSTÜNE ÖRT"
      ],
      [
-      "ört",
-      "3) ÜSTÜNE ÖRT"
+      "omuzdaki",
+      "3) TUTAM YAPIYOSA GEVŞEK"
      ]
     ],
     "end": [
@@ -7342,11 +7228,7 @@
      "tag": "SEN DE YAPIYOSUN",
      "top": "HERKES BÖYLE YAPIYO",
      "prop": {
-      "name": "car3d",
-      "args": {
-       "model": "sedan_blue",
-       "view": "q_front"
-      }
+      "name": "puffer_jacket"
      },
      "focus": [
       0.5,
@@ -7356,94 +7238,52 @@
     "acts": [
      {
       "p": 1,
-      "at": "avel",
-      "do": "wear_coat",
-      "dur": 1.8,
-      "face": "smug",
-      "prop": false
-     },
-     {
-      "p": 1,
-      "at": "arabaya",
-      "do": "sit",
-      "dur": 1.6,
-      "prop": false
-     },
-     {
-      "p": 1,
       "at": "kemeri",
-      "do": "show",
+      "do": "explain",
       "dur": 1.6,
-      "prop": false
-     },
-     {
-      "p": 1,
-      "at": "çocuğu",
-      "do": "point_right",
-      "dur": 1.4,
-      "prop": false
+      "face": "smug"
      },
      {
       "p": 1,
       "at": "diyo",
-      "do": "explain",
-      "dur": 2.4,
-      "face": "smug",
-      "prop": false
+      "do": "thumbs_up",
+      "dur": 2.0,
+      "face": "smug"
      },
      {
       "p": 2,
-      "at": "mal",
+      "at": "olum",
       "do": "facepalm",
-      "dur": 2.2,
-      "face": "closed",
-      "prop": false
+      "dur": 2.0,
+      "face": "closed"
+     },
+     {
+      "p": 2,
+      "at": "havayı",
+      "do": "oops",
+      "dur": 1.6,
+      "face": "shy"
      },
      {
       "p": 6,
       "at": "kural",
-      "do": "point_up",
-      "dur": 1.3,
-      "prop": false
-     },
-     {
-      "p": 6,
-      "at": "çıkar",
       "do": "explain",
-      "dur": 1.5,
-      "prop": false
-     },
-     {
-      "p": 6,
-      "at": "bağla",
-      "do": "nod",
       "dur": 1.3,
-      "prop": false
+      "face": "neutral"
      },
      {
       "p": 6,
-      "at": "ört",
+      "at": "montu",
+      "do": "point_up",
+      "dur": 1.5,
+      "face": "happy"
+     },
+     {
+      "p": 6,
+      "at": "omuzdaki",
       "do": "thumbs_up",
-      "dur": 1.6,
-      "prop": false
-     }
-    ],
-    "bubbles": [
-     {
-      "p": 1,
-      "at": "kemeri",
-      "n": 1,
-      "text": "ÇIT!",
-      "side": 1,
-      "dur": 0.9
-     },
-     {
-      "p": 6,
-      "at": "bağla",
-      "n": 1,
-      "text": "TAK!",
-      "side": -1,
-      "dur": 0.9
+      "dur": 1.8,
+      "face": "happy"
      }
     ]
    },
@@ -7476,23 +7316,21 @@
    "time": "18:15",
    "script": "[confident] Avel buzlu yolda ışığa yaklaşıyo, frene tak tak tak pompalıyo. Avel diyo ki: Buzda frene pompalayarak basılır abi.\n\n[annoyed] Olum mal mısın? Arabanda ABS varsa o işi senin ayağından çok daha hızlı yapıyo, sen karışınca sistemi bozuyosun.\n\n[serious] Bak şimdi, ABS'li arabada frene sert ve sabit bas, bırakma. Pedal titreyip ayağını geri itebilir, bu normal. Sistem çalışıyo demek.\n\n[curious] Pompalarsan ABS'nin işini kesiyosun. Tekerlek kilitlenir, araba direksiyonu dinlemeden kayar. Pompalama sadece ABS'siz eski arabalarda yapılır.\n\n[mysterious] Üstelik ABS çalışırken direksiyon dinler, yani engelden kaçabilirsin. Ama buzda duruş mesafesi uzar, o yüzden mesafeyi önceden aç.\n\nKural basit: Gazdan erken çek. ABS'li arabada sert ve sabit bas. Pedal titrerse bırakma.\n\n[mischievously] Yeni ehliyet alıp buzda hâlâ frene pompalayan avellere at gitsin. [chuckles]",
    "plan": {
-    "style": "flow",
     "hook": [
-     "FRENE ASILIP MI",
+     "BUZDA FRENE",
      "POMPALIYO MUSUN?"
     ],
     "hook_prop": {
-     "name": "car3d",
+     "name": "brake_pedal",
      "args": {
-      "model": "sedan_red",
-      "view": "q_rear"
+      "pump": true
      },
      "scale": 1.0
     },
     "hook_face": "smug",
     "hook_chip": [
      "pompalıyo",
-     "BUZDA FREN"
+     "TAK TAK TAK"
     ],
     "olum": {
      "chip": [
@@ -7506,138 +7344,78 @@
       "amber"
      ]
     },
-    "sets": {
-     "hook": {
-      "loc": "intersection",
-      "cam": "push",
-      "focus": "car",
-      "mood": "cold",
-      "fx": [
-       "snow",
-       "breath"
-      ],
-      "avel": "left"
-     },
-     "olum": {
-      "loc": "intersection",
-      "mood": "alarm",
-      "avel": "center",
-      "fx": []
-     },
-     "rule": {
-      "loc": "car_interior",
-      "cam": "travel",
-      "focus": "wheel",
-      "mood": "warm",
-      "avel": "center",
-      "fx": []
-     },
-     "final": {
-      "loc": "intersection",
-      "cam": "pull",
-      "focus": "avel",
-      "mood": "day",
-      "avel": "center",
-      "fx": []
-     }
-    },
     "facts": [
      {
-      "set": {
-       "loc": "highway",
-       "cam": "tilt",
-       "focus": "road",
-       "mood": "cold",
-       "fx": [
-        "snow"
-       ],
-       "avel": false
-      },
-      "card": {
-       "type": "timeline",
-       "title": "ABS'Lİ ARABADA FREN",
-       "steps": [
-        [
-         "sert",
-         "SERT BAS",
-         "FREN GELİR",
-         "green"
-        ],
-        [
-         "sabit",
-         "SABİT TUT",
-         "BIRAKMA",
-         "green"
-        ],
-        [
-         "titreyip",
-         "PEDAL TİTRER",
-         "NORMAL",
-         "amber"
-        ]
-       ]
-      },
-      "chips": []
-     },
-     {
-      "set": {
-       "loc": "garage",
-       "cam": "focus",
-       "focus": "tires",
-       "mood": "night",
-       "avel": false,
-       "fx": []
-      },
+      "label": "ABS'Lİ ARABADA FREN",
       "prop": {
-       "name": "tire",
+       "name": "abs_diagram",
        "args": {
-        "text": "KİLİTLENDİ"
-       }
+        "mode": "hold"
+       },
+       "scale": 1.15,
+       "y": 690
       },
-      "big": [
-       "kilitlenir",
-       "LASTİK KİLİTLENİR"
-      ],
       "chips": [
        [
-        "pompalarsan",
+        "sabit",
+        "SERT VE SABİT BAS",
+        "green",
+        "check"
+       ],
+       [
+        "titreyip",
+        "TİTREME NORMAL",
+        "amber"
+       ]
+      ]
+     },
+     {
+      "label": "POMPALARSAN NE OLUR?",
+      "prop": {
+       "name": "abs_diagram",
+       "args": {
+        "mode": "lock"
+       },
+       "scale": 1.15,
+       "y": 690
+      },
+      "chips": [
+       [
+        "kesiyosun",
         "ABS DEVRE DIŞI",
         "red",
         "x"
        ],
        [
         "eski",
-        "SADECE ABS'SİZ ARABA",
+        "POMPA SADECE ABS'SİZE",
         "amber"
        ]
       ]
      },
      {
-      "set": {
-       "loc": "street",
-       "cam": "push",
-       "focus": "road",
-       "mood": "cold",
-       "fx": [
-        "snow"
+      "label": "ABS'NİN ARTISI",
+      "prop": {
+       "name": "abs_diagram",
+       "args": {
+        "mode": "steer"
+       },
+       "scale": 1.15,
+       "y": 690
+      },
+      "chips": [
+       [
+        "engelden",
+        "ENGELDEN KAÇARSIN",
+        "green",
+        "check"
        ],
-       "avel": false
-      },
-      "card": {
-       "type": "checklist",
-       "title": "BUZDA YOL",
-       "items": [
-        [
-         "direksiyon",
-         "DİREKSİYON DİNLER"
-        ],
-        [
-         "mesafeyi",
-         "MESAFEYİ AÇ"
-        ]
+       [
+        "mesafeyi",
+        "MESAFEYİ ÖNCEDEN AÇ",
+        "amber"
        ]
-      },
-      "chips": []
+      ]
      }
     ],
     "rule": [
@@ -7651,7 +7429,7 @@
      ],
      [
       "titrerse",
-      "3) TİTREYİNCE BIRAKMA"
+      "3) TİTRERSE BIRAKMA"
      ]
     ],
     "end": [
@@ -7667,119 +7445,65 @@
      "tag": "SEN DE YAPIYOSUN",
      "top": "HERKES BÖYLE YAPIYO",
      "prop": {
-      "name": "car3d",
+      "name": "brake_pedal",
       "args": {
-       "model": "sedan_red",
-       "view": "q_rear"
+       "pump": true
       }
      },
      "focus": [
       0.5,
-      0.72
+      0.6
      ]
     },
     "acts": [
      {
       "p": 1,
-      "at": "avel",
-      "do": "cool",
-      "dur": 1.8,
-      "face": "smug",
-      "prop": false
-     },
-     {
-      "p": 1,
-      "at": "tak",
-      "do": "kick",
-      "dur": 1.5,
-      "face": "smug",
-      "prop": false
+      "at": "pompalıyo",
+      "do": "explain",
+      "dur": 1.6,
+      "face": "smug"
      },
      {
       "p": 1,
       "at": "diyo",
-      "do": "explain",
-      "dur": 2.2,
-      "face": "smug",
-      "prop": false
+      "do": "thumbs_up",
+      "dur": 2.0,
+      "face": "smug"
      },
      {
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.5,
-      "face": "closed",
-      "prop": false
+      "dur": 2.0,
+      "face": "closed"
      },
      {
       "p": 2,
-      "at": "sistemi",
-      "do": "head_shake",
-      "dur": 1.8,
-      "face": "angry",
-      "prop": false
+      "at": "karışınca",
+      "do": "oops",
+      "dur": 1.6,
+      "face": "shy"
      },
      {
       "p": 6,
-      "at": "gazdan",
-      "do": "point_up",
-      "dur": 1.8,
-      "prop": false
+      "at": "kural",
+      "do": "explain",
+      "dur": 1.3,
+      "face": "neutral"
      },
      {
       "p": 6,
       "at": "sert",
-      "do": "explain",
-      "dur": 2.0,
-      "prop": false
+      "do": "point_up",
+      "dur": 1.5,
+      "face": "happy"
      },
      {
       "p": 6,
       "at": "titrerse",
-      "do": "nod",
+      "do": "thumbs_up",
       "dur": 1.8,
-      "prop": false
-     },
-     {
-      "p": 7,
-      "at": "yeni",
-      "do": "arms_cross",
-      "dur": 2.0,
-      "face": "smug",
-      "prop": false
-     },
-     {
-      "p": 7,
-      "at": "avellere",
-      "do": "shrug",
-      "dur": 1.8,
-      "prop": false
-     }
-    ],
-    "bubbles": [
-     {
-      "p": 1,
-      "at": "tak",
-      "n": 1,
-      "text": "TAK TAK TAK!",
-      "side": 1,
-      "dur": 0.9
-     },
-     {
-      "p": 2,
-      "at": "olum",
-      "n": 1,
-      "text": "OLUM!",
-      "side": -1,
-      "dur": 0.8
-     },
-     {
-      "p": 3,
-      "at": "titreyip",
-      "n": 1,
-      "text": "BRRR!",
-      "side": 1,
-      "dur": 0.8
+      "face": "happy"
      }
     ]
    },
