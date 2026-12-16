@@ -14,7 +14,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 a{color:#9cc3ff;text-decoration:none}a:hover{text-decoration:underline}a button,a button:hover{color:var(--tx);text-decoration:none}   /* [FIX] dark mode: no browser-blue links/buttons */
 button{background:#2a2824;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 button.on,button.pri{background:var(--acc);color:#1a1608;border-color:var(--acc);font-weight:600}
-button.red{border-color:var(--bad);color:var(--bad)}button.sm{padding:5px 9px;font-size:13px}
+button.red{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.7;cursor:wait}.spin{display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}button.sm{padding:5px 9px;font-size:13px}
 input,select,textarea{background:#151412;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-16b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-16c';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -149,23 +149,31 @@ async function login() {
 function logout() { localStorage.removeItem('gh_pat'); TOKEN = ''; render(); }
 async function refresh() { await load(); render(); }
 function tab(c) { TAB = c; localStorage.setItem('tab', c); render(); }
-const setTime = id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; }, 'saat ' + id);
-const replan = id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; v.status = 'plan'; delete v.error; }, 'tekrar planla ' + id);
-const regen = id => edit(db => { const v = db.videos.find(x => x.id === id); v.status = 'uretiliyor'; delete v.error; }, 'yeniden üret ' + id).then(() => run('produce', id));
+// [CHANGED] tıklanan düğmede yükleniyor göstergesi; iş bitince panel yeniden çizilir (ör. "üretiliyor")
+const busy = fn => async (...a) => {
+  const b = window.event && window.event.target && window.event.target.closest && window.event.target.closest('button');
+  if (b) { if (b.disabled) return; b.disabled = true; b.dataset.t = b.innerHTML; b.innerHTML = '<span class="spin"></span>' + b.innerHTML; }
+  try { return await fn(...a); }
+  catch (e) { toast('Hata: ' + e.message); }
+  finally { if (b && b.isConnected) { b.disabled = false; b.innerHTML = b.dataset.t; } }
+};
+const setTime = busy(id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; }, 'saat ' + id));
+const replan = busy(id => edit(db => { const v = db.videos.find(x => x.id === id); v.date = $('#d_' + id).value; v.time = $('#t_' + id).value; v.status = 'plan'; delete v.error; }, 'tekrar planla ' + id));
+const regen = busy(id => edit(db => { const v = db.videos.find(x => x.id === id); v.status = 'uretiliyor'; delete v.error; }, 'yeniden üret ' + id).then(() => run('produce', id)));
 // [CHANGED] manual posting while Instagram's API is blocked: download, copy caption, then mark it so the bot never posts it again
 async function copyCap(id) { try { await navigator.clipboard.writeText(V(id).caption || ''); toast('Açıklama kopyalandı'); } catch (e) { prompt('Açıklamayı kopyala:', V(id).caption || ''); } }
-async function manual(id) {
+const manual = busy(async function (id) {
   if (!confirm('Bu videoyu Instagram\'a kendin yükledin mi? Sistem artık bunu paylaşmayacak.')) return;
   const v = V(id);
   await edit(db => { const x = db.videos.find(x => x.id === id); x.status = 'yayin'; x.postedAt = new Date().toLocaleString('sv', {timeZone: 'Europe/Istanbul'}).slice(0, 16); x.manual = true; delete x.error; }, 'elle paylaşıldı ' + id);
   if (v.issue) gh('/issues/' + v.issue, {method: 'PATCH', body: JSON.stringify({state: 'closed'})}).catch(() => {});
-}
-async function postNow(id) { if (!confirm('Bu video şimdi Instagram\'a gönderilsin mi?')) return; await run('publish', id); }
-async function stop(id) {
+});
+const postNow = busy(async function (id) { if (!confirm('Bu video şimdi Instagram\'a gönderilsin mi?')) return; await run('publish', id); });
+const stop = busy(async function (id) {
   if (!confirm('Bu video paylaşılmasın mı?')) return;
   const v = V(id); await edit(db => { db.videos.find(x => x.id === id).status = 'durdu'; }, 'durdur ' + id);
   if (v.issue) gh('/issues/' + v.issue, {method: 'PATCH', body: JSON.stringify({state: 'closed'})}).catch(() => {});
-}
+});
 const togglePause = () => edit(db => { db.settings.paused[TAB] = !db.settings.paused[TAB]; }, 'otomatik ' + TAB);
 const setSlot = (i, val) => edit(db => { db.settings.slots[TAB][i] = val; db.settings.slots[TAB].sort(); }, 'saatler ' + TAB);
 const addSlot = () => edit(db => { db.settings.slots[TAB].push('21:00'); db.settings.slots[TAB].sort(); }, 'saat ekle ' + TAB);
