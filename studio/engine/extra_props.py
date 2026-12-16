@@ -610,10 +610,10 @@ def tooth_diagram(mode="rinse"):
                 for (wx, wy) in ((cx - 270, 200), (cx + 270, 260), (cx - 270, 560), (cx + 270, 620), (cx + 10, 130)):
                     d.polygon([(wx, wy - 46), (wx - 30, wy + 10), (wx + 30, wy + 10)], fill=blue)
                     ell(d, wx, wy + 14, 31, 31, fill=blue, outline=OL, width=6)
-        d.text((Wd * 0.5, 1120), "TÜKÜRÜNCE", font=font(84), fill=OL, anchor="mm")
-        d.text((Wd * 1.5, 1120), "ÇALKALAYINCA", font=font(84), fill=OL, anchor="mm")
-        d.text((Wd * 0.5, 1020), "FLOR KALIR", font=font(64), fill=green, anchor="mm")
-        d.text((Wd * 1.5, 1020), "FLOR GİDER", font=font(64), fill=(225, 50, 60, 255), anchor="mm")
+        d.text((Wd * 0.5, 1040), "TÜKÜRÜNCE", font=font(84), fill=OL, anchor="mm")
+        d.text((Wd * 1.5, 1040), "ÇALKALAYINCA", font=font(84), fill=OL, anchor="mm")
+        d.text((Wd * 0.5, 940), "FLOR KALIR", font=font(64), fill=green, anchor="mm")
+        d.text((Wd * 1.5, 940), "FLOR GİDER", font=font(64), fill=(225, 50, 60, 255), anchor="mm")
     else:
         _tooth(d, Wd, 230, 1.2)
         for _ in range(14):
@@ -622,5 +622,148 @@ def tooth_diagram(mode="rinse"):
         for _ in range(24):  # foam bubbles on top of the crown
             fx, fy, r = Wd + rnd.uniform(-230, 230), 220 + rnd.uniform(-60, 90), rnd.uniform(26, 58)
             ell(d, fx, fy, r, r, fill=(255, 255, 255, 255), outline=(170, 200, 220, 255), width=6)
-        d.text((Wd, 1130), "KÖPÜK = FLOR ÇALIŞIYO", font=font(84), fill=OL, anchor="mm")
+        d.text((Wd, 1050), "KÖPÜK = FLOR ÇALIŞIYO", font=font(84), fill=OL, anchor="mm")
+    return down(im)
+
+
+def _card(Wd=760, Hd=620):
+    im = Image.new("RGBA", (Wd * 2, Hd * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 10, Wd * 2 - 10, Hd * 2 - 10), 60, fill=(250, 246, 240, 255), outline=OL, width=16)
+    return im, d
+
+
+_COAT, _COAT_D, _BELT, _RED, _GRN = (230, 90, 60, 255), (190, 60, 40, 255), (60, 60, 70, 255), (225, 50, 60, 255), (60, 190, 120, 255)
+
+
+def _puffer(d, x, y, w, h, squash=1.0):
+    """puffy coat torso: stacked quilted rolls (squash <1 = flattened)"""
+    n = 4; rh = h / n
+    for k in range(n):
+        yy = y + k * rh
+        d.rounded_rectangle((x - w / 2 - 18 * squash, yy, x + w / 2 + 18 * squash, yy + rh + 6), int(rh / 2), fill=_COAT, outline=OL, width=12)
+    d.line((x, y + 10, x, y + h - 6), fill=_COAT_D, width=10)  # zip
+
+
+def puffer_jacket():
+    """[CHANGED] kalın şişme mont, üstünden çapraz emniyet kemeri geçiyo"""
+    im = Image.new("RGBA", (900, 1300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ell(d, 450, 170, 120, 70, fill=_COAT_D, outline=OL, width=12)  # collar
+    _puffer(d, 450, 200, 520, 860)
+    for sx in (-1, 1):  # sleeves
+        d.rounded_rectangle((450 + sx * 300 - 80, 260, 450 + sx * 300 + 80, 980), 80, fill=_COAT, outline=OL, width=12)
+    d.polygon([(250, 230), (330, 210), (700, 1010), (620, 1040)], fill=_BELT, outline=OL)  # diagonal belt over the coat
+    d.rounded_rectangle((600, 960, 720, 1060), 20, fill=(200, 205, 215, 255), outline=OL, width=10)  # buckle
+    return down(im)
+
+
+def belt_diagram(mode="squash"):
+    """[CHANGED] mont + kemer şemaları. mode='squash': mont hava dolu → kazada ezilir; 'gap': kemerle vücut arasında boşluk;
+       'test': montlu sıkı / mont çıkınca aynı ayarda gevşek"""
+    im, d = _card()
+    W2, H2 = im.size
+    if mode == "squash":
+        d.line((W2 / 2, 60, W2 / 2, H2 - 60), fill=(200, 196, 190, 255), width=8)
+        _puffer(d, W2 * 0.25, 160, 300, 640)
+        for (bx, by) in ((W2 * 0.2, 300), (W2 * 0.3, 460), (W2 * 0.22, 620), (W2 * 0.31, 250)):  # air
+            ell(d, bx, by, 26, 26, fill=(200, 230, 255, 255), outline=(90, 150, 210, 255), width=6)
+        _puffer(d, W2 * 0.75, 440, 300, 360, squash=0.4)
+        d.polygon([(W2 * 0.75 - 40, 200), (W2 * 0.75 + 40, 200), (W2 * 0.75 + 40, 300), (W2 * 0.75 + 90, 300),
+                   (W2 * 0.75, 400), (W2 * 0.75 - 90, 300), (W2 * 0.75 - 40, 300)], fill=_RED, outline=OL)  # crash force arrow
+        d.text((W2 * 0.25, 920), "HAVA DOLU", font=font(70), fill=(90, 150, 210, 255), anchor="mm")
+        d.text((W2 * 0.75, 920), "EZİLİR", font=font(70), fill=_RED, anchor="mm")
+        d.text((W2 * 0.25, 1030), "MONT", font=font(92), fill=OL, anchor="mm")
+        d.text((W2 * 0.75, 1030), "KAZA ANI", font=font(92), fill=OL, anchor="mm")
+    elif mode == "gap":
+        # side view: seat back, body, coat layer, belt far away
+        d.rounded_rectangle((200, 150, 330, 980), 50, fill=(90, 100, 120, 255), outline=OL, width=12)  # seat
+        d.rounded_rectangle((340, 250, 620, 960), 120, fill=(240, 190, 160, 255), outline=OL, width=12)  # body
+        d.rounded_rectangle((620, 280, 900, 930), 120, fill=(255, 210, 200, 160), outline=_RED, width=10)  # crushed coat space
+        d.line((960, 200, 960, 1000), fill=_BELT, width=40)  # belt
+        d.line((640, 600, 940, 600), fill=_RED, width=12)
+        d.polygon([(640, 600), (680, 575), (680, 625)], fill=_RED); d.polygon([(940, 600), (900, 575), (900, 625)], fill=_RED)
+        d.text((790, 200), "BOŞLUK", font=font(72), fill=_RED, anchor="mm")
+        d.text((1080, 600), "KEMER", font=font(76), fill=OL, anchor="lm")
+        d.text((470, 1000), "VÜCUT", font=font(76), fill=OL, anchor="mm")
+        d.text((1150, 1000), "GÖRÜNMEZ", font=font(76), fill=_RED, anchor="mm")
+    else:  # test
+        d.line((W2 / 2, 60, W2 / 2, H2 - 60), fill=(200, 196, 190, 255), width=8)
+        for cx, coat in ((W2 * 0.25, True), (W2 * 0.75, False)):
+            ell(d, cx, 230, 90, 95, fill=(240, 190, 160, 255), outline=OL, width=12)  # head
+            if coat:
+                _puffer(d, cx, 340, 300, 460)
+            else:
+                d.rounded_rectangle((cx - 120, 340, cx + 120, 800), 80, fill=(90, 160, 220, 255), outline=OL, width=12)
+            off = 0 if coat else 70
+            for sx in (-1, 1):  # harness straps
+                d.line((cx + sx * 100 - sx * (0 if coat else -off), 330, cx + sx * 80 - sx * (0 if coat else -off), 800), fill=_BELT, width=30)
+            if not coat:
+                for sx in (-1, 1):
+                    d.line((cx + sx * 125, 560, cx + sx * 175, 560), fill=_RED, width=10)
+        d.text((W2 * 0.25, 910), "SIKI", font=font(70), fill=_GRN, anchor="mm")
+        d.text((W2 * 0.75, 910), "GEVŞEK", font=font(70), fill=_RED, anchor="mm")
+        d.text((W2 * 0.25, 1030), "MONTLU", font=font(88), fill=OL, anchor="mm")
+        d.text((W2 * 0.75, 1030), "MONTSUZ", font=font(88), fill=OL, anchor="mm")
+    return down(im)
+
+
+def brake_pedal(pump=True):
+    """[CHANGED] fren pedalı + ayak; pump=True pompalama çizgileri"""
+    im = Image.new("RGBA", (900, 1300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line((450, 80, 450, 700), fill=(120, 125, 135, 255), width=40)  # arm
+    d.line((450, 80, 450, 700), fill=OL, width=6)
+    d.rounded_rectangle((250, 680, 650, 900), 50, fill=(70, 72, 80, 255), outline=OL, width=14)  # pad
+    for y in (730, 790, 850):
+        d.line((290, y, 610, y), fill=(110, 112, 120, 255), width=12)
+    d.rounded_rectangle((300, 880, 760, 1060), 70, fill=(40, 40, 50, 255), outline=OL, width=14)  # shoe
+    d.rounded_rectangle((540, 900, 820, 1250), 60, fill=(40, 40, 50, 255), outline=OL, width=14)  # leg
+    if pump:
+        for k, y in enumerate((560, 640, 720)):
+            d.arc((90 - k * 20, y - 60, 230 - k * 20, y + 60), 120, 240, fill=_RED, width=14)
+        d.text((150, 470), "TAK", font=font(70), fill=_RED, anchor="mm")
+    return down(im)
+
+
+def abs_diagram(mode="hold"):
+    """[CHANGED] ABS şemaları. 'hold': sabit bas → teker döner, pedal titrer; 'lock': pompala → teker kilitlenir, kayar;
+       'steer': ABS'de direksiyon dinler ama duruş mesafesi uzar"""
+    im, d = _card()
+    W2, H2 = im.size
+    ice = (215, 238, 250, 255)
+    if mode in ("hold", "lock"):
+        d.rounded_rectangle((40, 760, W2 - 40, 900), 30, fill=ice)  # ice road
+        cx, cy = W2 / 2, 520
+        ell(d, cx, cy, 230, 230, fill=(40, 40, 48, 255), outline=OL, width=14)
+        ell(d, cx, cy, 110, 110, fill=(190, 195, 205, 255), outline=OL, width=10)
+        for k in range(5):
+            import math as _m
+            a = k * 2 * _m.pi / 5
+            d.line((cx, cy, cx + 100 * _m.cos(a), cy + 100 * _m.sin(a)), fill=OL, width=10)
+        if mode == "hold":
+            d.arc((cx - 320, cy - 320, cx + 320, cy + 320), 200, 330, fill=_GRN, width=22)
+            d.polygon([(cx + 270, cy - 200), (cx + 330, cy - 120), (cx + 220, cy - 120)], fill=_GRN)
+            d.text((W2 / 2, 140), "SABİT BAS", font=font(92), fill=OL, anchor="mm")
+            d.text((W2 / 2, 980), "TEKER DÖNER", font=font(80), fill=_GRN, anchor="mm")
+            d.text((W2 / 2, 1080), "PEDAL TİTRER = NORMAL", font=font(64), fill=(200, 130, 20, 255), anchor="mm")
+        else:
+            d.rounded_rectangle((cx - 70, cy - 40, cx + 70, cy + 70), 16, fill=(255, 214, 10, 255), outline=OL, width=10)  # lock
+            d.arc((cx - 50, cy - 110, cx + 50, cy - 10), 180, 360, fill=OL, width=16)
+            for k in range(3):
+                d.line((cx - 500 + k * 40, 830, cx - 280 + k * 40, 830), fill=(120, 170, 210, 255), width=10)  # skid
+            d.text((W2 / 2, 140), "POMPALARSAN", font=font(92), fill=OL, anchor="mm")
+            d.text((W2 / 2, 980), "TEKER KİLİTLENİR", font=font(80), fill=_RED, anchor="mm")
+            d.text((W2 / 2, 1080), "ARABA KAYAR", font=font(64), fill=_RED, anchor="mm")
+    else:  # steer (top-down)
+        d.rounded_rectangle((40, 120, W2 - 40, 1000), 40, fill=ice)
+        d.rounded_rectangle((W2 / 2 - 90, 160, W2 / 2 + 90, 300), 20, fill=(255, 150, 40, 255), outline=OL, width=12)  # obstacle
+        d.text((W2 / 2, 230), "!", font=font(100), fill=OL, anchor="mm")
+        d.line([(W2 / 2, 880), (W2 / 2 + 40, 700), (W2 / 2 + 250, 480), (W2 / 2 + 280, 200)], fill=_GRN, width=18, joint="curve")
+        d.rounded_rectangle((W2 / 2 - 70, 820, W2 / 2 + 70, 1000), 30, fill=(225, 60, 60, 255), outline=OL, width=12)  # car
+        d.line((160, 300, 160, 900), fill=OL, width=8)
+        d.line((130, 300, 190, 300), fill=OL, width=8); d.line((130, 900, 190, 900), fill=OL, width=8)
+        d.text((W2 / 2 + 330, 700), "DİREKSİYON", font=font(64), fill=_GRN, anchor="mm")
+        d.text((W2 / 2 + 330, 780), "DİNLER", font=font(64), fill=_GRN, anchor="mm")
+        d.text((W2 / 2, 1040), "MESAFE UZAR", font=font(88), fill=_RED, anchor="mm")
     return down(im)

@@ -158,8 +158,12 @@ if __name__ == "__main__":
     C.sh("git", "pull", "-q", "--rebase", check=False)
     args = [a for a in sys.argv[1:] if not a.startswith("--kanal=")]
     only = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--kanal=")), "")   # [CHANGED] panel: per-channel "Şimdi üret"
-    if args:
-        produce(args[0]); sys.exit()
+    if args:   # [CHANGED] virgülle birden çok video: "id1,id2"
+        bad = 0
+        for vid_ in [x.strip() for x in args[0].split(",") if x.strip()]:
+            try: produce(vid_)
+            except Exception: traceback.print_exc(); bad += 1
+        sys.exit(1 if bad else 0)
     db = C.load(); jobs = []
     for ch in ("avel", "minik"):
         if only and ch != only: continue
