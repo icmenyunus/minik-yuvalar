@@ -558,3 +558,69 @@ def windshield(ice=True, water=False, crack=False):
             d.arc((sx - 30, sy - 60, sx + 30, sy), 90, 270, fill=(255, 255, 255, 255), width=12)
             d.arc((sx - 30, sy - 120, sx + 30, sy - 60), 270, 90, fill=(255, 255, 255, 255), width=12)
     return down(im)
+
+
+def toothbrush():
+    """[CHANGED] toothbrush, head up, a blob of paste on the bristles"""
+    Wd, Hd = 400, 900
+    im = Image.new("RGBA", (Wd * 2, Hd * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = Wd + 120
+    d.rounded_rectangle((cx - 60, 560, cx + 60, 1760), 60, fill=(40, 170, 220, 255), outline=OL, width=16)  # handle
+    d.rounded_rectangle((cx - 34, 1300, cx + 34, 1640), 34, fill=(255, 255, 255, 120))  # grip shine
+    d.rounded_rectangle((cx - 90, 260, cx + 90, 620), 50, fill=(40, 170, 220, 255), outline=OL, width=16)  # head
+    for k in range(5):  # bristle rows
+        y = 300 + k * 62
+        d.rounded_rectangle((cx - 190, y, cx - 86, y + 46), 16, fill=(245, 248, 252, 255), outline=OL, width=8)
+    for (x, y, r) in ((cx - 270, 330, 80), (cx - 290, 440, 90), (cx - 255, 535, 70), (cx - 340, 385, 52)):  # paste blob
+        ell(d, x, y, r, r * 0.9, fill=(255, 255, 255, 255), outline=OL, width=10)
+    for (x, y, r) in ((cx - 270, 330, 66), (cx - 290, 440, 76), (cx - 255, 535, 56), (cx - 340, 385, 38)):
+        ell(d, x, y, r, r * 0.9, fill=(255, 255, 255, 255))
+    for (x, y) in ((cx - 280, 360), (cx - 295, 470)):  # mint stripes
+        d.arc((x - 70, y - 40, x + 70, y + 40), 200, 340, fill=(80, 200, 140, 255), width=14)
+    return down(im)
+
+
+def _tooth(d, x, y, s=1.0, fill=(255, 255, 255, 255)):
+    """molar silhouette centred at x, crown top at y (one closed outline)"""
+    P = [(-150, 80), (-142, 22), (-100, 0), (-48, 14), (0, 30), (48, 14), (100, 0), (142, 22), (150, 80), (142, 190), (118, 255),
+         (104, 390), (84, 420), (60, 400), (34, 292), (0, 270), (-34, 292), (-60, 400), (-84, 420), (-104, 390), (-118, 255), (-142, 190)]
+    pts = [(x + px * s * 1.45, y + py * s * 1.45) for px, py in P]
+    d.polygon(pts, fill=fill, outline=OL, width=16)
+
+
+def tooth_diagram(mode="rinse"):
+    """[CHANGED] mode='rinse': spit only (fluoride stays) vs. rinse with water (fluoride washed away)
+       mode='foam': foam on the tooth = paste still working"""
+    Wd, Hd = 760, 620
+    im = Image.new("RGBA", (Wd * 2, Hd * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 10, Wd * 2 - 10, Hd * 2 - 10), 60, fill=(250, 246, 240, 255), outline=OL, width=16)
+    green, blue = (60, 190, 120, 255), (70, 160, 235, 255)
+    import random
+    rnd = random.Random(7)
+    if mode == "rinse":
+        d.line((Wd, 60, Wd, Hd * 2 - 60), fill=(200, 196, 190, 255), width=8)
+        for cx, n, water in ((Wd * 0.5, 26, False), (Wd * 1.5, 5, True)):
+            _tooth(d, cx, 200)
+            for _ in range(n):  # fluoride specks on the crown
+                fx, fy = cx + rnd.uniform(-170, 170), 250 + rnd.uniform(0, 200)
+                ell(d, fx, fy, 16, 16, fill=green, outline=OL, width=5)
+            if water:
+                for (wx, wy) in ((cx - 270, 200), (cx + 270, 260), (cx - 270, 560), (cx + 270, 620), (cx + 10, 130)):
+                    d.polygon([(wx, wy - 46), (wx - 30, wy + 10), (wx + 30, wy + 10)], fill=blue)
+                    ell(d, wx, wy + 14, 31, 31, fill=blue, outline=OL, width=6)
+        d.text((Wd * 0.5, 1120), "TÜKÜRÜNCE", font=font(84), fill=OL, anchor="mm")
+        d.text((Wd * 1.5, 1120), "ÇALKALAYINCA", font=font(84), fill=OL, anchor="mm")
+        d.text((Wd * 0.5, 1020), "FLOR KALIR", font=font(64), fill=green, anchor="mm")
+        d.text((Wd * 1.5, 1020), "FLOR GİDER", font=font(64), fill=(225, 50, 60, 255), anchor="mm")
+    else:
+        _tooth(d, Wd, 230, 1.2)
+        for _ in range(14):
+            fx, fy = Wd + rnd.uniform(-180, 180), 300 + rnd.uniform(0, 220)
+            ell(d, fx, fy, 15, 15, fill=green, outline=OL, width=5)
+        for _ in range(24):  # foam bubbles on top of the crown
+            fx, fy, r = Wd + rnd.uniform(-230, 230), 220 + rnd.uniform(-60, 90), rnd.uniform(26, 58)
+            ell(d, fx, fy, r, r, fill=(255, 255, 255, 255), outline=(170, 200, 220, 255), width=6)
+        d.text((Wd, 1130), "KÖPÜK = FLOR ÇALIŞIYO", font=font(84), fill=OL, anchor="mm")
+    return down(im)
