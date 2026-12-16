@@ -34,8 +34,8 @@ def host(token):
     return "graph.facebook.com" if token.strip().startswith("EAA") else "graph.instagram.com"
 
 
-def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=None):
-    """returns {"id","permalink"}"""
+def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=None, at=None):
+    """returns {"id","permalink"}. at: epoch saniye — video önceden yüklenir, tam bu anda yayınlanır"""
     token = token.strip(); G = host(token)
     size = __import__("os").path.getsize(video_path)
     log("Instagram: video hazırlanıyor…")
@@ -58,6 +58,9 @@ def publish(user_id, token, video_path, caption, log=lambda m: None, cover_url=N
             raise RuntimeError(f"Instagram videoyu reddetti: {st.get('status')}")
     else:
         raise RuntimeError("Instagram 10 dakikada hazır olmadı")
+    if at and at > time.time():   # [CHANGED] tam saatinde yayınla (yükleme önceden bitti)
+        log(f"Instagram: hazır, {int(at - time.time())} sn sonra yayınlanacak")
+        time.sleep(at - time.time())
     log("Instagram: yayınlanıyor…")
     m = _req(f"https://{G}/{V}/{user_id}/media_publish", urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())
     mid = m["id"]

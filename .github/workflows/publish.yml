@@ -1,5 +1,5 @@
 name: paylas
-# Her 15 dakikada saati gelen videoyu Instagram'a gönderir. Bildirim kaydı kapatılan video gönderilmez.
+# Her 15 dakikada bakar; saati 60 dk içinde olan videoyu önceden yükler ve TAM saatinde yayınlar. Bildirim kaydı kapatılan video gönderilmez.
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -11,11 +11,11 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency: { group: paylas, cancel-in-progress: false }
+concurrency: { group: "paylas-${{ inputs.video || 'zamanli' }}", cancel-in-progress: false }   # [CHANGED] 'Şimdi paylaş' bekleyen çalışmanın arkasında kalmasın
 jobs:
   paylas:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 100   # [CHANGED] saatini bekleyebilsin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
