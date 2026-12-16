@@ -7559,40 +7559,6 @@
    "release": "v-mk-1216130435-61",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKanaryanın kafesi cereyanlı balkonda, kanarya da artık şarkı söylemiyor.\n❌ Cereyanlı köşe, tünek yemliğin üstünde\n✅ Rüzgârsız köşe, farklı kalınlıkta tünekler, sepya kemiği, tünekler kapların yanında\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#kanarya #kanaryabakımı #evcilhayvan #kuşbakımı #minikyuvalar",
    "issue": 11
-  },
-  {
-   "id": "mk-1216130435-62",
-   "channel": "minik",
-   "no": 16,
-   "title": "Köpek yavrusu",
-   "category": "Köpek yavrusu",
-   "topicId": "mkt-02",
-   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-17",
-   "time": "18:15",
-   "script": "[worried] Yatağı kapı önüne koydun ve yavru gece ağlıyor.\n[gentle] Anne ve kardeşlerini özlüyor, korkuyor.\n[calm] Geri saralım.\n[warm] Yavru yalnız kalamaz. O yüzden kafesi yatağının yanına koy.\n[excited] Her gün bir hayvanın yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[serious] Kapı önü çekiyor. O yüzden sessiz köşe seç.\n[gentle] Koku sakinleştirir. O yüzden eski bir tişörtünü bırak.\n[warm] Yavrular çiğner. O yüzden güvenli bir oyuncak ver.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[serious] Ama gece tuvaleti gelip ağlıyor.\n[worried] Kızarsan korkar, sakince dışarı çıkar.\n[calm] Geri saralım.\n[gentle] Ağlarsa sessizce dışarı çıkar, geri yatır.\n[warm] Şimdi yavru yanında huzurla uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!",
-   "post": {
-    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek gece neden ağlıyor? Yatağı kapı önünde olabilir.\n❌ Kapı önünde, soğuk ve gürültülü yatak\n✅ Yatağının yanında, sessiz köşede kafes, koku ve oyuncak\nGece ağlarsa tuvalet ihtiyacını da unutma.\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #köpekyavrusu #yavrukopek #evcilhayvan #köpekbakımı",
-    "ytTitle": "Köpek yavrusu geceleri neden ağlıyor? Yatağı yanlış yerde!",
-    "ytDesc": "Yavru köpeğin yatağı kapı önünde olunca gece ağlaması başlayabilir.\nDoğru yuva: yatağının yanında sessiz bir köşe, kafes, tanıdık koku ve güvenli oyuncak.\nGece ağlarsa tuvalet ihtiyacını da kontrol et. Endişen varsa veterinere danış.\nHer gün bir evcil hayvanın doğru yuvasını kuruyoruz.\n#minikyuvalar #köpekyavrusu #evcilhayvan #yavrukopek #köpekbakımı",
-    "ytTags": "köpek yavrusu, yavru köpek gece ağlıyor, köpek yatağı, yavru köpek bakımı, köpek kafesi, evcil hayvan, minik yuvalar, köpek eğitimi, yavru köpek uyku, köpek tuvalet eğitimi"
-   },
-   "cover": {
-    "hook": [
-     "YAVRU NEDEN",
-     "GECE AĞLIYOR?"
-    ],
-    "color": "#FFB347"
-   },
-   "scene": {
-    "wrong": "Salonda kapı önüne konmuş ince bir köpek yatağı, çevrede hiçbir eşya yok, yavru tek başına ağlıyor.",
-    "right": "Yatağın yanında sessiz bir köşeye kafes; içinde yumuşak battaniyeli yatak; senin kokunu taşıyan eski tişört; güvenli çiğneme oyuncağı.",
-    "twist": "Yavru gece tuvaleti geldiği için ağlıyor; kızılırsa korkup köşeye büzülüyor, sakince dışarı çıkarılınca rahatlıyor.",
-    "env": "Ev: salon, akşam loş ışık, kanepe ve kapı kenarı görünür"
-   },
-   "updated": "2026-12-16T13:38:00"
   }
  ],
  "topics": [
@@ -10738,9 +10704,9 @@
    "order": 2,
    "title": "Köpek yavrusu",
    "category": "Köpek yavrusu",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "videoId": "mk-1216130435-62"
+   "lastError": "p in used:\n           ^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0062\n"
   },
   {
    "id": "mkt-03",
