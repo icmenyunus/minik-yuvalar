@@ -6049,7 +6049,7 @@
    "category": "Mantis",
    "status": "plan",
    "date": "2026-12-16",
-   "time": "19:00",
+   "time": "18:45",
    "topicId": "",
    "notes": "Kanca: Küçük kavanoz, deri değiştirirken düşüyor · Ortam: Fileli dikey kutu · ~38 sn · 16 Ara akşam · İlk Blender videosu",
    "script": "[curious] Mantisi küçük bir kavanoza koydun ve işin bittiğini sandın.\n[worried] Ama deri değiştirirken düşüp kalıyor.\n[calm] Geri saralım.\n[confident] Mantis tepeden asılarak deri değiştirir, o yüzden boyunun üç katı yüksek, üstü fileli bir kutu al.\n[warm] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[cheerful] İçine tırmanacağı ince dallar koy.\n[softly] Her gün hafifçe su püskürt.\n[happy] İşte mutlu bir mantis!\n[curious] Ama kocaman bir cırcır böceği verdin ve mantise saldırıyor.\n[annoyed] Büyük av, deri değiştiren mantise zarar verebilir.\n[calm] Geri saralım.\n[warm] Boyunun üçte biri kadar sinek ver, yenmeyeni bir gün içinde çıkar.\n[happy] Şimdi mantis sineği yakalayıp afiyetle yiyor!\n[excited] Mantis seven arkadaşına gönder!",
@@ -6499,7 +6499,7 @@
       "model": "sedan_red",
       "view": "q_front"
      },
-     "scale": 1.0
+     "scale": 1
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -6536,7 +6536,7 @@
          "to": "avel",
          "zoom": [
           1.8,
-          2.0
+          2
          ]
         }
        ],
@@ -6577,7 +6577,7 @@
          "focus": "avel",
          "to": "avel",
          "zoom": [
-          2.0,
+          2,
           2.3
          ]
         }
@@ -6770,7 +6770,7 @@
       "p": 1,
       "at": "kontağı",
       "do": "drive",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug",
       "prop": false
      },
@@ -6794,7 +6794,7 @@
       "p": 2,
       "at": "zarar",
       "do": "oops",
-      "dur": 2.0,
+      "dur": 2,
       "face": "scared",
       "prop": false
      },
@@ -6816,7 +6816,7 @@
       "p": 6,
       "at": "tekerleklerin",
       "do": "squat",
-      "dur": 2.0,
+      "dur": 2,
       "prop": false
      },
      {
@@ -6935,7 +6935,7 @@
          "to": "avel",
          "zoom": [
           1.8,
-          2.0
+          2
          ]
         }
        ],
@@ -7144,7 +7144,7 @@
       "p": 1,
       "at": "musluğa",
       "do": "drink",
-      "dur": 2.0,
+      "dur": 2,
       "face": "drink",
       "prop": false
      },
@@ -7168,7 +7168,7 @@
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0,
+      "dur": 2,
       "face": "closed",
       "prop": false
      },
@@ -7220,7 +7220,7 @@
       "n": 1,
       "text": "KÖPÜK KALMASIN!",
       "side": 1,
-      "dur": 1.0
+      "dur": 1
      },
      {
       "p": 1,
@@ -7236,7 +7236,7 @@
       "n": 1,
       "text": "FLOR GİTTİ!",
       "side": 1,
-      "dur": 1.0
+      "dur": 1
      }
     ]
    },
