@@ -7254,6 +7254,58 @@
    "release": "v-av-1215192501-58",
    "caption": "\"Dişi fırçalayınca bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nFırçadan sonra ağzı bol suyla çalkalayınca macundaki florun bir kısmını da atmış oluyosun. Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo.\n\nDiş fırçalayınca ağzı çalkalamak yanlış mı diye soranlar için kısa kural: tükür, çalkalama. Gargara kullanıyosan fırçadan ayrı bir zamanda kullan.\n\nBol suyla çalkalayan o avele at gitsin. 👇\n\n#avel #dişsağlığı #diştemizliği #florlumacun #ağızbakımı",
    "issue": 6
+  },
+  {
+   "id": "av-1216130435-59",
+   "channel": "avel",
+   "no": 46,
+   "title": "Kalın montla emniyet kemeri takmak tehlikeli mi?",
+   "category": "Araba / Kış",
+   "topicId": "avel-v06",
+   "notes": "Kime gönderilir: Çocuğunu montla bağlayan ablana",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-17",
+   "time": "10:15"
+  },
+  {
+   "id": "av-1216130435-60",
+   "channel": "avel",
+   "no": 47,
+   "title": "Buzlu yolda frene asılmak mı, pompalamak mı?",
+   "category": "Araba / Kış",
+   "topicId": "avel-v07",
+   "notes": "Kime gönderilir: Yeni ehliyet alan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-17",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1216130435-61",
+   "channel": "minik",
+   "no": 15,
+   "title": "Kanarya",
+   "category": "Kanarya",
+   "topicId": "mkt-01",
+   "notes": "Kanca: Kafes cereyanlı balkonda\nOrtam: Balkon\nPlanlı: 16 Ara akşam",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-17",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1216130435-62",
+   "channel": "minik",
+   "no": 16,
+   "title": "Köpek yavrusu",
+   "category": "Köpek yavrusu",
+   "topicId": "mkt-02",
+   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-17",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -9986,8 +10038,9 @@
    "title": "Kalın montla emniyet kemeri takmak tehlikeli mi?",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Çocuğunu montla bağlayan ablana"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Çocuğunu montla bağlayan ablana",
+   "videoId": "av-1216130435-59"
   },
   {
    "id": "avel-v07",
@@ -9996,8 +10049,9 @@
    "title": "Buzlu yolda frene asılmak mı, pompalamak mı?",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Yeni ehliyet alan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Yeni ehliyet alan arkadaşına",
+   "videoId": "av-1216130435-60"
   },
   {
    "id": "avel-v08",
@@ -10387,8 +10441,9 @@
    "order": 1,
    "title": "Kanarya",
    "category": "Kanarya",
-   "status": "bekliyor",
-   "notes": "Kanca: Kafes cereyanlı balkonda\nOrtam: Balkon\nPlanlı: 16 Ara akşam"
+   "status": "secildi",
+   "notes": "Kanca: Kafes cereyanlı balkonda\nOrtam: Balkon\nPlanlı: 16 Ara akşam",
+   "videoId": "mk-1216130435-61"
   },
   {
    "id": "mkt-02",
@@ -10396,8 +10451,9 @@
    "order": 2,
    "title": "Köpek yavrusu",
    "category": "Köpek yavrusu",
-   "status": "bekliyor",
-   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah"
+   "status": "secildi",
+   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
+   "videoId": "mk-1216130435-62"
   },
   {
    "id": "mkt-03",
