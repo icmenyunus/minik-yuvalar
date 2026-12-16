@@ -1,7 +1,7 @@
 """Fill the posting slots of the next hours with finished videos, Mac-free.
 python cloud/produce.py            → fill empty slots (scheduled run)
 python cloud/produce.py <videoId>  → (re)produce one video now (panel button)"""
-import os, sys, json, shutil, datetime, subprocess, traceback
+import os, re, sys, json, shutil, datetime, subprocess, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cloudlib as C   # [FIX] studio/engine has its own common.py
 STUDIO = os.path.join(C.ROOT, "studio"); sys.path.insert(0, STUDIO); sys.path.insert(0, os.path.join(STUDIO, "engine"))
@@ -40,22 +40,78 @@ def new_video(db, ch, topic, when):
 CLOUD_RULES = """
 
 === BULUT MODU (bu kurallar yukarıdakilerin ÖNÜNDE gelir) ===
-Bu video Mac'siz, bulutta üretiliyo: 3D klip YOK. Şu kuralları YOK SAY: "3D'YE GEÇİŞ", "CINE STİLİ", "CINE METİN", "KANAL KURALI (Avel sadece kapakta)", plan.tempo, plan.clips, screen type "clip".
-- plan.style = "flow". Hiçbir set'te {"screen": {"type": "clip"}} ve plan.clips OLMAYACAK.
-- METİN YAPISI bölümündeki 7 paragraf düzeni geçerli (P1 "Avel diyo ki:", P2 "Olum mal mısın?", P3 "Bak şimdi,", P6 "Kural basit:", P7 "… avellere at gitsin."). A/B sorusu YOK.
-- Avel videoda VAR ve her cümlede bir şey yapar: hook, olum, rule ve final set'lerinde "avel": "center"; acts ve gerektiğinde bubbles yaz (AVEL ANİMASYONU ve AKIŞ MODU kuralları).
-- SAHNE KÜTÜPHANESİ'ndeki 2D mekanları (loc) kullan; konuyla ilgili mekanı seç (ev/ısınma → living, bedroom, kitchen; araba → parking, street; spor → gym). Her cümle ayrı çekim ("then"/"shots").
-- olum set'i SADECE {"loc": ..., "mood": "alarm", "avel": "center"} olsun (cam/focus YAZMA, kamera Avel'e kendisi yaklaşır); plan.olum.chip ve plan.olum.bottom yaz (ör. chip ["FATURA ARTAR", "red", "x"], bottom ["kelime", "KISA AÇIKLAMA", "amber"]).
-- facts: üç gerçek sahnesi; en az ikisi resimli kart (card) kullansın, kart konuyu gösterir (fatura/ödeme → doc, oran/sayı → stat, aşamalar → timeline, uyarı → alert …; listede olmayan kart türü UYDURMA). Diğerinde big + chips.
-- plan.rule (2–3 madde) ve plan.end (3 satır) yaz. Örnek akış: boyun/bel çıtlatma ve HGS videoları (Kasım 2026).
+[CHANGED] KLASİK STİL (referans: "Tıraş olunca kıl gürleşir mi?" videosu). Şu bölümleri TAMAMEN YOK SAY: "AKIŞ MODU", "KART TÜRLERİ", "SAHNE KÜTÜPHANESİ", "3D'YE GEÇİŞ", "CINE STİLİ", "CINE METİN", "KANAL KURALI (Avel sadece kapakta)", plan.tempo, plan.clips.
+- plan.style YAZMA. plan.sets, facts[i].set, facts[i].card, loc, cam, focus, shots, then YAZMA. Mekan/oda/sokak sahnesi YOK; arka planlar motorun sade bölüm temaları (kanca, olum, gerçek, kural).
+- METİN YAPISI bölümündeki 7 paragraf düzeni geçerli. A/B sorusu YOK.
+- HER SAHNE KONUYU ÇİZER: hook_prop = Avel'in yanlışını yaptığı nesne (Avel yanında durur). facts'in her birinde "prop" = o paragrafta anlatılan şeyi gösteren ÇİZİM (şema/kesit/karşılaştırma: ör. hair_diagram(mode="root") "jilet burayı keser, kök dokunulmaz"; tooth_diagram(mode="rinse") "tükürünce flor kalır / çalkalayınca gider"). Chips o çizimin üstüne cümle cümle eklenen kısa etiketlerdir.
+- Listede uygun prop YOKSA uydurma isimle yazma; bunun yerine plan.new_props'a çizilmesini iste:
+  plan.new_props = [{"name": "konu_adi_snake", "args": {"mode": "..."} , "desc": "TÜRKÇE: ne çizilecek, hangi yazılar (BÜYÜK HARF, kısa) kutunun içinde, iki taraflı karşılaştırma mı, tek nesne mi"}]
+  ve o prop'u facts/hook_prop/cover içinde bu isimle kullan. Çizimler bir sonraki adımda otomatik yapılır. En fazla 3 yeni prop; nesne prop'u (ör. fırça, kemer, mont) ya da beyaz kutulu şema kartı (ör. diş kesiti, damar, kıyas) olabilir.
+- Avel hook, olum ve rule'da görünür (acts yaz: p1, p2, p6). facts'te prop varsa Avel görünmez; o yüzden facts'te act YAZMA.
+- plan.olum.chip ve plan.olum.bottom yaz. plan.rule (2–3 madde) ve plan.end (3 satır) yaz.
 """
+
+class _AnyProps(dict):
+    """[CHANGED] writer'a verilen prop listesi: bilinmeyen isim de geçer (plan.new_props sonra çizilir, çizilemeyen silinir)"""
+    def __contains__(self, k): return isinstance(k, str) and bool(re.fullmatch(r"[a-z][a-z0-9_]{2,40}", k))
+    def __getitem__(self, k):
+        if dict.__contains__(self, k): return dict.__getitem__(self, k)
+        from PIL import Image
+        def _ph(**kw): return Image.new("RGBA", (8, 8))
+        return _ph
+
+PROP_EXAMPLES = ("toothbrush", "tooth_diagram", "hair_diagram", "razor")
+
+def draw_props(plan, T):
+    """[CHANGED] planda kullanılan ama kütüphanede olmayan her prop'u Claude Code çizer (auto_props/<ad>.py), kontrol eder"""
+    eng = os.path.dirname(os.path.abspath(T.__file__))
+    used = [p for p in [plan.get("hook_prop"), (plan.get("cover") or {}).get("prop")] + [f.get("prop") for f in plan.get("facts", [])] if isinstance(p, dict)]
+    specs = {x.get("name"): x for x in plan.get("new_props") or [] if isinstance(x, dict)}
+    todo = {}
+    for p in used:
+        if p.get("name") not in T.PROPS: todo.setdefault(p["name"], p.get("args") or {})
+    src = open(os.path.join(eng, "extra_props.py"), encoding="utf-8").read()
+    ex = "\n\n".join(src[src.index(f"def {n}("):].split("\n\n\ndef ")[0] for n in PROP_EXAMPLES if f"def {n}(" in src)
+    for name, args in list(todo.items())[:3]:
+        desc = (specs.get(name) or {}).get("desc", "")
+        prompt = f"""Avel Gibi videosu için bir çizim (prop) yaz. Dosya: auto_props/{name}.py, içinde def {name}(...) fonksiyonu.
+Ne çizilecek: {desc or name}
+Videoda şu argümanlarla çağrılacak: {json.dumps(args, ensure_ascii=False)} — her argümanın varsayılanı olsun; farklı değerler (ör. mode) farklı çizer.
+Kurallar:
+- Sadece Pillow (PIL) ve art.py yardımcıları: `from art import OL, WHITE, ell, down, font` (OL koyu kontur rengi, font(boyut) Poppins Bold, ell(d, cx, cy, rx, ry, fill=, outline=, width=), down(im) 2x çizimi yarıya indirir).
+- 2x boyutta çiz, sonda `return down(im)`; RGBA, arka plan şeffaf. Kalın koyu kontur (width 12–16), düz canlı renkler, çizgi film stili. Fotoğraf/gerçekçi doku YOK.
+- Şema/kıyas ise: beyaz kart (fill (250,246,240), OL kontur 16, köşe 60), 2x tuval 1520x1240; içinde kısa BÜYÜK HARF Türkçe etiketler (font 64–96), en fazla 4 yazı. Nesne ise: 2x tuval en fazla 900x1800, tek nesne ortada.
+- Yazılar kartın dışına taşmasın, üst üste binmesin. Konu Türkçe sokak dili değil, etiket kısa ve net.
+- İlk satırda kısa Türkçe docstring (ne çizdiği).
+Örnek prop'lar (stil bu olsun):
+{ex}
+
+Yazınca kontrol et: `python3 check_prop.py {name} '{json.dumps(args, ensure_ascii=False)}'` → prop_{name}.png önizlemesini Read ile aç, bak; yazı taşması, boş alan, anlaşılmayan çizim varsa düzelt ve tekrar kontrol et. En fazla 3 tur. Bitince başka bir şey yapma."""
+        r = subprocess.run(["claude", "-p", prompt, "--allowedTools", "Read,Write,Edit,Bash(python3 check_prop.py:*)", "--max-turns", "30",
+                            "--output-format", "json"], cwd=eng, capture_output=True, text=True, timeout=1500)
+        print("prop çizildi mi:", name, os.path.exists(os.path.join(eng, "auto_props", name + ".py")), (r.stderr or "")[-300:])
+    T.load_auto_props()
+    def ok(p):
+        try: return isinstance(p, dict) and p.get("name") in T.PROPS and T.PROPS[p["name"]](**(p.get("args") or {})).size[0] > 20
+        except Exception as e: print("prop bozuk, çıkarıldı:", p.get("name"), e); return False
+    if "hook_prop" in plan and not ok(plan["hook_prop"]): plan.pop("hook_prop")
+    if (plan.get("cover") or {}).get("prop") and not ok(plan["cover"]["prop"]): plan["cover"].pop("prop")
+    for f in plan.get("facts", []):
+        if "prop" in f and not ok(f["prop"]): f.pop("prop")
+    plan.pop("new_props", None)
+    try:                                                     # çizilenler kalıcı: sonraki videolar da kullanır
+        C.sh("git", "add", os.path.join(eng, "auto_props"))
+        C.sh("git", "-c", "user.name=minik-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", "yeni prop'lar", check=False)
+        C.sh("git", "pull", "-q", "--rebase", check=False); C.sh("git", "push", "-q", check=False)
+    except Exception as e: print("prop commit:", e)
 
 def build_avel(v, d):
     import writer, template as T
     if CLOUD_RULES not in writer.AVEL_RULES: writer.AVEL_RULES += CLOUD_RULES
-    if not v.get("script") or not v.get("plan") or v["plan"].get("style") == "cine" or v["plan"].get("clips"):
-        res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http, T.PROPS, notes=v.get("notes", ""))
-        v.update(res); C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
+    if not v.get("script") or not v.get("plan") or v["plan"].get("style") in ("cine", "flow") or v["plan"].get("clips") or v["plan"].get("sets"):   # [CHANGED] eski akış planları da yeniden yazılır
+        res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http, _AnyProps(T.PROPS), notes=v.get("notes", ""))
+        v.update(res); draw_props(v["plan"], T)   # [CHANGED] eksik çizimler
+        C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
     # [FIX] "olum" beat: Avel centred and fully in frame (engine default dolly-zoom on Avel), not a camera aimed at some prop
     om = (v["plan"].get("sets") or {}).get("olum")
     if isinstance(om, dict) and "screen" not in om:

@@ -1,6 +1,7 @@
 """Avel script writer: topic → script + scene plan + post texts via the Claude API (Anthropic).
 The key lives only in data/settings.json on this Mac."""
 import json
+import os
 import re
 
 AVEL_RULES = """Sen "Avel Gibi" adlı Türkçe Instagram/TikTok kanalının metin yazarısın. Kanalın karakteri Avel: herkesin yaptığı bir yanlışı yapan, kendini haklı sanan, biraz "mal" bir genç. Kitle (Instagram verisi, Kasım 2026): %87 erkek; 25–34 yaş en büyük grup (%45), sonra 35–44 (%22) ve 18–24 (%19); %97 Türkiye. Çoğu araba kullanan, çalışan erkek.
@@ -182,7 +183,8 @@ def clean(result, props):
         if not (isinstance(pr, dict) and pr.get("name") in props):
             return None
         sig = inspect.signature(props[pr["name"]])
-        args = {k: v for k, v in (pr.get("args") or {}).items() if k in sig.parameters}
+        kw_ = any(q.kind == q.VAR_KEYWORD for q in sig.parameters.values())   # [CHANGED] new_props placeholder keeps its args
+        args = {k: v for k, v in (pr.get("args") or {}).items() if k in sig.parameters or kw_}
         for n, prm in sig.parameters.items():
             if prm.default is inspect.Parameter.empty and n not in args:
                 return None
@@ -285,9 +287,24 @@ def clean_sets(plan):
                 f.pop("set")
 
 
+def auto_prop_doc():
+    """[CHANGED] props drawn earlier by Claude (studio/engine/auto_props) are reusable"""
+    import glob, ast
+    out = []
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine", "auto_props", "*.py"))):
+        n = os.path.basename(f)[:-3]
+        try:
+            fn = next(x for x in ast.parse(open(f, encoding="utf-8").read()).body if isinstance(x, ast.FunctionDef) and x.name == n)
+            a = ", ".join(f"{x.arg}={ast.unparse(dv)}" for x, dv in zip(fn.args.args[-len(fn.args.defaults):], fn.args.defaults)) if fn.args.defaults else ""
+            out.append(f"{n}({a}) {(ast.get_docstring(fn) or '').splitlines()[0][:90]}")
+        except Exception:  # noqa: BLE001
+            pass
+    return ("\nDaha önce çizilenler: " + " · ".join(out)) if out else ""
+
+
 def write(title, category, platform, settings, http_post, props, notes=""):
     """http_post(url, headers, body) -> bytes ; returns {"script","plan","post"}"""
-    system = AVEL_RULES.replace("__PROPS__", PROP_DOC)
+    system = AVEL_RULES.replace("__PROPS__", PROP_DOC + auto_prop_doc())
     try:  # [CHANGED] gesture / expression list comes from the engine so the prompt never goes stale
         import puppet
         system = system.replace("__GESTURES__", ", ".join(puppet.GESTURES)).replace("__EXPR__", ", ".join(puppet.EXPR))

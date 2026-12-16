@@ -44,6 +44,21 @@ PROPS = {
 }
 
 
+def load_auto_props():
+    """[CHANGED] props drawn by Claude in the cloud for a video (studio/engine/auto_props/<name>.py, function <name>)"""
+    import importlib.util as _U, glob as _g
+    for f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_props", "*.py"))):
+        n = os.path.basename(f)[:-3]
+        try:
+            sp = _U.spec_from_file_location("auto_" + n, f); m = _U.module_from_spec(sp); sp.loader.exec_module(m)
+            PROPS[n] = getattr(m, n)
+        except Exception as e:  # noqa: BLE001
+            print("otomatik prop yüklenemedi:", n, e)
+
+
+load_auto_props()
+
+
 def _real_prop(name):
     """[CHANGED] pre-rendered realistic 3D prop (assets/props3d/<name>.png) as a white-outlined sticker like the other props"""
     from PIL import ImageFilter
