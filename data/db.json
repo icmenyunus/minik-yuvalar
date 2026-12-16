@@ -7573,7 +7573,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v04",
    "notes": "Kime gönderilir: Bol suyla çalkalayan kardeşine",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-16",
    "time": "18:15",
@@ -7765,7 +7765,8 @@
    "updated": "2026-12-16T18:23:21",
    "release": "v-av-1215192501-58",
    "caption": "\"Dişi fırçalayınca bol suyla çalkalamak şart\" 🪥\nBol suyla çalkalayan kardeşine gönder 👇\n\nFırçadan sonra ağzı bol suyla çalkalayınca macundaki florun bir kısmını da atmış oluyosun. Diş hekimleri genelde fazla macunu tükürmeyi, sonra çalkalamamayı öneriyo.\n\nDiş fırçalayınca ağzı çalkalamak yanlış mı diye soranlar için kısa kural: tükür, çalkalama. Gargara kullanıyosan fırçadan ayrı bir zamanda kullan.\n\nBol suyla çalkalayan o avele at gitsin. 👇\n\n#avel #dişsağlığı #diştemizliği #florlumacun #ağızbakımı",
-   "error": "Instagram: RuntimeError: Instagram 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+   "postedAt": "2026-12-16 18:32",
+   "manual": true
   }
  ],
  "topics": [
