@@ -10704,7 +10704,7 @@
   {
    "id": "mkt-02",
    "channel": "minik",
-   "order": 0,
+   "order": 1,
    "title": "Köpek yavrusu",
    "category": "Köpek yavrusu",
    "status": "bekliyor",
@@ -10732,7 +10732,7 @@
   {
    "id": "mkt-05",
    "channel": "minik",
-   "order": 1,
+   "order": 0,
    "title": "Beta balığı",
    "category": "Beta balığı",
    "status": "bekliyor",
