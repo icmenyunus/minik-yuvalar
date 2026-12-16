@@ -1,4 +1,5 @@
 name: paylas
+run-name: "paylaş · ${{ inputs.video || 'bekçi (tam saatinde paylaşır)' }}"   # [CHANGED]
 # [CHANGED] Bekçi: ~5 saat açık kalır, videoyu TAM saatinde paylaşır, 02:00/14:00'te üretimi başlatır, bitince kendini yeniden başlatır.
 # GitHub'ın zamanlayıcısı sadece bekçi durursa yeniden başlatmak için yedek. "video" verilirse o videoyu hemen paylaşır.
 on:

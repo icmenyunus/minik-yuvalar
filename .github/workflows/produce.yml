@@ -1,4 +1,5 @@
 name: uret
+run-name: "üret · ${{ github.event_name == 'schedule' && 'otomatik (iki kanal, boş saatler)' || format('{0} · {1}', inputs.kanal, inputs.video || 'boş saatler') }}"   # [CHANGED] listede hangi kanal/video üretiliyo görünsün
 # Mac'siz üretim: metin (Claude) → ses (ElevenLabs) → video → kapak → GitHub release → telefona bildirim
 on:
   schedule:
