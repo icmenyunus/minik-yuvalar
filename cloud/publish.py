@@ -14,7 +14,7 @@ def cover_url(v, d):
         os.makedirs(os.path.join(C.ROOT, "covers"), exist_ok=True); rel = f"covers/{v['id']}.jpg"
         from PIL import Image   # [FIX] ffmpeg yerine
         Image.open(os.path.join(d, "kapak.png")).convert("RGB").save(os.path.join(C.ROOT, rel), quality=88)
-        C.sh("git", "add", rel); C.sh("git", "-c", "user.name=minik-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", f"kapak {v['id']}")
+        C.sh("git", "add", rel); C.sh("git", "-c", "user.name=minik-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", f"kapak {v['id']}", check=False)   # [FIX] aynı kapak zaten varsa da link kullanılsın
         C.sh("git", "pull", "-q", "--rebase"); C.sh("git", "push", "-q")
         return f"https://raw.githubusercontent.com/{C.REPO}/main/{rel}"
     except Exception:
