@@ -33,9 +33,9 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-15b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-16a';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
-  const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
+  const m = t.match(/const BUILD = '2026-12-16a']+)'/); if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
 let TOKEN = localStorage.getItem('gh_pat') || '', DB = null, SHA = null, TAB = localStorage.getItem('tab') || 'minik';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -65,7 +65,7 @@ async function run(wf, video, kanal) {
   await gh(`/actions/workflows/${wf}.yml/dispatches`, {method: 'POST', body: JSON.stringify({ref: 'main', inputs})});
   toast(wf === 'produce' ? 'Üretim başladı (~20 dk), bitince bildirim gelir' : 'Paylaşım başladı (1–3 dk)', 4000);
 }
-const V = id => DB.videos.find(v => v.id === id), asset = (v, n) => `https://github.com/${REPO}/releases/download/${v.release}/${n}`;
+const V = id => DB.videos.find(v => v.id === id), asset = (v, n) => v.release.startsWith('repo:') ? `https://raw.githubusercontent.com/${REPO}/main/${v.release.slice(5)}/${n}` : `https://github.com/${REPO}/releases/download/${v.release}/${n}`; // [CHANGED] Mac'ten taşınanlar
 const ST = {plan: 'planlı', yayin: 'yayında', uretiliyor: 'üretiliyor', hata: 'hata', durdu: 'durduruldu', kacti: 'saati kaçtı', hazir: 'hazır', metin: 'metin', ses: 'ses'};
 function vcard(v) {
   const cloud = v.where === 'cloud', can = cloud && v.status === 'plan';

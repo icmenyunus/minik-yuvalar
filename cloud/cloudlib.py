@@ -54,6 +54,8 @@ def upload(tag, title, files):
     sh("gh", "release", "create", tag, *files, "-t", title, "-n", "Otomatik üretildi.", "-R", REPO)
 
 def download(tag, name, dest):
+    if tag.startswith("repo:"):   # [CHANGED] Mac'ten taşınan videolar repoda durur (release yerine)
+        import shutil; shutil.copy(os.path.join(ROOT, tag[5:], name), dest); return
     sh("gh", "release", "download", tag, "-p", name, "-D", dest, "--clobber", "-R", REPO)
 
 def notify(v, when):
