@@ -44,6 +44,11 @@ def build(v, d, settings, AI):
     E.render(S, T, voice, os.path.join(d, "video.mp4"), ep)
     E.cover(S, T, cov.get("hook", ["", ""]), cov.get("color", "sarı"), os.path.join(d, "kapak.png"))
     fl = E.flicker(os.path.join(d, "video.mp4")); print("titreşim:", fl)
+    if fl > 0.004:   # [FIX] tek karelik yanıp sönmeleri (A→B→A) 3 karelik medyanla sil, sonra tekrar ölç
+        src, tmp = os.path.join(d, "video.mp4"), os.path.join(d, "video_tm.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "tmedian=radius=1", "-c:v", "libx264", "-crf", "18",
+                        "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "copy", tmp], check=True)
+        os.replace(tmp, src); fl = E.flicker(src); print("titreşim (düzeltildi):", fl)
     if fl > 0.004: raise RuntimeError(f"titreşim yüksek: {fl:.4f}")
     shutil.copy(os.path.join(ep, "scene.py"), os.path.join(d, "scene.py"))
     return (v.get("post") or {}).get("ig", "")
