@@ -49,12 +49,13 @@ def channel(ch, db):
     acc = get(host, uid, fields="followers_count,media_count", access_token=tok)
     media = get(host, f"{uid}/media", fields="id,caption,timestamp,permalink,media_product_type", limit=40, access_token=tok).get("data", [])
     titles = {v.get("igId"): v.get("title") for v in db["videos"] if v.get("igId")}
+    hooks = {v.get("igId"): v.get("hookType") for v in db["videos"] if v.get("igId") and v.get("hookType")}   # [CHANGED] kanca testi
     rows = []
     for m in media:
         ins = insights(host, tok, m["id"])
         cap = (m.get("caption") or "").strip().splitlines()
         rows.append(dict(id=m["id"], url=m.get("permalink", ""), date=(m.get("timestamp") or "")[:10],
-                         title=titles.get(m["id"]) or (cap[0][:70] if cap else ""), **{k: ins.get(k) for k in METRICS}))
+                         title=titles.get(m["id"]) or (cap[0][:70] if cap else ""), hook=hooks.get(m["id"]), **{k: ins.get(k) for k in METRICS}))
     old = (db.get("stats") or {}).get(ch) or {}
     today = C.now().strftime("%Y-%m-%d")
     hist = [h for h in old.get("history", []) if h.get("date") != today][-89:] + [{"date": today, "followers": acc.get("followers_count")}]

@@ -50,6 +50,7 @@ CLOUD_RULES = """
 - Avel hook, olum ve rule'da görünür (acts yaz: p1, p2, p6). facts'te prop varsa Avel görünmez; o yüzden facts'te act YAZMA.
 - plan.olum.chip ve plan.olum.bottom yaz. plan.rule (2–3 madde) ve plan.end (3 satır) yaz.
 [CHANGED] BÜYÜME KURALLARI (Instagram analizi, Aralık 2026; hedef 10B+ izlenme):
+- [CHANGED] UZUNLUK: toplam 90–115 kelime (≈35–45 sn). 54 sn'lik videolarda izleyicinin %90'ı sona kalmıyo; 43 sn'lik video en iyi tuttu. Her paragraf en fazla 2 kısa cümle.
 - P1'in ilk cümlesi şu kalıplardan biriyle başlar: yaygın yanılgı ("Herkes ... sanıyo"), kesin yasak ("... asla ... yapma"), ters köşe ("... aslında ..."), izleyicinin her gün yaptığı hareket ("Sabah kalkınca ilk iş ..."). İlk cümlede cevap YOK.
 - plan.hook iki satır: 1. satır konu, 2. satır "?!" ile biten soru (ör. ["KIŞIN ARABAYI", "ISITMAK ŞART MI?!"]). Cevabı ele verme.
 - post.ig_desc'in SON satırı yorumu tetikleyen kısa bir soru: ör. "Sen de böyle mi yapıyodun? Yorumlara yaz 👇".
@@ -132,10 +133,32 @@ def build_minik(v, d):
     import minik_cloud                                  # 2D Minik Yuvalar (cloud)
     return minik_cloud.build(v, d, DB["settings"], AI)
 
+# [CHANGED] kanca testi: her video bir kanca türüyle yazılır (en az denenen tür önce), istatistikte türler karşılaştırılır
+HOOKS = {
+    "avel": {"yanilgi": 'P1 ilk cümlesi YAYGIN YANILGI kalıbında: "Herkes ... sanıyo." ile başlasın',
+             "yasak": 'P1 ilk cümlesi KESİN YASAK kalıbında: "... asla ... yapma." biçiminde başlasın',
+             "ters": 'P1 ilk cümlesi TERS KÖŞE kalıbında: beklenmedik doğruyu ima etsin ("... aslında tam tersi.")',
+             "hareket": 'P1 ilk cümlesi izleyicinin HER GÜN yaptığı hareketle başlasın ("Sabah kalkınca ilk iş ...")'},
+    "minik": {"yasak": '1. cümle KESİN YASAK kalıbında ("... asla ... yapma." / "... asla ...")',
+              "ters": '1. cümle TERS KÖŞE ipucu kalıbında ("... şunu yap" ama şaşırtıcı)',
+              "yanilgi": '1. cümle YAYGIN YANILGI kalıbında ("Herkes ... sanıyor.")',
+              "sir": '1. cümle GÜNDELİK DAVRANIŞIN SIRRI kalıbında ("... neden hep ...?")',
+              "sorun": '1. cümle SORUN kalıbında ("... koydun ve artık ...")'}}
+
+
+def pick_hook(ch):
+    used = [x.get("hookType") for x in DB["videos"] if x.get("channel") == ch and x.get("hookType")]
+    return min(HOOKS[ch], key=lambda k: (used.count(k), list(HOOKS[ch]).index(k)))
+
+
 def produce(vid):
     global DB
     DB = C.load(); v = next(x for x in DB["videos"] if x["id"] == vid)
     d = os.path.join(WORK, vid); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    if not v.get("script") and v["channel"] in HOOKS:                 # [CHANGED] yeni metin → kanca türü seç
+        ht = v.get("hookType") or pick_hook(v["channel"])
+        v["hookType"] = ht; v["notes"] = (v.get("notes") or "") + "\nKANCA (zorunlu): " + HOOKS[v["channel"]][ht]
+        C.update(vid, hookType=ht)
     caption = (build_avel if v["channel"] == "avel" else build_minik)(v, d)
     # smaller file for the upload (same look), cover from the engine
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "video.mp4"), "-c:v", "libx264", "-crf", "21", "-maxrate", "9M", "-bufsize", "18M", "-preset", "medium",   # [FIX] film grain made 300+ MB files; cap ~9 Mbit/s for Instagram

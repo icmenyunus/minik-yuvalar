@@ -17,7 +17,7 @@ FORMAT (toplam 35–40 saniye seslendirme: 85–95 kelime, 13–15 cümle, HER C
 3. cümle: tam olarak "Geri saralım."
 4–9. cümleler: doğru kurulum, her cümle bir davranış/neden + "o yüzden X" + nasıl. Her cümle yeni bir eşya/ayrıntı.
 [CHANGED] 4–9 arasında MUTLAKA 1 BESLENME cümlesi: hayvanın NEYLE beslendiğini somut yiyecek adıyla söyle (ör. "Betalar etçildir. O yüzden günde bir iki kez az miktarda beta yemi ve arada donmuş kan kurdu ver.", "Yavru köpeğe yaşına uygun yavru maması ver, sofradan yemek verme."). Yiyecek sahnede kapta/elde görünür. Miktar/gram rakamı yazma.
-5. cümlede takip çağrısı: "Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et." (kanalın ne yaptığını + merak boşluğunu birlikte söyler; profile gelen izleyiciyi takibe çevirmek için) (izleyicilerin çoğu sonuna kalmıyor, bu yüzden erken)
+[CHANGED] Videoda SESLİ "takip et" çağrısı YOK (istatistik: ortadaki çağrıda izleyicinin %10–15'i çıkıyo). Takip düğmesi son 2,5 sn'de ekranda kendiliğinden çıkar; 5. cümle normal bir kurulum cümlesidir.
 10. cümle: sahte mutlu son: "İşte şimdi mutlu bir <hayvan>!"
 11–12. cümle: ~%75'te TWIST: kurulumdaki gizli bir hata ya da hayvanın doğal bir davranışı (ör. kumu eşeleyip saçıyor, sonra "kızarsan korkar").
 13. cümle: tam olarak "Geri saralım." (ikinci geri sarma)

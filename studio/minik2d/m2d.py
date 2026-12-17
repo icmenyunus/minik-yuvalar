@@ -182,7 +182,25 @@ def frame(scene, T, t, surf, f=0, overlays=True):
             label(c, text, sx, sy, col, (ts - t0) / 0.3)
     if rew: rewind_fx(c, surf, f, k)
     caption(c, T, t, box)
+    if t >= T.dur - 2.6: follow_button(c, min(1.0, (t - (T.dur - 2.6)) / 0.3))   # [CHANGED] sesli çağrı yerine son 2,5 sn'de görsel "Takip et"
     return cam
+
+def follow_button(c, a):
+    """[CHANGED] üstte turuncu '+ Takip et' düğmesi + zil (kedikopekbakimicom kapanışı gibi); a: 0→1 açılış"""
+    import math
+    s = 0.6 + 0.4 * a + 0.06 * math.sin(a * math.pi)   # hafif zıplayarak büyür
+    c.save(); c.translate(W / 2, 330); c.scale(s, s); font(c, 64)
+    txt = 'Takip et'; e = c.text_extents(txt); bw, bh = e[2] + 190, 120; x0, r = -bw / 2, 60
+    c.new_path(); c.arc(x0 + r, 0, r, math.pi / 2, 3 * math.pi / 2); c.arc(x0 + bw - r, 0, r, -math.pi / 2, math.pi / 2); c.close_path()
+    c.set_source_rgb(*OUT); c.set_line_width(14); c.stroke_preserve(); c.set_source_rgb(*rgb('#FF8C1A')); c.fill()
+    cx = x0 + 70; c.arc(cx, 0, 34, 0, 2 * math.pi); c.set_source_rgb(1, 1, 1); c.fill()       # + dairesi
+    c.set_source_rgb(*rgb('#FF8C1A')); c.set_line_width(10); c.move_to(cx - 18, 0); c.line_to(cx + 18, 0); c.move_to(cx, -18); c.line_to(cx, 18); c.stroke()
+    c.move_to(x0 + 125 - e[0], -(e[1] + e[3] / 2)); c.text_path(txt); c.set_source_rgb(1, 1, 1); c.fill()
+    bx = bw / 2 + 70; c.set_source_rgb(*rgb('#F5C431'))                                    # zil
+    c.move_to(bx - 32, 22); c.curve_to(bx - 32, -40, bx + 32, -40, bx + 32, 22); c.close_path(); c.fill()
+    c.arc(bx, 30, 10, 0, 2 * math.pi); c.fill()
+    c.restore()
+
 
 # ---------------- sound ----------------
 def mix(voice_mp3, T, events, out_wav):
