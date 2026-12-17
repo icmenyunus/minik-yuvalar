@@ -8,7 +8,8 @@ import cloudlib as C
 import igpost
 
 TOKENS = {"minik": os.environ.get("IG_MINIK_TOKEN", "").strip(), "avel": os.environ.get("IG_AVEL_TOKEN", "").strip()}
-METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "follows", "profile_visits", "ig_reels_avg_watch_time"]
+METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "follows", "profile_visits", "ig_reels_avg_watch_time",
+           "ig_reels_video_view_total_time", "reels_skip_rate"]   # [CHANGED] izleme süresi + ilk 3 sn geçme oranı (desteklenmeyen atlanır)
 
 
 def get(host, path, **q):
