@@ -8343,7 +8343,29 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-18",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[curious] Aksolotlunu asla ısıtıcılı akvaryumda tutma.\n[serious] Serin suda yaşarlar, sıcak su onları strese sokar.\n[calm] Geri saralım.\n[gentle] Çakıl yutulur, o yüzden zemine ince kum ser.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[warm] Işıktan kaçarlar, o yüzden seramik bir saklanma yeri koy.\n[gentle] Etçildirler, o yüzden yer solucanı ve batan aksolotl yemi ver.\n[calm] Akıntıyı sevmezler, o yüzden filtre çıkışına sünger tak.\n[excited] İşte şimdi mutlu bir aksolotl!\n[worried] Ama keskin dekor solungaçlarını yaralar.\n[calm] Geri saralım.\n[serious] Kural: pürüzsüz dekor, ince kum ve serin su.\n[warm] Şimdi aksolotl saklanma yerinde huzurla dinleniyor!\n[excited] Bunu aksolotlu olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Isıtıcı ve çakıl zemin\n✅ Serin su, ince kum, saklanma yeri\n✅ Yer solucanı ve batan aksolotl yemi, pürüzsüz dekor\nKaydet, hayvanı olan arkadaşına gönder.\nSenin aksolotlun nerede saklanıyor? Yorumlara yaz 👇\nYarın: Cüce kirpi\n#minikyuvalar #aksolotl #evcilhayvan #akvaryum #hayvanbakımı",
+    "ytTitle": "Aksolotlunu ısıtıcılı akvaryumda tutuyorsan bunu izle",
+    "ytDesc": "Aksolotl serin suyu sever, ısıtıcı ve çakıl zemin ona zarar verebilir.\nİnce kum, saklanma yeri, yer solucanı ve pürüzsüz dekorla doğru yuvayı kuruyoruz.\nHer gün bir evcil hayvanın doğru yuvasını kuruyoruz. Yarın: Cüce kirpi.\n#aksolotl #minikyuvalar #evcilhayvan #akvaryum #hayvanbakımı",
+    "ytTags": "aksolotl, aksolotl bakımı, aksolotl akvaryumu, evcil hayvan, akvaryum kurulumu, minik yuvalar, serin su, aksolotl yemi, yanlış bilinenler, hayvan bakımı"
+   },
+   "cover": {
+    "hook": [
+     "AKSOLOTL",
+     "ISITICILI MI?!",
+     "BİR ŞEY ÇOK YANLIŞ"
+    ],
+    "color": "#4FC3F7"
+   },
+   "scene": {
+    "wrong": "Isıtıcılı akvaryum, taban çakıl taşlarıyla kaplı, aksolotl çakılların arasında huzursuz, ısıtıcı suyun içinde duruyor.",
+    "right": "Isıtıcı çıkarılır, ince kum serilir, seramik saklanma yeri konur, kapta yer solucanı ve batan aksolotl yemi görünür, filtre çıkışına sünger takılır.",
+    "twist": "Dekordaki keskin kenarlı taş aksolotlun solungaçlarına sürtüyor; yerine pürüzsüz dekor konur.",
+    "env": "Işığı yumuşak, güneş almayan bir oturma odası rafında geniş cam akvaryum"
+   },
+   "updated": "2026-12-17T14:06:36"
   }
  ],
  "topics": [
