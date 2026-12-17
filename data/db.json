@@ -8112,7 +8112,222 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-18",
-   "time": "18:15"
+   "time": "18:15",
+   "script": "[confident] Herkes ısıtıcı ucuz sanıyo. Avel fişe takıyo, battaniyeye giriyo. Avel diyo ki: [smug] \"Tek odayı ısıtırım, ucuzdur. Sabaha kadar açık kalsın…\"\n\n[annoyed] Olum mal mısın? Elektrikle ısınmak genelde doğalgazdan pahalı. Her gün bir avelliği düzeltiyoz, takip et.\n\nBak şimdi, [serious] ısıtıcı çektiği elektriği ısıya çeviriyo. İki bin watt'lık ısıtıcı bir saatte iki kilovatsaat çekiyo. Derdi verimi değil, elektriğin fiyatı.\n\n[curious] Kombi doğalgazla çalışıyo. [sarcastic] Aynı ısı için gaz genelde elektrikten ucuz. Yoğuşmalı kombi de yakıtı daha iyi kullanıyo.\n\n[dramatic] Asıl tehlike uyku. [serious] Uyurken devrilen ya da üstü örtülen ısıtıcı aşırı ısınıp yangın çıkarabilir.\n\nKural basit: Uyurken ısıtıcıyı kapat. Evde olmadığın odayı ısıtma. Kısa süre, tek odada kullan.\n\n[mischievously] Odasında ısıtıcı açık uyuyan diğer avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ISITICIYLA UYUMAK",
+     "UCUZ MU?!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "ucuz",
+     "ISITICI HEP AÇIK"
+    ],
+    "olum": {
+     "chip": [
+      "ELEKTRİK GENELDE PAHALI",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "doğalgazdan",
+      "GAZ GENELDE UCUZ",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "chips": [
+       [
+        "elektriği",
+        "ELEKTRİĞİ ISIYA ÇEVİRİR",
+        "dark"
+       ],
+       [
+        "watt",
+        "İKİ BİN WATT",
+        "amber"
+       ],
+       [
+        "fiyatı",
+        "DERT ELEKTRİK FİYATI",
+        "red",
+        "x"
+       ]
+      ]
+     },
+     {
+      "chips": [
+       [
+        "doğalgazla",
+        "KOMBİ DOĞALGAZLA",
+        "green",
+        "check"
+       ],
+       [
+        "gaz",
+        "GAZ GENELDE UCUZ",
+        "green",
+        "check"
+       ],
+       [
+        "yoğuşmalı",
+        "YOĞUŞMALI DAHA VERİMLİ",
+        "green",
+        "check"
+       ]
+      ]
+     },
+     {
+      "chips": [
+       [
+        "uyku",
+        "UYURKEN AÇIK KALMA",
+        "red",
+        "x"
+       ],
+       [
+        "devrilen",
+        "DEVRİLİRSE TEHLİKE",
+        "amber"
+       ],
+       [
+        "yangın",
+        "AŞIRI ISINMA, YANGIN",
+        "red",
+        "x"
+       ]
+      ]
+     }
+    ],
+    "rule": [
+     [
+      "uyurken",
+      "1) UYURKEN KAPAT"
+     ],
+     [
+      "evde",
+      "2) BOŞ ODAYI ISITMA"
+     ],
+     [
+      "kısa",
+      "3) KISA SÜRE, TEK ODA"
+     ]
+    ],
+    "end": [
+     "ISITICIYLA UYUYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "orange",
+     "l1": "ISITICIYI AÇIP",
+     "l2": "UYUYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "focus": [
+      0.5,
+      0.62
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "fişe",
+      "do": "hold",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "battaniyeye",
+      "do": "sit",
+      "dur": 1.6,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.2,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "sabaha",
+      "do": "thumbs_up",
+      "dur": 1.6,
+      "face": "wink",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "mal",
+      "do": "facepalm",
+      "dur": 2.5,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.8,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "evde",
+      "do": "no_no",
+      "dur": 1.8,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kısa",
+      "do": "explain",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "odasında",
+      "do": "arms_cross",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "shrug",
+      "dur": 1.8,
+      "face": "wink",
+      "prop": false
+     }
+    ],
+    "bubbles": []
+   },
+   "post": {
+    "ig_desc": "\"Isıtıcı kombiden ucuz, tek odayı ısıtırım\" 🔥\nOdasında ısıtıcı açık uyuyan arkadaşına gönder 👇\n\nElektrikli ısıtıcı çektiği elektriği ısıya çeviriyo ama elektriğin birim fiyatı genelde doğalgazdan yüksek. Yani aynı ısıyı çoğu evde kombi daha ucuza veriyo.\n\nIsıtıcı tek bir odayı kısa süre ısıtmak için işe yarayabilir. Ama uyurken açık bırakmak, devrilme ve üstünün örtülmesi yüzünden yangın riski taşıyo. Elektrikli ısıtıcı mı kombi mi daha ucuz diye soruyosan cevap: çoğu zaman kombi.\n\nBunu odasında ısıtıcı açık uyuyan o avele at gitsin.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #elektrikliısıtıcı #kombi #kışhazırlığı #faturatasarrufu",
+    "yt_title": "Elektrikli ısıtıcı mı kombi mi daha ucuz? 🔥 #shorts",
+    "yt_desc": "Elektrikli ısıtıcı çektiği elektriği ısıya çevirir ama elektriğin birim fiyatı genelde doğalgazdan yüksektir. Bu yüzden aynı ısı için çoğu evde kombi daha ucuza gelir. Yoğuşmalı kombiler yakıtı daha verimli kullanır.\n\nIsıtıcı kısa süreli ve tek oda kullanımında mantıklı olabilir. Uyurken açık bırakmak ise devrilme ve aşırı ısınma riski taşır. Takip et, odasında ısıtıcı açık uyuyan arkadaşına gönder.\n\n#avel #kombi #elektrikliısıtıcı #shorts",
+    "yt_tags": "elektrikli ısıtıcı, kombi, doğalgaz, elektrik faturası, ısıtıcı ucuz mu, ısıtıcıyla uyumak, kış tasarruf, ısınma, shorts",
+    "yt_hashtags": "#avel #shorts #kombi #elektrikliısıtıcı #doğalgaz #tasarruf #kış",
+    "tt_desc": "Elektrikli ısıtıcı kombiden ucuz mu? Çoğu evde aynı ısı için doğalgaz elektrikten ucuz; üstelik ısıtıcıyla uyumak yangın riski taşıyo.",
+    "tt_tags": "#elektrikliısıtıcı #kombi #doğalgaz #faturatasarrufu #kış",
+    "notes": "Birim fiyatlar değiştiği için videoda rakam verilmedi; sadece 'genelde' ifadesi kullanıldı. İki bin watt = saatte iki kilovatsaat örneği tanım gereği doğru."
+   },
+   "updated": "2026-12-17T14:02:08"
   },
   {
    "id": "mk-1217140110-67",
