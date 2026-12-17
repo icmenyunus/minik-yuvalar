@@ -11301,7 +11301,7 @@
   {
    "id": "mkt-09",
    "channel": "minik",
-   "order": 4,
+   "order": 5,
    "title": "Gerbil",
    "category": "Gerbil",
    "status": "bekliyor",
@@ -11337,7 +11337,7 @@
   {
    "id": "mkt-13",
    "channel": "minik",
-   "order": 5,
+   "order": 4,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
