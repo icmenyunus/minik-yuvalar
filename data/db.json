@@ -11549,6 +11549,15 @@
    "category": "Keçi / kuzu",
    "status": "bekliyor",
    "notes": "Kanca: Tek başına ahırda\nOrtam: Çiftlik\nYedek konu"
+  },
+  {
+   "id": "mkt-mxr78dk7",
+   "channel": "minik",
+   "order": -1,
+   "title": "Akrep",
+   "category": "Akrep",
+   "status": "bekliyor",
+   "notes": ""
   }
  ],
  "settings": {
