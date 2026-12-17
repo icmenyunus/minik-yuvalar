@@ -11273,7 +11273,7 @@
   {
    "id": "mkt-06",
    "channel": "minik",
-   "order": 2,
+   "order": 3,
    "title": "Ördek yavrusu",
    "category": "Ördek yavrusu",
    "status": "bekliyor",
@@ -11337,7 +11337,7 @@
   {
    "id": "mkt-13",
    "channel": "minik",
-   "order": 3,
+   "order": 2,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
