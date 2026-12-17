@@ -7791,7 +7791,7 @@
    "category": "Beta balığı",
    "topicId": "mkt-05",
    "notes": "Kanca: Vazoda, ısıtıcısız\nOrtam: Çalışma masası\nPlanlı: 18 Ara akşam",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-17",
    "time": "18:15",
@@ -7815,11 +7815,15 @@
     "twist": "Kapaksız akvaryumdan beta zıplayıp masaya düşer; sonra hava boşluklu kapak takılır.",
     "env": "Çalışma masası, lamba ve defterlerin yanında, akşam ışığı"
    },
-   "updated": "2026-12-17T09:04:49",
+   "updated": "2026-12-17T18:15:17",
    "release": "v-mk-1216230638-63",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBeta balığı vazoda yaşamaz, ısıtıcısız suda uyuşur.\n❌ Isıtıcısız küçük vazo\n✅ Geniş akvaryum, ısıtıcı, canlı bitki, kapak\nBeta yemi ve donmuş kan kurduyla besle, sorun olursa veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #betabalığı #akvaryum #evcilhayvan #balıkbakımı",
    "issue": 18,
-   "old_script": "[worried] Beta balığını vazoya koydun, ısıtıcı yok ve kıpırdamıyor.\n[serious] Beta tropik sulardan gelir, soğukta uyuşur.\n[calm] Geri saralım.\n[confident] Beta sıcak su ister. O yüzden ısıtıcılı, yirmi litrelik akvaryum kur.\n[cheerful] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[gentle] Yüzgeçleri incedir. O yüzden sert plastik yerine ipek bitki koy.\n[curious] Yüzeyden nefes alır. O yüzden suyu kenardan biraz aşağıda tut.\n[excited] İşte şimdi mutlu bir beta!\n[worried] Ama beta heyecanlanınca sudan dışarı zıplıyor.\n[annoyed] Üstü açık, kaçış yolu hazır!\n[calm] Geri saralım.\n[serious] Zıplamaya karşı havalandırma delikli bir kapak tak.\n[warm] Şimdi beta yaprağın altında huzurla dinleniyor.\n[excited] Betalı arkadaşına gönder!"
+   "old_script": "[worried] Beta balığını vazoya koydun, ısıtıcı yok ve kıpırdamıyor.\n[serious] Beta tropik sulardan gelir, soğukta uyuşur.\n[calm] Geri saralım.\n[confident] Beta sıcak su ister. O yüzden ısıtıcılı, yirmi litrelik akvaryum kur.\n[cheerful] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[gentle] Yüzgeçleri incedir. O yüzden sert plastik yerine ipek bitki koy.\n[curious] Yüzeyden nefes alır. O yüzden suyu kenardan biraz aşağıda tut.\n[excited] İşte şimdi mutlu bir beta!\n[worried] Ama beta heyecanlanınca sudan dışarı zıplıyor.\n[annoyed] Üstü açık, kaçış yolu hazır!\n[calm] Geri saralım.\n[serious] Zıplamaya karşı havalandırma delikli bir kapak tak.\n[warm] Şimdi beta yaprağın altında huzurla dinleniyor.\n[excited] Betalı arkadaşına gönder!",
+   "igId": "17909912157350347",
+   "igUrl": "https://www.instagram.com/reel/DhDdN79hJSy/",
+   "postedAt": "2026-12-17 18:15",
+   "error": ""
   },
   {
    "id": "av-1217055915-64",
