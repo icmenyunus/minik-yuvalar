@@ -7783,27 +7783,27 @@
    "where": "cloud",
    "date": "2026-12-17",
    "time": "18:15",
-   "script": "",
+   "script": "[worried] Beta balığını ısıtıcısız vazoya koydun, artık kıpırdamıyor.\n[serious] Betalar sıcak sularda yaşar, soğukta uyuşur.\n[calm] Geri saralım.\n[confident] Betalar yüzmeyi sever, o yüzden geniş bir akvaryum seç.\n[cheerful] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[confident] Betalar tropik sulardan gelir, o yüzden ısıtıcı tak.\n[curious] Betalar etçildir, o yüzden beta yemi ve donmuş kan kurdu ver.\n[softly] Saklanmayı sever, o yüzden canlı bitki koy.\n[happy] İşte şimdi mutlu bir beta!\n[curious] Ama beta nefes için yüzeye çıkar.\n[worried] Kapaksızsa zıplayıp masaya düşebilir.\n[calm] Geri saralım.\n[serious] Kapak tak, ama hava boşluğu bırak.\n[softly] Şimdi beta huzurla yüzüyor!\n[cheerful] Bunu beta balığı olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
-    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBeta balığı vazoda yaşamaz, tropik sudan gelir.\n❌ Vazo, ısıtıcısız, açık üst\n✅ Isıtıcılı akvaryum, ipek bitki, delikli kapak\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Köpek yavrusu\n#minikyuvalar #betabalığı #akvaryum #evcilhayvan #balık",
-    "ytTitle": "Beta balığı vazoda neden kıpırdamıyor?",
-    "ytDesc": "Beta balığını vazoya koymak büyük bir hata.\nİşte ısıtıcılı, güvenli ve doğru beta yuvası.\nİpek bitki, hafif akış ve delikli kapak şart.\nHer gün bir evcil hayvan, doğru yuvasıyla.\n#betabalığı #akvaryum #evcilhayvan #minikyuvalar #balık",
-    "ytTags": "beta balığı, beta balığı bakımı, beta vazoda yaşar mı, akvaryum kurulumu, beta akvaryumu, ısıtıcı, balık bakımı, evcil hayvan, minik yuvalar, yeni başlayanlar"
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBeta balığı vazoda yaşamaz, ısıtıcısız suda uyuşur.\n❌ Isıtıcısız küçük vazo\n✅ Geniş akvaryum, ısıtıcı, canlı bitki, kapak\nBeta yemi ve donmuş kan kurduyla besle, sorun olursa veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #betabalığı #akvaryum #evcilhayvan #balıkbakımı",
+    "ytTitle": "Beta balığın neden hiç kıpırdamıyor? Vazo büyük hata",
+    "ytDesc": "Beta balığını vazoda ısıtıcısız tutmak onu uyuşturur.\nDoğru kurulum: geniş akvaryum, ısıtıcı, canlı bitki ve hava boşluklu kapak.\nBeta yemi ve arada donmuş kan kurduyla besle.\nHer gün bir evcil hayvan, doğru yuvasıyla. Yarın: Çinçilla\n#betabalığı #akvaryum #evcilhayvan #minikyuvalar #balıkbakımı",
+    "ytTags": "beta balığı, beta balığı bakımı, vazoda beta, beta akvaryumu, ısıtıcı, akvaryum kurulumu, evcil hayvan, balık bakımı, yeni başlayanlar, minik yuvalar"
    },
    "cover": {
     "hook": [
      "BETAM NEDEN",
      "KIPIRDAMIYOR?"
     ],
-    "color": "#3DA5FF"
+    "color": "#2EC4B6"
    },
    "scene": {
-    "wrong": "Çalışma masasında cam vazo, içinde az su, tek beta, ısıtıcı ve filtre yok, üstü tamamen açık, birkaç renkli süs taşı.",
-    "right": "Isıtıcılı yirmi litrelik akvaryum, hafif akışlı filtre, ipek bitkiler, geniş yapraklı dinlenme yeri, su seviyesi kenarın biraz altında, sonda delikli kapak.",
-    "twist": "Üstü açık akvaryumdan beta zıplayıp masaya düşmek üzere; çözüm havalandırma delikli kapak.",
-    "env": "Çalışma masası, yanında lamba, defter ve laptop, akşam ışığı"
+    "wrong": "Küçük cam vazoda tek beta balığı, ısıtıcı ve filtre yok, dipte birkaç çakıl, balık köşede hareketsiz.",
+    "right": "Geniş akvaryum, ısıtıcı, canlı bitkiler, yumuşak mağara, beta yemi ve donmuş kan kurdu kapları, hava boşluklu kapak.",
+    "twist": "Kapaksız akvaryumdan beta zıplayıp masaya düşer; sonra hava boşluklu kapak takılır.",
+    "env": "Çalışma masası, lamba ve defterlerin yanında, akşam ışığı"
    },
-   "updated": "2026-12-17T08:55:30",
+   "updated": "2026-12-17T08:56:05",
    "release": "v-mk-1216230638-63",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBeta balığı vazoda yaşamaz, tropik sudan gelir.\n❌ Vazo, ısıtıcısız, açık üst\n✅ Isıtıcılı akvaryum, ipek bitki, delikli kapak\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Köpek yavrusu\n#minikyuvalar #betabalığı #akvaryum #evcilhayvan #balık",
    "issue": 15,
