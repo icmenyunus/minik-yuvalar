@@ -11292,7 +11292,7 @@
   {
    "id": "mkt-08",
    "channel": "minik",
-   "order": 3,
+   "order": 4,
    "title": "Tavşan 2",
    "category": "Tavşan 2",
    "status": "bekliyor",
@@ -11337,7 +11337,7 @@
   {
    "id": "mkt-13",
    "channel": "minik",
-   "order": 4,
+   "order": 3,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
