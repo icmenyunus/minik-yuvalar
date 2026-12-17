@@ -7819,7 +7819,237 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-18",
-   "time": "10:15"
+   "time": "10:15",
+   "script": "[confident] Avel kreatin kutusunu rafa geri koyup saçını yokluyo. Avel diyo ki: [serious] \"Kreatin saç döker, ben içmem…\"\n\n[annoyed] Olum mal mısın? [sighs] Kreatinin saç döktüğü kanıtlanmış değil. Rafa koyduğun şey sadece bir spor takviyesi.\n\nBak şimdi, [curious] bu söylenti tek bir küçük çalışmadan çıkmış. Rugby oyuncularında kreatin yüklemesinden sonra DHT hormonu artmış. Ama çalışmada saç dökülmesi ölçülmemiş.\n\n[mysterious] DHT, genetiği yatkın kişilerde saçı inceltebilen bir hormon. Yani asıl mesele kreatin değil, genlerin. Sonraki araştırmalar net bir bağ göstermedi.\n\n[chuckles] İlginç detay: erkek tipi dökülme zaten yirmili yaşlarda başlayabiliyo. [sarcastic] Salona da aynı yaşlarda gidiyosun. Kreatin o sırada girince suçlu hemen bulunuyo.\n\nKural basit: [serious] Ailede dökülme varsa doktora danış. Saçı kreatinle değil, aynayla takip et. Kaynaksız söylentiye değil, doktora güven.\n\n[dramatic] Kreatinden korkup rafa geri koyan diğer [mischievously] avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "KREATİN İÇİP",
+     "SAÇA BAKIYO MUSUN?"
+    ],
+    "hook_prop": {
+     "name": "creatine_tub",
+     "args": {
+      "label": "KREATİN",
+      "sub": "SAF"
+     },
+     "scale": 1.1
+    },
+    "hook_face": "smug",
+    "hook_chip": [
+     "kreatin",
+     "SAÇ DÖKER Mİ?"
+    ],
+    "olum": {
+     "chip": [
+      "kanıtlanmış",
+      "KANIT YOK",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "spor",
+      "SADECE TAKVİYE",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "prop": {
+       "name": "study_card",
+       "args": {
+        "title": "RUGBY ÇALIŞMASI",
+        "lines": [
+         "KREATİN YÜKLEMESİ",
+         "DHT ARTMIŞ",
+         "SAÇ ÖLÇÜLMEMİŞ"
+        ],
+        "verdict": "SAÇ BAKILMAMIŞ",
+        "verdict_ok": false
+       }
+      },
+      "chips": [
+       [
+        "rugby",
+        "TEK KÜÇÜK ÇALIŞMA",
+        "amber"
+       ],
+       [
+        "dht",
+        "HORMON ARTMIŞ",
+        "dark"
+       ],
+       [
+        "ölçülmemiş",
+        "SAÇ ÖLÇÜLMEMİŞ",
+        "red",
+        "x"
+       ]
+      ]
+     },
+     {
+      "chips": [
+       [
+        "dht",
+        "DHT HORMONU",
+        "dark"
+       ],
+       [
+        "genetiği",
+        "YATKINLIK ŞART",
+        "amber"
+       ],
+       [
+        "araştırmalar",
+        "NET BAĞ YOK",
+        "green",
+        "check"
+       ]
+      ]
+     },
+     {
+      "prop": {
+       "name": "doctor",
+       "args": {
+        "face": "neutral"
+       }
+      },
+      "chips": [
+       [
+        "dökülme",
+        "YİRMİLİ YAŞLARDA BAŞLAR",
+        "amber"
+       ],
+       [
+        "salona",
+        "SALON YAŞI AYNI",
+        "dark"
+       ],
+       [
+        "suçlu",
+        "KREATİN SUÇLANIYO",
+        "red",
+        "x"
+       ]
+      ]
+     }
+    ],
+    "rule": [
+     [
+      "ailede",
+      "1) AİLEDE DÖKÜLME VARSA DOKTORA SOR"
+     ],
+     [
+      "aynayla",
+      "2) SAÇI AYNAYLA TAKİP ET"
+     ],
+     [
+      "doktora",
+      "3) SÖYLENTİYE DEĞİL DOKTORA GÜVEN"
+     ]
+    ],
+    "end": [
+     "KREATİNDEN KORKUP",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "purple",
+     "l1": "KREATİN İÇİP",
+     "l2": "SAÇA BAKIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE SANIYO",
+     "prop": {
+      "name": "creatine_tub",
+      "args": {
+       "label": "KREATİN",
+       "sub": "SAF"
+      }
+     },
+     "focus": [
+      0.5,
+      0.45
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "koyup",
+      "do": "hold",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "yokluyo",
+      "do": "scratch_head",
+      "dur": 1.6,
+      "face": "thinking",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "no_no",
+      "dur": 2.4,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "takviyesi",
+      "do": "oops",
+      "dur": 1.8,
+      "face": "confused",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.8,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "ailede",
+      "do": "explain",
+      "dur": 2.2,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "doktora",
+      "do": "nod",
+      "dur": 1.6,
+      "face": "happy",
+      "prop": false
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Kreatin saç döker, ben içmem\" 💊\nSaçı için kreatinden kaçan arkadaşına gönder 👇\n\nKreatinin saç döktüğü kanıtlanmış değil. Söylenti, rugby oyuncularıyla yapılan tek bir küçük çalışmadan çıkmış. Orada DHT hormonu artmış ama saç dökülmesi ölçülmemiş.\n\nErkek tipi saç dökülmesinde asıl belirleyici genetik yatkınlık. Kreatin saç döker mi diye düşünüyosan, ailendeki dökülmeye bak ve endişen varsa doktora danış.\n\nKreatinden korkup rafa geri koyan avele at gitsin. 👇",
+    "ig_tags": "#avel #kreatin #saçdökülmesi #fitness #supplement",
+    "yt_title": "Kreatin saç döker mi? 💊 #shorts",
+    "yt_desc": "Kreatin kullanımının saç dökülmesine yol açtığına dair net bir kanıt yok. Söylenti, rugby oyuncularında DHT hormonunun arttığını gösteren tek bir küçük çalışmaya dayanıyo; o çalışmada saç dökülmesi ölçülmemiş. Erkek tipi dökülmede asıl belirleyici genetik yatkınlık.\n\nSaç dökülmesinden endişeleniyosan bir doktora danış. Takip et, kreatinden korkan arkadaşına gönder.\n\n#kreatin #saçdökülmesi #fitness #avel",
+    "yt_tags": "kreatin saç döker mi, kreatin, saç dökülmesi, DHT, kreatin yan etkileri, spor takviyesi, fitness, erkek tipi saç dökülmesi, avel, shorts",
+    "yt_hashtags": "#avel #shorts #kreatin #saçdökülmesi #fitness #spor #supplement",
+    "tt_desc": "Kreatin saç döker mi? Söylenti tek bir küçük çalışmadan çıkmış ve o çalışmada saç dökülmesi ölçülmemiş. Asıl belirleyici genetik.",
+    "tt_tags": "#kreatin #saçdökülmesi #fitness #spor #supplement",
+    "notes": "Bilgi kontrolü: 2009'da rugby oyuncularında yapılan bir çalışma kreatin yüklemesi sonrası DHT artışı bildirdi; saç dökülmesi ölçülmedi, sonraki çalışmalar net bir bağ göstermedi. Rakam ve doz yazılmadı. Video, kesin hüküm yerine doktora yönlendiriyo."
+   },
+   "updated": "2026-12-17T06:00:03"
   },
   {
    "id": "mk-1217055915-65",
