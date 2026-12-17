@@ -20,6 +20,7 @@ Görevin: bu klasöre **scene.py** yazmak. Motoru (m2d.py) değiştirme.
 - Hayvan gerçek oranlarına ve rengine yakın, ama sevimli (iri göz). Yanlış hayvan türü çizme.
 - Ortamı hayvana göre seç (kafes, teraryum, akvaryum, kümes, kavanoz…); her bölüm kafes olmasın.
 - Yazılar: altyazıyı motor ekler; sen ekrana cümle yazma.
+- [CHANGED] Beslenme cümlesinde söylenen yiyecek (mama, pelet, kan kurdu, sebze…) kapta ya da hayvanın önünde **o kelimede** belirsin, hayvan ona yönelsin; LABELS ile adını yaz (ör. 'BETA YEMİ').
 
 ## Kontrol
 `python check.py` → sheet.png (her cümleden kare) ve cover_preview.png üretir, sorunları yazar.

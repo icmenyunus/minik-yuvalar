@@ -10,13 +10,14 @@ FORMAT (toplam 35–40 saniye seslendirme: 85–95 kelime, 13–15 cümle, HER C
 2. cümle: nedeni (davranış önce: hayvan neden öyle yapıyor).
 3. cümle: tam olarak "Geri saralım."
 4–9. cümleler: doğru kurulum, her cümle bir davranış/neden + "o yüzden X" + nasıl. Her cümle yeni bir eşya/ayrıntı.
+[CHANGED] 4–9 arasında MUTLAKA 1 BESLENME cümlesi: hayvanın NEYLE beslendiğini somut yiyecek adıyla söyle (ör. "Betalar etçildir. O yüzden günde bir iki kez az miktarda beta yemi ve arada donmuş kan kurdu ver.", "Yavru köpeğe yaşına uygun yavru maması ver, sofradan yemek verme."). Yiyecek sahnede kapta/elde görünür. Miktar/gram rakamı yazma.
 5. cümlede takip çağrısı: "Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et." (kanalın ne yaptığını + merak boşluğunu birlikte söyler; profile gelen izleyiciyi takibe çevirmek için) (izleyicilerin çoğu sonuna kalmıyor, bu yüzden erken)
 10. cümle: sahte mutlu son: "İşte şimdi mutlu bir <hayvan>!"
 11–12. cümle: ~%75'te TWIST: kurulumdaki gizli bir hata ya da hayvanın doğal bir davranışı (ör. kumu eşeleyip saçıyor, sonra "kızarsan korkar").
 13. cümle: tam olarak "Geri saralım." (ikinci geri sarma)
 14. cümle: kural / doğru bilgi, sakin ve sıcak.
 SON CÜMLEDEN ÖNCE (gönder çağrısından hemen önce) MUTLAKA 1 kısa KAPANIŞ cümlesi: twist çözüldükten sonra hayvanın rahat/huzurlu hali (ör. "Şimdi her civciv kendine uygun yeri seçip uyuyor!"). Video asla çözüm cümlesinden doğrudan gönder çağrısına atlamasın.
-Son cümle: gönder çağrısı: "<Hayvanı olan> arkadaşına gönder!" (videonun TEK sonu; "takip et" sonda YOK).
+Son cümle: gönder çağrısı, TAM ŞU KALIPTA: "Bunu <hayvan adı, iyelik ekiyle> olan ya da almayı düşünen arkadaşına gönder!" (ör. "Bunu beta balığı olan ya da almayı düşünen arkadaşına gönder!", "Bunu kanaryası olan ya da almayı düşünen arkadaşına gönder!", "Bunu köpek yavrusu olan ya da almayı düşünen arkadaşına gönder!"). "Betalı/kanaryalı arkadaşına" ya da "Kanarya olan arkadaşına" gibi yanlış/eksik biçimler YASAK. Videonun TEK sonu; "takip et" sonda YOK.  [CHANGED]
 - Video tüm kurulumu boşaltılmış bir sahneyle bitip başa döner; metin buna uygun kısa kalsın.
 
 ÜSLUP (referans: hamster metni)
@@ -73,6 +74,15 @@ def write(title, category, notes, next_title, settings, http_post):
     if not sc:
         raise RuntimeError("Metin boş geldi")
     res["script"] = sc
+    # [FIX] iki zorunlu kural: son cümle kalıbı + beslenme cümlesi; tutmazsa bir kez düzelttir
+    probs = []
+    if "almayı düşünen arkadaşına gönder" not in sc.splitlines()[-1]:
+        probs.append('Son cümle tam olarak "Bunu <hayvan adı, iyelik ekiyle> olan ya da almayı düşünen arkadaşına gönder!" kalıbında olmalı.')
+    if not re.search(r"\b(yem|mama|besle|beslen|yedir|kurdu|sebze|meyve|tohum|ot\b|saman|böcek|yiyecek)", sc.lower()):
+        probs.append("4–9. cümleler arasında hayvanın NEYLE beslendiğini somut yiyecek adıyla söyleyen bir cümle yok.")
+    if probs and not settings.get("_retry"):
+        return write(title, category, (notes or "") + "\n\nÖNCEKİ DENEMEDE HATA, DÜZELT: " + " ".join(probs), next_title,
+                     dict(settings, _retry=True), http_post)
     post = res.get("post") or {}
     ig = str(post.get("ig", ""))
     tags = re.findall(r"#\w+", ig)
