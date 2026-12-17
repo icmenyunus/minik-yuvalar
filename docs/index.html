@@ -14,7 +14,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 a{color:#9cc3ff;text-decoration:none}a:hover{text-decoration:underline}a button,a button:hover{color:var(--tx);text-decoration:none}   /* [FIX] dark mode: no browser-blue links/buttons */
 button{background:#2a2824;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 button.on,button.pri{background:var(--acc);color:#1a1608;border-color:var(--acc);font-weight:600}
-button.red{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.7;cursor:wait}.spin{display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}button.sm{padding:5px 9px;font-size:13px}
+button.red{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.7;cursor:wait}table.st{border-collapse:collapse;width:100%;font-size:13px}table.st th,table.st td{padding:6px 8px;border-bottom:1px solid var(--line,#3334);text-align:right;white-space:nowrap}table.st td:first-child,table.st th:first-child{text-align:left;white-space:normal;min-width:160px}.spin{display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}button.sm{padding:5px 9px;font-size:13px}
 input,select,textarea{background:#151412;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-16c';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-17a';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -63,7 +63,7 @@ async function edit(fn, msg) {
 async function run(wf, video, kanal) {
   const inputs = video ? {video} : (kanal ? {kanal} : {});   // [CHANGED] Şimdi üret only for this tab's channel
   await gh(`/actions/workflows/${wf}.yml/dispatches`, {method: 'POST', body: JSON.stringify({ref: 'main', inputs})});
-  toast(wf === 'produce' ? 'Üretim başladı (~20 dk), bitince bildirim gelir' : 'Paylaşım başladı (1–3 dk)', 4000);
+  toast(wf === 'produce' ? 'Üretim başladı (~20 dk), bitince bildirim gelir' : wf === 'stats' ? 'İstatistik çekiliyor (1–2 dk), sonra sayfayı yenile' : 'Paylaşım başladı (1–3 dk)', 4000);
 }
 const V = id => DB.videos.find(v => v.id === id), asset = (v, n) => v.release.startsWith('repo:') ? `https://raw.githubusercontent.com/${REPO}/main/${v.release.slice(5)}/${n}` : `https://github.com/${REPO}/releases/download/${v.release}/${n}`; // [CHANGED] Mac'ten taşınanlar
 const ST = {plan: 'planlı', yayin: 'yayında', uretiliyor: 'üretiliyor', hata: 'hata', durdu: 'durduruldu', kacti: 'saati kaçtı', hazir: 'hazır', metin: 'metin', ses: 'ses'};
@@ -106,6 +106,26 @@ function freeSlots(ch, n) {
   return out.slice(0, n);
 }
 const fmt = t => t.toLocaleString('tr', {timeZone: 'Europe/Istanbul', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+// [CHANGED] haftalık ölçüm: 1.000 izlenme başına takip / kaydet / paylaş
+let SORT = 'f1k';
+const sortBy = k => { SORT = k; render(); };
+const n0 = x => (x == null ? '–' : Number(x).toLocaleString('tr'));
+const per = (a, b) => (a == null || !b ? null : a * 1000 / b);
+function statsView(ch) {
+  const st = (DB.stats || {})[ch];
+  const btn = `<button class="sm" onclick="busy(() => run('stats'))()">Şimdi güncelle</button>`;
+  if (!st) return `<div class="card row"><span class="grow mut">Henüz istatistik yok. Her sabah 09:00'da otomatik çekilir.</span>${btn}</div>`;
+  const h = st.history || [], last = h[h.length - 1] || {}, wk = h.filter(x => x.date <= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).pop();
+  const gain = wk && last.followers != null && wk.followers != null ? last.followers - wk.followers : null;
+  const rows = (st.media || []).map(m => ({...m, f1k: per(m.follows, m.views), s1k: per(m.saved, m.views), p1k: per(m.shares, m.views)}));
+  rows.sort((a, b) => (b[SORT] ?? -1) - (a[SORT] ?? -1));
+  const th = (k, t) => `<th onclick="sortBy('${k}')" style="cursor:pointer;${SORT === k ? 'text-decoration:underline' : ''}">${t}</th>`;
+  const f1 = x => (x == null ? '–' : x.toFixed(1));
+  return `<div class="card"><div class="row"><div class="grow"><div class="t">Takipçi: ${n0(st.followers)}${gain != null ? ` <span class="mut">(son 7 gün ${gain >= 0 ? '+' : ''}${gain})</span>` : ''}</div>
+    <div class="mut">Güncelleme: ${esc(st.updated)} · başlığa basarak sırala · /1K = 1.000 izlenme başına</div></div>${btn}</div>
+    <div style="overflow-x:auto;margin-top:8px"><table class="st"><tr><th>Video</th>${th('views', 'İzlenme')}${th('follows', 'Takip')}${th('f1k', 'Takip/1K')}${th('saved', 'Kaydet')}${th('s1k', 'Kaydet/1K')}${th('shares', 'Paylaş')}${th('p1k', 'Paylaş/1K')}${th('likes', 'Beğeni')}</tr>
+    ${rows.map(m => `<tr><td><a href="${m.url}" target="_blank">${esc(m.title || m.date)}</a><br><span class="mut">${m.date}</span></td><td>${n0(m.views)}</td><td>${n0(m.follows)}</td><td><b>${f1(m.f1k)}</b></td><td>${n0(m.saved)}</td><td>${f1(m.s1k)}</td><td>${n0(m.shares)}</td><td>${f1(m.p1k)}</td><td>${n0(m.likes)}</td></tr>`).join('')}</table></div></div>`;
+}
 function render() {
   if (!TOKEN) return loginView();
   const ch = TAB, S = DB.settings, vs = DB.videos.filter(v => v.channel === ch);
@@ -119,6 +139,7 @@ function render() {
      <button class="sm" onclick="addSlot()">+ saat</button>${S.slots[ch].length > 1 ? '<button class="sm" onclick="delSlot()">– saat</button>' : ''}
      <button class="sm" onclick="run('produce', null, TAB)">Şimdi üret</button></div></div>
    <h2>Sıradaki</h2>${up.map(vcard).join('') || '<div class="mut">Planlı video yok. Otomatik üretim boş saatleri doldurur.</div>'}
+   <h2>İstatistik</h2>${statsView(ch)}
    <h2>Konu listesi (${tops.length})</h2>
    <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>
    ${(() => { const fs = freeSlots(ch, tops.length); return tops.map((t, i) => `<div class="card row"><span class="mut">${i + 1}.</span><span class="grow">${esc(t.title)}<br><span class="mut">${S.paused[ch] ? 'otomatik üretim durdu' : (fs[i] ? '≈ ' + fmt(fs[i]) : '')}</span></span>

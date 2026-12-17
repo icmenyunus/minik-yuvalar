@@ -96,6 +96,12 @@ def watch(hours=5.2):
                     started.add(v["id"]); continue
                 started.add(v["id"]); j = threading.Thread(target=post, args=(v["id"], None)); j.start(); jobs.append(j)
             key = now.strftime("%Y-%m-%d %H")
+            if now.hour == 9 and ("st" + key) not in fired:                  # [CHANGED] her sabah 09:00 istatistik
+                fired.add("st" + key)
+                try:
+                    import stats
+                    with GIT: stats.main()
+                except Exception: traceback.print_exc()
             if now.hour in (2, 14) and now.minute < 30 and key not in fired:   # üretim zamanı
                 fired.add(key); print("üretim başlatılıyor", key)
                 C.sh("gh", "workflow", "run", "produce.yml", "--ref", "main", "-R", C.REPO, check=False)

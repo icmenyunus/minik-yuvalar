@@ -1,0 +1,22 @@
+name: istatistik
+# [CHANGED] Instagram istatistiklerini çeker (panelde "Şimdi güncelle"); bekçi her sabah 09:00'da zaten çalıştırır
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: istatistik, cancel-in-progress: false }
+jobs:
+  istatistik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: istatistik
+        env:
+          IG_MINIK_TOKEN: ${{ secrets.IG_MINIK_TOKEN }}
+          IG_AVEL_TOKEN: ${{ secrets.IG_AVEL_TOKEN }}
+        run: |
+          git config user.name minik-bot; git config user.email bot@users.noreply.github.com
+          python cloud/stats.py
