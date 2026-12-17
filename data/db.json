@@ -7779,7 +7779,7 @@
    "category": "Beta balığı",
    "topicId": "mkt-05",
    "notes": "Kanca: Vazoda, ısıtıcısız\nOrtam: Çalışma masası\nPlanlı: 18 Ara akşam",
-   "status": "plan",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-17",
    "time": "18:15",
@@ -8001,7 +8001,7 @@
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0,
+      "dur": 2,
       "face": "closed",
       "prop": false
      },
