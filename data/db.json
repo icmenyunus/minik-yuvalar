@@ -7807,6 +7807,32 @@
    "release": "v-mk-1216230638-63",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBeta balığı vazoda yaşamaz, tropik sudan gelir.\n❌ Vazo, ısıtıcısız, açık üst\n✅ Isıtıcılı akvaryum, ipek bitki, delikli kapak\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Köpek yavrusu\n#minikyuvalar #betabalığı #akvaryum #evcilhayvan #balık",
    "issue": 15
+  },
+  {
+   "id": "av-1217055915-64",
+   "channel": "avel",
+   "no": 48,
+   "title": "Kreatin saç döker mi?",
+   "category": "Vücut / Spor",
+   "topicId": "avel-n002",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-18",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1217055915-65",
+   "channel": "minik",
+   "no": 17,
+   "title": "Köpek yavrusu",
+   "category": "Köpek yavrusu",
+   "topicId": "mkt-02",
+   "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-18",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -9375,9 +9401,9 @@
    "title": "Kreatin saç döker mi?",
    "category": "Vücut / Spor",
    "platform": "İkisi",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "videoId": "13845e07a4",
+   "videoId": "av-1217055915-64",
    "script": "[confident] Avel kreatin kutusunu eline alıyo, sonra geri koyuyo. [dramatic] Diyo ki: Olmaz abi, kreatin saçı döker, ben kel kalamam.\n\n[sighs] Olum mal mısın? Kreatinin saç döktürdüğünü gösteren tek bir çalışma bile yok.\n\nBak şimdi, bu efsane tek bir araştırmadan çıktı. Yirmi rugbycide kandaki bir hormon biraz yükselmiş. [sarcastic] Ama saçlarına bakılmamış bile.\n\nO sonuç sonra tekrarlanamadı. [serious] Yeni bir çalışmada on iki hafta boyunca kreatin alanlarla almayanların saçı ölçüldü. Hiçbir fark çıkmadı.\n\n[curious] Peki çevrendeki abiler neden dökülüyo? Erkek tipi kellik genetik ve tam da spora başlanan yaşlarda başlıyo. [sarcastic] Suç da kreatine kalıyo.\n\nKural basit: Kellik ailende varsa kreatin olsa da olmasa da başlayabilir. Ani ve fazla dökülme varsa kutuya değil, dermatoloğa git.\n\n[mischievously] Kreatin kutusundan korkup aynada saç sayan diğer avellere at gitsin. [excited] Bi de takip et.",
    "plan": {
     "hook": [
@@ -10952,9 +10978,10 @@
    "order": 1,
    "title": "Köpek yavrusu",
    "category": "Köpek yavrusu",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "lastError": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0049\n"
+   "lastError": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/minik-yuvalar/minik-yuvalar/cloud/minik_cloud.py\", line 47, in build\n    if fl > 0.004: raise RuntimeError(f\"titreşim yüksek: {fl:.4f}\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: titreşim yüksek: 0.0049\n",
+   "videoId": "mk-1217055915-65"
   },
   {
    "id": "mkt-03",
