@@ -229,18 +229,30 @@ def stills(scene, T, times, out_png):
     sheet.save(out_png)
 
 def cover(scene, T, hook, color, out_png):
-    """cover: hook frame + 2-line question at the top (never over the animal, no arrows/marks)"""
+    """cover: hook frame + question at the top (never over the animal, no arrows/marks)
+    [CHANGED] hook = [konu (beyaz), vurgulu soru (renkli), cevap vermeyen ipucu (sarı, koyu şeritte, isteğe bağlı)]"""
     from PIL import Image
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); t = getattr(scene, 'COVER_T', 1.0)
     frame(scene, T, t, surf, overlays=False); c = cairo.Context(surf)
     cols = {'sarı': '#F5C431', 'turuncu': '#FF8C1A', 'yesil': '#6BD14A', 'yeşil': '#6BD14A', 'mavi': '#4AB0F5', 'kırmızı': '#F0504A', 'pembe': '#F06AA8', 'mor': '#A47CF0'}
-    for k, (txt, size, col) in enumerate(((hook[0], 140, '#FFFFFF'), (hook[1] if len(hook) > 1 else '', 160, cols.get(color, '#F5C431')))):
-        if not txt: continue
+    hl = color if str(color).startswith('#') and len(str(color)) == 7 else cols.get(color, '#F5C431')   # [FIX] yazar HEX veriyo
+    def line(txt, size, col, y):
         font(c, size); e = c.text_extents(txt)
         if e[2] > W - 90: font(c, size * (W - 90) / e[2]); e = c.text_extents(txt)
-        x, y = W / 2 - e[2] / 2 - e[0], 420 + k * 180
+        x = W / 2 - e[2] / 2 - e[0]
         for d in range(12, 0, -1): c.move_to(x + d * .5, y + d); c.text_path(txt); c.set_source_rgb(*OUT); c.fill()
         c.move_to(x, y); c.text_path(txt); c.set_source_rgb(*OUT); c.set_line_width(18); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve(); c.set_source_rgb(*rgb(col)); c.fill()
+        return e
+    if hook and hook[0]: line(hook[0], 130, '#FFFFFF', 330)
+    if len(hook) > 1 and hook[1]: line(hook[1], 160, hl, 510)
+    if len(hook) > 2 and hook[2]:   # ipucu: koyu yarı saydam şeridin içinde sarı, daha küçük
+        txt = hook[2]; font(c, 70); e = c.text_extents(txt)
+        if e[2] > W - 160: font(c, 70 * (W - 160) / e[2]); e = c.text_extents(txt)
+        bw, bh, by = e[2] + 70, 110, 600
+        c.new_path(); r = 30; x0 = W / 2 - bw / 2
+        c.arc(x0 + r, by + r, r, 3.1416, 4.712); c.arc(x0 + bw - r, by + r, r, 4.712, 6.283); c.arc(x0 + bw - r, by + bh - r, r, 0, 1.571); c.arc(x0 + r, by + bh - r, r, 1.571, 3.1416); c.close_path()
+        c.set_source_rgba(0.08, 0.08, 0.1, 0.82); c.fill()
+        c.move_to(W / 2 - e[2] / 2 - e[0], by + bh / 2 - (e[1] + e[3] / 2)); c.text_path(txt); c.set_source_rgb(*rgb('#FFD23F')); c.fill()
     surf.flush(); Image.frombuffer('RGBA', (W, H), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(out_png)
 
 def flicker(mp4):
