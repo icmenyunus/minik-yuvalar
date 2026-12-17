@@ -11254,7 +11254,7 @@
   {
    "id": "mkt-04",
    "channel": "minik",
-   "order": 1,
+   "order": 2,
    "title": "Sokak kedisi (kış evi)",
    "category": "Sokak kedisi (kış evi)",
    "status": "bekliyor",
@@ -11337,7 +11337,7 @@
   {
    "id": "mkt-13",
    "channel": "minik",
-   "order": 2,
+   "order": 1,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
