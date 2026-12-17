@@ -11310,7 +11310,7 @@
   {
    "id": "mkt-10",
    "channel": "minik",
-   "order": 5,
+   "order": 6,
    "title": "Kara kaplumbağası",
    "category": "Kara kaplumbağası",
    "status": "bekliyor",
@@ -11337,7 +11337,7 @@
   {
    "id": "mkt-13",
    "channel": "minik",
-   "order": 6,
+   "order": 5,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
