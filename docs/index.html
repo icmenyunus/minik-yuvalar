@@ -14,7 +14,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 a{color:#9cc3ff;text-decoration:none}a:hover{text-decoration:underline}a button,a button:hover{color:var(--tx);text-decoration:none}   /* [FIX] dark mode: no browser-blue links/buttons */
 button{background:#2a2824;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 button.on,button.pri{background:var(--acc);color:#1a1608;border-color:var(--acc);font-weight:600}
-button.red{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.7;cursor:wait}table.st{border-collapse:collapse;width:100%;font-size:13px}table.st th,table.st td{padding:6px 8px;border-bottom:1px solid var(--line,#3334);text-align:right;white-space:nowrap}table.st td:first-child,table.st th:first-child{text-align:left;white-space:normal;min-width:160px}.spin{display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}button.sm{padding:5px 9px;font-size:13px}
+button.red{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.7;cursor:wait}input.pos{width:52px;padding:4px 6px;text-align:center}table.st{border-collapse:collapse;width:100%;font-size:13px}table.st th,table.st td{padding:6px 8px;border-bottom:1px solid var(--line,#3334);text-align:right;white-space:nowrap}table.st td:first-child,table.st th:first-child{text-align:left;white-space:normal;min-width:160px}.spin{display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}button.sm{padding:5px 9px;font-size:13px}
 input,select,textarea{background:#151412;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-17d';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-17e';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -152,8 +152,8 @@ function render() {
    <h2>İstatistik</h2>${statsView(ch)}
    <h2>Konu listesi (${tops.length})</h2>
    <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>
-   ${(() => { const fs = freeSlots(ch, tops.length); return tops.map((t, i) => `<div class="card row"><span class="mut">${i + 1}.</span><span class="grow">${esc(t.title)}<br><span class="mut">${S.paused[ch] ? 'otomatik üretim durdu' : (fs[i] ? '≈ ' + fmt(fs[i]) : '')}</span></span>
-     <button class="sm" onclick="move('${t.id}',-1)">↑</button><button class="sm" onclick="move('${t.id}',1)">↓</button><button class="sm red" onclick="delTopic('${t.id}')">✕</button></div>`).join(''); })()}
+   ${(() => { const fs = freeSlots(ch, tops.length); return tops.map((t, i) => `<div class="card row"><input class="pos" type="number" min="1" max="${tops.length}" value="${i + 1}" title="Sıra numarasını yaz, Enter" onchange="moveTo('${t.id}', this.value)"><span class="grow">${esc(t.title)}<br><span class="mut">${S.paused[ch] ? 'otomatik üretim durdu' : (fs[i] ? '≈ ' + fmt(fs[i]) : '')}</span></span>
+     <button class="sm" title="En üste taşı" onclick="moveTo('${t.id}', 1)" ${i ? '' : 'disabled'}>⤒</button><button class="sm" onclick="move('${t.id}',-1)">↑</button><button class="sm" onclick="move('${t.id}',1)">↓</button><button class="sm red" onclick="delTopic('${t.id}')">✕</button></div>`).join(''); })()}
    <h2>Son paylaşılanlar</h2>${done.map(vcard).join('')}
    <p class="mut" style="margin-top:30px"><a href="https://github.com/${REPO}/actions" target="_blank">İşlem geçmişi</a> · <a href="#" onclick="logout()">Çıkış</a></p>`;
   $('#sync').textContent = new Date().toLocaleTimeString('tr', {hour: '2-digit', minute: '2-digit'});
@@ -219,5 +219,9 @@ function move(id, d) {
   edit(db => { const L = db.topics.filter(t => t.channel === TAB && t.status === 'bekliyor').sort((a, b) => Number(a.order ?? 1e9) - Number(b.order ?? 1e9));
     const i = L.findIndex(t => t.id === id), j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; L.forEach((t, k) => t.order = k); }, 'sıra');
 }
+// [CHANGED] konuyu tek seferde istenen sıraya taşı (⤒ = 1. sıra, ya da numarayı yaz)
+const moveTo = busy((id, pos) => edit(db => { const L = db.topics.filter(t => t.channel === TAB && t.status === 'bekliyor').sort((a, b) => Number(a.order ?? 1e9) - Number(b.order ?? 1e9));
+  const i = L.findIndex(t => t.id === id); if (i < 0) return; const j = Math.max(0, Math.min(L.length - 1, (parseInt(pos, 10) || 1) - 1));
+  const [t] = L.splice(i, 1); L.splice(j, 0, t); L.forEach((x, k) => x.order = k); }, 'sıra'));
 (TOKEN ? refresh() : Promise.resolve(render())).catch(e => { toast(e.message, 5000); });
 </script></body></html>
