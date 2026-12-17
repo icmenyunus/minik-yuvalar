@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-17a';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-17c';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -117,14 +117,14 @@ function statsView(ch) {
   if (!st) return `<div class="card row"><span class="grow mut">Henüz istatistik yok. Her sabah 09:00'da otomatik çekilir.</span>${btn}</div>`;
   const h = st.history || [], last = h[h.length - 1] || {}, wk = h.filter(x => x.date <= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).pop();
   const gain = wk && last.followers != null && wk.followers != null ? last.followers - wk.followers : null;
-  const rows = (st.media || []).map(m => ({...m, f1k: per(m.follows, m.views), s1k: per(m.saved, m.views), p1k: per(m.shares, m.views)}));
+  const rows = (st.media || []).map(m => ({...m, f1k: per(m.follows, m.views), s1k: per(m.saved, m.views), p1k: per(m.shares, m.views), avg: m.ig_reels_avg_watch_time == null ? null : m.ig_reels_avg_watch_time / 1000}));   // [CHANGED] ms → sn
   rows.sort((a, b) => (b[SORT] ?? -1) - (a[SORT] ?? -1));
   const th = (k, t) => `<th onclick="sortBy('${k}')" style="cursor:pointer;${SORT === k ? 'text-decoration:underline' : ''}">${t}</th>`;
   const f1 = x => (x == null ? '–' : x.toFixed(1));
   return `<div class="card"><div class="row"><div class="grow"><div class="t">Takipçi: ${n0(st.followers)}${gain != null ? ` <span class="mut">(son 7 gün ${gain >= 0 ? '+' : ''}${gain})</span>` : ''}</div>
     <div class="mut">Güncelleme: ${esc(st.updated)} · başlığa basarak sırala · /1K = 1.000 izlenme başına</div></div>${btn}</div>
-    <div style="overflow-x:auto;margin-top:8px"><table class="st"><tr><th>Video</th>${th('views', 'İzlenme')}${th('follows', 'Takip')}${th('f1k', 'Takip/1K')}${th('saved', 'Kaydet')}${th('s1k', 'Kaydet/1K')}${th('shares', 'Paylaş')}${th('p1k', 'Paylaş/1K')}${th('likes', 'Beğeni')}</tr>
-    ${rows.map(m => `<tr><td><a href="${m.url}" target="_blank">${esc(m.title || m.date)}</a><br><span class="mut">${m.date}</span></td><td>${n0(m.views)}</td><td>${n0(m.follows)}</td><td><b>${f1(m.f1k)}</b></td><td>${n0(m.saved)}</td><td>${f1(m.s1k)}</td><td>${n0(m.shares)}</td><td>${f1(m.p1k)}</td><td>${n0(m.likes)}</td></tr>`).join('')}</table></div></div>`;
+    <div style="overflow-x:auto;margin-top:8px"><table class="st"><tr><th>Video</th>${th('views', 'İzlenme')}${th('follows', 'Takip')}${th('f1k', 'Takip/1K')}${th('saved', 'Kaydet')}${th('s1k', 'Kaydet/1K')}${th('shares', 'Paylaş')}${th('p1k', 'Paylaş/1K')}${th('likes', 'Beğeni')}${th('comments', 'Yorum')}${th('profile_visits', 'Profil ziy.')}${th('avg', 'Ort. izleme')}${th('reels_skip_rate', 'Geçme %')}</tr>
+    ${rows.map(m => `<tr><td><a href="${m.url}" target="_blank">${esc(m.title || m.date)}</a><br><span class="mut">${m.date}</span></td><td>${n0(m.views)}</td><td>${n0(m.follows)}</td><td><b>${f1(m.f1k)}</b></td><td>${n0(m.saved)}</td><td>${f1(m.s1k)}</td><td>${n0(m.shares)}</td><td>${f1(m.p1k)}</td><td>${n0(m.likes)}</td><td>${n0(m.comments)}</td><td>${n0(m.profile_visits)}</td><td>${m.avg == null ? '–' : m.avg.toFixed(1) + ' sn'}</td><td>${m.reels_skip_rate == null ? '–' : Math.round(m.reels_skip_rate) + '%'}</td></tr>`).join('')}</table></div></div>`;
 }
 function render() {
   if (!TOKEN) return loginView();
