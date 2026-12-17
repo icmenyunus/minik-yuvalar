@@ -52,7 +52,6 @@ CLOUD_RULES = """
 [CHANGED] BÜYÜME KURALLARI (Instagram analizi, Aralık 2026; hedef 10B+ izlenme):
 - P1'in ilk cümlesi şu kalıplardan biriyle başlar: yaygın yanılgı ("Herkes ... sanıyo"), kesin yasak ("... asla ... yapma"), ters köşe ("... aslında ..."), izleyicinin her gün yaptığı hareket ("Sabah kalkınca ilk iş ..."). İlk cümlede cevap YOK.
 - plan.hook iki satır: 1. satır konu, 2. satır "?!" ile biten soru (ör. ["KIŞIN ARABAYI", "ISITMAK ŞART MI?!"]). Cevabı ele verme.
-- P2'nin son cümlesi tek kısa takip cümlesi: "Her gün bir avelliği düzeltiyoruz, takip et."
 - post.ig_desc'in SON satırı yorumu tetikleyen kısa bir soru: ör. "Sen de böyle mi yapıyodun? Yorumlara yaz 👇".
 - Konu herkesin hayatına dokunsun (para, sağlık, araba, ev, mutfak); dar uzmanlık konusu ise P1'de herkesin bildiği bir sahneye bağla.
 """
