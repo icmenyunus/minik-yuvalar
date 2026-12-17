@@ -8087,9 +8087,9 @@
     "twist": "Yatakta tanıdık koku yok, yavru yine ağlıyor; çözüm olarak yatağa sahibinin kokusunu taşıyan eski bir tişört konuyor ve yavru ona sokulup uyuyor.",
     "env": "Ev: salon, akşam loş lamba ışığı, koltuk ve halı görünür"
    },
-   "updated": "2026-12-17T09:22:10",
+   "updated": "2026-12-17T09:27:47",
    "release": "v-mk-1217055915-65",
-   "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlıyor? Yatağı kapı önüne koymak büyük hata.\n❌ Kapı önü, cereyan, yalnızlık\n✅ Yanında, duvar dibinde, battaniyeli, senin kokunla\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #köpekyavrusu #köpek #yavrukköpek #evcilhayvan",
+   "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlar? Yatağı kapı önüne koymak yanlış!\n❌ Kapı önü: gürültülü ve yalnız\n✅ Sakin köşe, battaniye, yavru maması ve senin kokulu tişörtün\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#köpekyavrusu #yavrukopek #köpekbakımı #evcilhayvan #minikyuvalar",
    "issue": 17,
    "old_script": "[worried] Yavru köpeğin yatağını kapı önüne koydun, gece ağlıyor.\n[calm] Sürüyle uyumaya alışkın, yalnız kaldığını sanıyor.\n[calm] Geri saralım.\n[gentle] Yavrular sürüyle uyur. O yüzden yatağı senin yanına koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[serious] Kapı önü cereyanlıdır. O yüzden yatağı duvar dibine yerleştir.\n[warm] Yavrular sıcaklık arar. O yüzden yatağa yumuşak battaniye ser.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[worried] Ama gece yine ağlamaya başladı.\n[serious] Yatakta senin kokun yok, yalnız hissediyor.\n[calm] Geri saralım.\n[gentle] O yüzden yatağa senin kokunu taşıyan eski tişört koy.\n[warm] Şimdi tişörtüne sokulup uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!"
   }
