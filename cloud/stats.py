@@ -24,6 +24,7 @@ def get(host, path, **q):
 
 
 BAD = set()   # Instagram'ın desteklemediği metrikler (bir kez öğrenilir, sonraki videolarda istenmez)
+ERR = {}      # [FIX] metrik neden gelmedi: Meta'nın mesajı panelde görünsün
 
 
 def insights(host, tok, mid):
@@ -38,7 +39,7 @@ def insights(host, tok, mid):
     except RuntimeError:
         for k in [k for k in METRICS if k not in BAD]:
             try: put(get(host, f"{mid}/insights", metric=k, access_token=tok).get("data", []))
-            except RuntimeError: BAD.add(k)
+            except RuntimeError as e: BAD.add(k); ERR[k] = str(e)[:160]
     return out
 
 
@@ -59,7 +60,9 @@ def channel(ch, db):
     old = (db.get("stats") or {}).get(ch) or {}
     today = C.now().strftime("%Y-%m-%d")
     hist = [h for h in old.get("history", []) if h.get("date") != today][-89:] + [{"date": today, "followers": acc.get("followers_count")}]
-    return {"updated": C.now().strftime("%Y-%m-%d %H:%M"), "followers": acc.get("followers_count"), "history": hist, "media": rows}
+    errs = dict(ERR); BAD.clear(); ERR.clear()   # [FIX] her kanal kendi hatasını görsün
+    return {"updated": C.now().strftime("%Y-%m-%d %H:%M"), "followers": acc.get("followers_count"), "history": hist, "media": rows,
+            "errors": errs}
 
 
 def main():
