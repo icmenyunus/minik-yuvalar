@@ -7543,7 +7543,7 @@
    "category": "Kanarya",
    "topicId": "mkt-01",
    "notes": "Kanca: Kafes cereyanlı balkonda\nOrtam: Balkon\nPlanlı: 16 Ara akşam",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-17",
    "time": "10:15",
@@ -7567,10 +7567,14 @@
     "twist": "Tünek yemlik ve suluğun tam üstüne yerleşmiş; kanarya orada tüneyince pislik kapların içine düşüyor. Çözüm: tünekler kapların yanına kaydırılır.",
     "env": "Camlı, korunaklı balkon köşesi; kış akşamı ışığı, duvar dibinde küçük bir sehpa."
    },
-   "updated": "2026-12-16T13:37:25",
+   "updated": "2026-12-17T10:15:17",
    "release": "v-mk-1216130435-61",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nKanaryanın kafesi cereyanlı balkonda, kanarya da artık şarkı söylemiyor.\n❌ Cereyanlı köşe, tünek yemliğin üstünde\n✅ Rüzgârsız köşe, farklı kalınlıkta tünekler, sepya kemiği, tünekler kapların yanında\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#kanarya #kanaryabakımı #evcilhayvan #kuşbakımı #minikyuvalar",
-   "issue": 11
+   "issue": 11,
+   "igId": "18106421096419719",
+   "igUrl": "https://www.instagram.com/reel/DhCmS5BK8WK/",
+   "postedAt": "2026-12-17 10:15",
+   "error": ""
   },
   {
    "id": "av-1215192501-58b",
