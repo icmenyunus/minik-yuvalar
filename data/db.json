@@ -8065,7 +8065,28 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-18",
-   "time": "10:15"
+   "time": "10:15",
+   "script": "[worried] Yavru köpeğin yatağını kapı önüne koydun, gece ağlıyor.\n[calm] Sürüyle uyumaya alışkın, yalnız kaldığını sanıyor.\n[calm] Geri saralım.\n[gentle] Yavrular sürüyle uyur. O yüzden yatağı senin yanına koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[serious] Kapı önü cereyanlıdır. O yüzden yatağı duvar dibine yerleştir.\n[warm] Yavrular sıcaklık arar. O yüzden yatağa yumuşak battaniye ser.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[worried] Ama gece yine ağlamaya başladı.\n[serious] Yatakta senin kokun yok, yalnız hissediyor.\n[calm] Geri saralım.\n[gentle] O yüzden yatağa senin kokunu taşıyan eski tişört koy.\n[warm] Şimdi tişörtüne sokulup uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlıyor? Yatağı kapı önüne koymak büyük hata.\n❌ Kapı önü, cereyan, yalnızlık\n✅ Yanında, duvar dibinde, battaniyeli, senin kokunla\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #köpekyavrusu #köpek #yavrukköpek #evcilhayvan",
+    "ytTitle": "Köpek yavrusu gece neden ağlıyor? Yatağın yeri yanlış olabilir",
+    "ytDesc": "Yavru köpeğin yatağı kapı önündeyse gece ağlaması normal.\nYanına, duvar dibine ve senin kokunu taşıyan bir tişörtle kurunca huzur buluyor.\nHer gün bir hayvanın doğru yuvasını kuruyoruz.\nYarın: Çinçilla\n#köpekyavrusu #köpek #minikyuvalar #evcilhayvan #yavrueğitimi",
+    "ytTags": "köpek yavrusu, yavru köpek, gece ağlıyor, köpek yatağı, köpek bakımı, yavru köpek bakımı, ilk gece, köpek eğitimi, evcil hayvan, minik yuvalar"
+   },
+   "cover": {
+    "hook": [
+     "KÖPEĞİM GECE",
+     "NEDEN AĞLIYOR?"
+    ],
+    "color": "#4DA3FF"
+   },
+   "scene": {
+    "wrong": "Salonda yavru köpek yatağı ön kapının hemen önünde, ince yatak, battaniye ve oyuncak yok, ışıklar kapalı, yavru kapıya bakıp ağlıyor.",
+    "right": "Yatak kanepenin/insan uyku yerinin yanında, duvar dibinde köşede; kenarı yüksek yumuşak yatak; içinde yumuşak battaniye.",
+    "twist": "Yatak doğru yerde ama içinde sahibinin kokusu yok, yavru yine ağlıyor; çözüm: sahibinin eski tişörtü yatağa konur.",
+    "env": "Ev: salon, akşam loş ışık, ön kapı ve kanepe görünür"
+   },
+   "updated": "2026-12-17T06:02:53"
   }
  ],
  "topics": [
