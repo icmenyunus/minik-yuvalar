@@ -8100,6 +8100,32 @@
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlar? Yatağı kapı önüne koymak yanlış!\n❌ Kapı önü: gürültülü ve yalnız\n✅ Sakin köşe, battaniye, yavru maması ve senin kokulu tişörtün\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#köpekyavrusu #yavrukopek #köpekbakımı #evcilhayvan #minikyuvalar",
    "issue": 19,
    "old_script": "[worried] Yavru köpeğin yatağını kapı önüne koydun, gece ağlıyor.\n[calm] Sürüyle uyumaya alışkın, yalnız kaldığını sanıyor.\n[calm] Geri saralım.\n[gentle] Yavrular sürüyle uyur. O yüzden yatağı senin yanına koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[serious] Kapı önü cereyanlıdır. O yüzden yatağı duvar dibine yerleştir.\n[warm] Yavrular sıcaklık arar. O yüzden yatağa yumuşak battaniye ser.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[worried] Ama gece yine ağlamaya başladı.\n[serious] Yatakta senin kokun yok, yalnız hissediyor.\n[calm] Geri saralım.\n[gentle] O yüzden yatağa senin kokunu taşıyan eski tişört koy.\n[warm] Şimdi tişörtüne sokulup uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!"
+  },
+  {
+   "id": "av-1217140110-66",
+   "channel": "avel",
+   "no": 49,
+   "title": "Elektrikli ısıtıcı mı kombi mi daha ucuz?",
+   "category": "Ev / Kış",
+   "topicId": "avel-v08",
+   "notes": "Kime gönderilir: Odasında ısıtıcı açık uyuyan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-18",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1217140110-67",
+   "channel": "minik",
+   "no": 18,
+   "title": "Aksolotl",
+   "category": "Aksolotl",
+   "topicId": "mkt-17",
+   "notes": "Kanca: Isıtıcılı akvaryum, çakıl zemin\nOrtam: Akvaryum\nPlanlı: 24 Ara akşam",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-18",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -10854,8 +10880,9 @@
    "title": "Elektrikli ısıtıcı mı kombi mi daha ucuz?",
    "category": "Ev / Kış",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Odasında ısıtıcı açık uyuyan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Odasında ısıtıcı açık uyuyan arkadaşına",
+   "videoId": "av-1217140110-66"
   },
   {
    "id": "avel-v09",
@@ -11384,8 +11411,9 @@
    "order": 0,
    "title": "Aksolotl",
    "category": "Aksolotl",
-   "status": "bekliyor",
-   "notes": "Kanca: Isıtıcılı akvaryum, çakıl zemin\nOrtam: Akvaryum\nPlanlı: 24 Ara akşam"
+   "status": "secildi",
+   "notes": "Kanca: Isıtıcılı akvaryum, çakıl zemin\nOrtam: Akvaryum\nPlanlı: 24 Ara akşam",
+   "videoId": "mk-1217140110-67"
   },
   {
    "id": "mkt-18",
