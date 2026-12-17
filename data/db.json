@@ -11934,12 +11934,12 @@
  },
  "stats": {
   "minik": {
-   "updated": "2026-12-17 20:08",
-   "followers": 1056,
+   "updated": "2026-12-17 21:41",
+   "followers": 1087,
    "history": [
     {
      "date": "2026-12-17",
-     "followers": 1056
+     "followers": 1087
     }
    ],
    "media": [
@@ -12231,10 +12231,23 @@
      "ig_reels_video_view_total_time": null,
      "reels_skip_rate": null
     }
-   ]
+   ],
+   "errors": {
+    "views": "HTTP 400: (#10) Application does not have permission for this action",
+    "reach": "HTTP 400: (#10) Application does not have permission for this action",
+    "likes": "HTTP 400: (#10) Application does not have permission for this action",
+    "comments": "HTTP 400: (#10) Application does not have permission for this action",
+    "shares": "HTTP 400: (#10) Application does not have permission for this action",
+    "saved": "HTTP 400: (#10) Application does not have permission for this action",
+    "follows": "HTTP 400: (#10) Application does not have permission for this action",
+    "profile_visits": "HTTP 400: (#10) Application does not have permission for this action",
+    "ig_reels_avg_watch_time": "HTTP 400: (#10) Application does not have permission for this action",
+    "ig_reels_video_view_total_time": "HTTP 400: (#10) Application does not have permission for this action",
+    "reels_skip_rate": "HTTP 400: (#10) Application does not have permission for this action"
+   }
   },
   "avel": {
-   "updated": "2026-12-17 20:09",
+   "updated": "2026-12-17 21:41",
    "followers": 803,
    "history": [
     {
@@ -12963,7 +12976,20 @@
      "ig_reels_video_view_total_time": null,
      "reels_skip_rate": null
     }
-   ]
+   ],
+   "errors": {
+    "views": "HTTP 400: (#10) Application does not have permission for this action",
+    "reach": "HTTP 400: (#10) Application does not have permission for this action",
+    "likes": "HTTP 400: (#10) Application does not have permission for this action",
+    "comments": "HTTP 400: (#10) Application does not have permission for this action",
+    "shares": "HTTP 400: (#10) Application does not have permission for this action",
+    "saved": "HTTP 400: (#10) Application does not have permission for this action",
+    "follows": "HTTP 400: (#10) Application does not have permission for this action",
+    "profile_visits": "HTTP 400: (#10) Application does not have permission for this action",
+    "ig_reels_avg_watch_time": "HTTP 400: (#10) Application does not have permission for this action",
+    "ig_reels_video_view_total_time": "HTTP 400: (#10) Application does not have permission for this action",
+    "reels_skip_rate": "HTTP 400: (#10) Application does not have permission for this action"
+   }
   }
  }
 }
