@@ -8067,27 +8067,27 @@
    "where": "cloud",
    "date": "2026-12-18",
    "time": "10:15",
-   "script": "",
+   "script": "[worried] Köpek yavrusunun yatağını kapı önüne koydun ve gece ağlıyor.\n[gentle] Yavrular annesinden ayrılınca yalnız kalmaktan korkar.\n[calm] Geri saralım.\n[serious] Kapı önü gürültülü. O yüzden yatağı sakin köşeye koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[warm] Yavrular sıcağa sokulur. O yüzden yatağa battaniye ser.\n[curious] Yavrular sık acıkır. O yüzden yaşına uygun yavru maması ver.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[whispers] Ama gece yine ağlıyor.\n[worried] Yatakta tanıdık koku yok, yalnız hissediyor.\n[calm] Geri saralım.\n[gentle] Yatağa senin kokunu taşıyan eski tişört koy.\n[warm] Şimdi minik yavru sana sokulup uyuyor!\n[excited] Bunu köpek yavrusu olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
-    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlıyor? Yatağı kapı önüne koymak büyük hata.\n❌ Kapı önü, cereyan, yalnızlık\n✅ Yanında, duvar dibinde, battaniyeli, senin kokunla\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #köpekyavrusu #köpek #yavrukköpek #evcilhayvan",
-    "ytTitle": "Köpek yavrusu gece neden ağlıyor? Yatağın yeri yanlış olabilir",
-    "ytDesc": "Yavru köpeğin yatağı kapı önündeyse gece ağlaması normal.\nYanına, duvar dibine ve senin kokunu taşıyan bir tişörtle kurunca huzur buluyor.\nHer gün bir hayvanın doğru yuvasını kuruyoruz.\nYarın: Çinçilla\n#köpekyavrusu #köpek #minikyuvalar #evcilhayvan #yavrueğitimi",
-    "ytTags": "köpek yavrusu, yavru köpek, gece ağlıyor, köpek yatağı, köpek bakımı, yavru köpek bakımı, ilk gece, köpek eğitimi, evcil hayvan, minik yuvalar"
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlar? Yatağı kapı önüne koymak yanlış!\n❌ Kapı önü: gürültülü ve yalnız\n✅ Sakin köşe, battaniye, yavru maması ve senin kokulu tişörtün\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#köpekyavrusu #yavrukopek #köpekbakımı #evcilhayvan #minikyuvalar",
+    "ytTitle": "Köpek yavrusu geceleri neden ağlıyor? Yatağı yanlış yerde!",
+    "ytDesc": "Yavru köpeğin yatağını kapı önüne koymak gece ağlamasına yol açabilir.\nDoğru yatak yeri, battaniye, yavru maması ve tanıdık koku ile yavru rahat uyur.\nHer gün bir evcil hayvanın doğru yuvasını kuruyoruz.\nYarın: Çinçilla\n#köpekyavrusu #yavrukopek #köpekbakımı #evcilhayvan #minikyuvalar",
+    "ytTags": "köpek yavrusu, yavru köpek bakımı, köpek yavrusu gece ağlama, köpek yatağı, yavru köpek yatağı, köpek yavrusu maması, evcil hayvan, köpek bakımı, minik yuvalar, yavru köpek eğitimi"
    },
    "cover": {
     "hook": [
-     "KÖPEĞİM GECE",
+     "YAVRU GECE",
      "NEDEN AĞLIYOR?"
     ],
-    "color": "#4DA3FF"
+    "color": "#5B8DEF"
    },
    "scene": {
-    "wrong": "Salonda yavru köpek yatağı ön kapının hemen önünde, ince yatak, battaniye ve oyuncak yok, ışıklar kapalı, yavru kapıya bakıp ağlıyor.",
-    "right": "Yatak kanepenin/insan uyku yerinin yanında, duvar dibinde köşede; kenarı yüksek yumuşak yatak; içinde yumuşak battaniye.",
-    "twist": "Yatak doğru yerde ama içinde sahibinin kokusu yok, yavru yine ağlıyor; çözüm: sahibinin eski tişörtü yatağa konur.",
-    "env": "Ev: salon, akşam loş ışık, ön kapı ve kanepe görünür"
+    "wrong": "Salonda kapı önüne konmuş ince bir köpek yatağı; hemen yanında ayakkabılık ve çekişli bir hava akımı. Yatakta battaniye yok, yavru yalnız ve ağlıyor.",
+    "right": "Salonun sakin bir köşesinde yumuşak köpek yatağı, içinde battaniye, yanında yavru maması dolu mama kabı, su kabı ve çiğneme oyuncağı.",
+    "twist": "Yatakta tanıdık koku yok, yavru yine ağlıyor; çözüm olarak yatağa sahibinin kokusunu taşıyan eski bir tişört konuyor ve yavru ona sokulup uyuyor.",
+    "env": "Ev: salon, akşam loş lamba ışığı, koltuk ve halı görünür"
    },
-   "updated": "2026-12-17T09:10:17",
+   "updated": "2026-12-17T09:10:49",
    "release": "v-mk-1217055915-65",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlıyor? Yatağı kapı önüne koymak büyük hata.\n❌ Kapı önü, cereyan, yalnızlık\n✅ Yanında, duvar dibinde, battaniyeli, senin kokunla\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#minikyuvalar #köpekyavrusu #köpek #yavrukköpek #evcilhayvan",
    "issue": 17,
