@@ -11777,7 +11777,7 @@
   {
    "id": "mkt-30",
    "channel": "minik",
-   "order": 0,
+   "order": 1,
    "title": "Mısır yılanı",
    "category": "Mısır yılanı",
    "status": "bekliyor",
@@ -11894,7 +11894,7 @@
   {
    "id": "mkt-mxrth479",
    "channel": "minik",
-   "order": 1,
+   "order": 0,
    "title": "Kiraz karidesi",
    "category": "Kiraz karidesi",
    "status": "bekliyor",
