@@ -11319,7 +11319,7 @@
   {
    "id": "mkt-11",
    "channel": "minik",
-   "order": 6,
+   "order": 7,
    "title": "Süs faresi",
    "category": "Süs faresi",
    "status": "bekliyor",
@@ -11337,7 +11337,7 @@
   {
    "id": "mkt-13",
    "channel": "minik",
-   "order": 7,
+   "order": 6,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
