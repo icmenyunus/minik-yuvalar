@@ -8391,7 +8391,204 @@
    "date": "2026-12-19",
    "time": "10:15",
    "hookType": "yanilgi",
-   "updated": "2026-12-18T04:56:00"
+   "updated": "2026-12-18T04:56:57",
+   "script": "[confident] Herkes bulaşığı makineye koymadan önce yıkamak şart sanıyo. Avel musluğun başında tabakları ovuyo. [sarcastic] Avel diyo ki: \"Makine temizleyemez, ben önden yıkayayım\"…\n\n[annoyed] Olum mal mısın? Makinenin işini sen yapıyosun, [sighs] su da deterjan da boşa gidiyo.\n\n[serious] Bak şimdi, deterjandaki enzimler yemek artığına tutunup çalışıyo. Tabak tertemiz olursa deterjan işsiz kalıyo.\n\n[curious] Üstelik akan musluk çok su harcıyo, modern makine ise bir programı az suyla bitiriyo.\n\n[mysterious] Sadece kemik, kabuk gibi büyük artıkları çöpe sıyır. [chuckles] Filtreyi de ara sıra temizle, yoksa koku yapar.\n\nKural basit: Artığı sıyır, yıkama. Tabakları sprey kollara dönük diz. Filtreyi temizle.\n\n[mischievously] Bulaşığı iki kere yıkayan annene, yani o avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "BULAŞIĞI ÖNCE ELDE",
+     "YIKMAK ŞART MI?!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "musluğun",
+     "ÖN YIKAMA"
+    ],
+    "olum": {
+     "chip": [
+      "ELDE ÖN YIKAMA",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "su",
+      "SU DA DETERJAN DA BOŞA",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "chips": [
+       [
+        "enzimler",
+        "ENZİM ARTIĞA TUTUNUR",
+        "green",
+        "check"
+       ],
+       [
+        "tabak",
+        "İŞSİZ KALAN DETERJAN",
+        "red",
+        "x"
+       ]
+      ]
+     },
+     {
+      "chips": [
+       [
+        "musluk",
+        "AKAN MUSLUK = ÇOK SU",
+        "red",
+        "x"
+       ],
+       [
+        "makine",
+        "MAKİNE AZ SUYLA BİTİRİR",
+        "green",
+        "check"
+       ]
+      ]
+     },
+     {
+      "chips": [
+       [
+        "kemik",
+        "KEMİK, KABUK: ÇÖPE",
+        "green",
+        "check"
+       ],
+       [
+        "filtreyi",
+        "FİLTRE: ARA SIRA TEMİZLE",
+        "amber"
+       ]
+      ]
+     }
+    ],
+    "rule": [
+     [
+      "sıyır",
+      "1) ARTIĞI SIYIR"
+     ],
+     [
+      "sprey",
+      "2) SPREY KOLLARA DÖN"
+     ],
+     [
+      "filtreyi",
+      "3) FİLTREYİ TEMİZLE"
+     ]
+    ],
+    "end": [
+     "BULAŞIĞI İKİ KERE YIKAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "BULAŞIĞI ÖNCE",
+     "l2": "YIKIYO MUSUN?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "herkes",
+      "do": "hold",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "tabakları",
+      "do": "show",
+      "dur": 1.6,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.4,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "mısın",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "su",
+      "do": "head_shake",
+      "dur": 1.8,
+      "face": "sad",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.8,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "sprey",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "thinking",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "filtreyi",
+      "do": "nod",
+      "dur": 1.6,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "annene",
+      "do": "arms_cross",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "laugh",
+      "dur": 2.0,
+      "face": "laugh",
+      "prop": false
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Bulaşığı makineye koymadan önce yıkamak lazım\" 🍽️\nBulaşığı iki kere yıkayan annene gönder 👇\n\nBulaşık makinesinin deterjanı, tabaktaki yemek artığıyla çalışacak şekilde yapılıyo. Tabağı önceden tertemiz yaparsan deterjan işsiz kalıyo, suyun da emeğin de boşa gidiyo.\n\nBulaşığı makineye koymadan önce yıkamak gerekir mi diye soruyosan: hayır. Kemik, kabuk gibi büyük artıkları çöpe sıyır, tabakları sprey kollara dönük diz, filtreyi ara sıra temizle.\n\nSen de böyle mi yapıyodun? Yorumlara yaz, bulaşığı iki kere yıkayan o avele at gitsin. 👇",
+    "ig_tags": "#avel #bulaşıkmakinesi #evbilgileri #pratikbilgiler #mutfak",
+    "yt_title": "Bulaşığı makineye koymadan önce yıkamak şart mı? 🍽️ #shorts",
+    "yt_desc": "Bulaşık makinesine koymadan önce tabakları yıkamak gerekir mi? Genel kural: büyük yemek artıklarını sıyırmak yeterli. Deterjan enzimleri artıkla çalışıyo, ön yıkama su ve zaman harcatıyo. Makinenin filtresini ara sıra temizlemeyi de unutma.\n\nÜreticinin kullanım kılavuzu her modelde esas alınmalı. Takip et, bulaşığı iki kere yıkayan arkadaşına gönder.\n\n#avel #bulaşıkmakinesi #mutfak #shorts",
+    "yt_tags": "bulaşık makinesi, bulaşığı önceden yıkamak, ön yıkama, bulaşık makinesi deterjanı, bulaşık makinesi filtre temizliği, mutfak ipuçları, ev bilgileri, pratik bilgiler, shorts",
+    "yt_hashtags": "#avel #shorts #bulaşıkmakinesi #mutfak #evbilgileri #pratikbilgiler #ipuçları",
+    "tt_desc": "Bulaşığı makineye koymadan önce yıkamak gerekir mi? Büyük artıkları sıyırman yeterli, deterjan artıkla çalışıyo. Annene göndermeyi unutma.",
+    "tt_tags": "#bulaşıkmakinesi #mutfak #evbilgileri #pratikbilgiler",
+    "notes": "Kaynak/doğrulama: genel öneri üretici kılavuzları ve tüketici rehberleri; sayı yazılmadı. Model farklılığı için kılavuza bakılmalı."
+   }
   },
   {
    "id": "mk-1218045559-69",
