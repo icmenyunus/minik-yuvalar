@@ -8083,7 +8083,7 @@
    "category": "Köpek yavrusu",
    "topicId": "mkt-02",
    "notes": "Kanca: Yatağı kapı önünde, gece ağlıyor\nOrtam: Ev: salon\nPlanlı: 17 Ara sabah",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-18",
    "time": "10:15",
@@ -8107,11 +8107,15 @@
     "twist": "Yatakta tanıdık koku yok, yavru yine ağlıyor; çözüm olarak yatağa sahibinin kokusunu taşıyan eski bir tişört konuyor ve yavru ona sokulup uyuyor.",
     "env": "Ev: salon, akşam loş lamba ışığı, koltuk ve halı görünür"
    },
-   "updated": "2026-12-17T09:27:50",
+   "updated": "2026-12-18T10:15:15",
    "release": "v-mk-1217055915-65",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nYavru köpek geceleri neden ağlar? Yatağı kapı önüne koymak yanlış!\n❌ Kapı önü: gürültülü ve yalnız\n✅ Sakin köşe, battaniye, yavru maması ve senin kokulu tişörtün\nKaydet, hayvanı olan arkadaşına gönder.\nYarın: Çinçilla\n#köpekyavrusu #yavrukopek #köpekbakımı #evcilhayvan #minikyuvalar",
    "issue": 19,
-   "old_script": "[worried] Yavru köpeğin yatağını kapı önüne koydun, gece ağlıyor.\n[calm] Sürüyle uyumaya alışkın, yalnız kaldığını sanıyor.\n[calm] Geri saralım.\n[gentle] Yavrular sürüyle uyur. O yüzden yatağı senin yanına koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[serious] Kapı önü cereyanlıdır. O yüzden yatağı duvar dibine yerleştir.\n[warm] Yavrular sıcaklık arar. O yüzden yatağa yumuşak battaniye ser.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[worried] Ama gece yine ağlamaya başladı.\n[serious] Yatakta senin kokun yok, yalnız hissediyor.\n[calm] Geri saralım.\n[gentle] O yüzden yatağa senin kokunu taşıyan eski tişört koy.\n[warm] Şimdi tişörtüne sokulup uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!"
+   "old_script": "[worried] Yavru köpeğin yatağını kapı önüne koydun, gece ağlıyor.\n[calm] Sürüyle uyumaya alışkın, yalnız kaldığını sanıyor.\n[calm] Geri saralım.\n[gentle] Yavrular sürüyle uyur. O yüzden yatağı senin yanına koy.\n[excited] Her gün bir hayvanın doğru yuvasını kuruyoruz, yarınkini kaçırma, takip et.\n[serious] Kapı önü cereyanlıdır. O yüzden yatağı duvar dibine yerleştir.\n[warm] Yavrular sıcaklık arar. O yüzden yatağa yumuşak battaniye ser.\n[excited] İşte şimdi mutlu bir köpek yavrusu!\n[worried] Ama gece yine ağlamaya başladı.\n[serious] Yatakta senin kokun yok, yalnız hissediyor.\n[calm] Geri saralım.\n[gentle] O yüzden yatağa senin kokunu taşıyan eski tişört koy.\n[warm] Şimdi tişörtüne sokulup uyuyor!\n[excited] Köpek yavrusu olan arkadaşına gönder!",
+   "igId": "17898450096436418",
+   "igUrl": "https://www.instagram.com/reel/DhFLF2SRNXj/",
+   "postedAt": "2026-12-18 10:15",
+   "error": ""
   },
   {
    "id": "av-1217140110-66",
