@@ -8377,6 +8377,32 @@
    "release": "v-mk-1217140110-67",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Isıtıcı ve çakıl zemin\n✅ Serin su, ince kum, saklanma yeri\n✅ Yer solucanı ve batan aksolotl yemi, pürüzsüz dekor\nKaydet, hayvanı olan arkadaşına gönder.\nSenin aksolotlun nerede saklanıyor? Yorumlara yaz 👇\nYarın: Cüce kirpi\n#minikyuvalar #aksolotl #evcilhayvan #akvaryum #hayvanbakımı",
    "issue": 21
+  },
+  {
+   "id": "av-1218045559-68",
+   "channel": "avel",
+   "no": 50,
+   "title": "Bulaşığı makineye koymadan önce yıkamak gerekir mi?",
+   "category": "Ev",
+   "topicId": "avel-v09",
+   "notes": "Kime gönderilir: Bulaşığı iki kere yıkayan annene",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-19",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1218045559-69",
+   "channel": "minik",
+   "no": 19,
+   "title": "Kiraz karidesi",
+   "category": "Kiraz karidesi",
+   "topicId": "mkt-mxrth479",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-19",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -11142,8 +11168,9 @@
    "title": "Bulaşığı makineye koymadan önce yıkamak gerekir mi?",
    "category": "Ev",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Bulaşığı iki kere yıkayan annene"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Bulaşığı iki kere yıkayan annene",
+   "videoId": "av-1218045559-68"
   },
   {
    "id": "avel-v10",
@@ -11897,8 +11924,9 @@
    "order": 0,
    "title": "Kiraz karidesi",
    "category": "Kiraz karidesi",
-   "status": "bekliyor",
-   "notes": ""
+   "status": "secildi",
+   "notes": "",
+   "videoId": "mk-1218045559-69"
   }
  ],
  "settings": {
