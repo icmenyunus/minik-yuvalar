@@ -23,7 +23,7 @@ FORMAT (toplam 35–40 saniye seslendirme: 85–95 kelime, 13–15 cümle, HER C
 13. cümle: tam olarak "Geri saralım." (ikinci geri sarma)
 14. cümle: kural / doğru bilgi, sakin ve sıcak.
 SON CÜMLEDEN ÖNCE (gönder çağrısından hemen önce) MUTLAKA 1 kısa KAPANIŞ cümlesi: twist çözüldükten sonra hayvanın rahat/huzurlu hali (ör. "Şimdi her civciv kendine uygun yeri seçip uyuyor!"). Video asla çözüm cümlesinden doğrudan gönder çağrısına atlamasın.
-Son cümle: gönder çağrısı, TAM ŞU KALIPTA: "Bunu <hayvan adı, iyelik ekiyle> olan ya da almayı düşünen arkadaşına gönder!" (ör. "Bunu beta balığı olan ya da almayı düşünen arkadaşına gönder!", "Bunu kanaryası olan ya da almayı düşünen arkadaşına gönder!", "Bunu köpek yavrusu olan ya da almayı düşünen arkadaşına gönder!"). "Betalı/kanaryalı arkadaşına" ya da "Kanarya olan arkadaşına" gibi yanlış/eksik biçimler YASAK. Videonun TEK sonu; "takip et" sonda YOK.  [CHANGED]
+Son cümle: gönder çağrısı, TAM ŞU KALIPTA: "Bunu evinde <hayvan adı, YALIN hâli, ek YOK> olan ya da almayı düşünen arkadaşına gönder!" (ör. "Bunu evinde aksolotl olan ya da almayı düşünen arkadaşına gönder!", "Bunu evinde beta balığı olan ...", "Bunu evinde kanarya olan ..."). Hayvan adına iyelik/sahiplik eki EKLEME ("aksolotlu", "kanaryası", "betalı" YASAK: seslendirmede anlaşılmıyo). Videonun TEK sonu; "takip et" sonda YOK.  [CHANGED]
 - Video tüm kurulumu boşaltılmış bir sahneyle bitip başa döner; metin buna uygun kısa kalsın.
 
 ÜSLUP (referans: hamster metni)
@@ -83,8 +83,8 @@ def write(title, category, notes, next_title, settings, http_post):
     res["script"] = sc
     # [FIX] iki zorunlu kural: son cümle kalıbı + beslenme cümlesi; tutmazsa bir kez düzelttir
     probs = []
-    if "almayı düşünen arkadaşına gönder" not in sc.splitlines()[-1]:
-        probs.append('Son cümle tam olarak "Bunu <hayvan adı, iyelik ekiyle> olan ya da almayı düşünen arkadaşına gönder!" kalıbında olmalı.')
+    if "almayı düşünen arkadaşına gönder" not in sc.splitlines()[-1] or "Bunu evinde" not in sc.splitlines()[-1]:   # [CHANGED] eksiz kalıp
+        probs.append('Son cümle tam olarak "Bunu evinde <hayvan adı, eksiz> olan ya da almayı düşünen arkadaşına gönder!" kalıbında olmalı.')
     if not re.search(r"\b(yem|mama|besle|beslen|yedir|kurdu|sebze|meyve|tohum|ot\b|saman|böcek|yiyecek)", sc.lower()):
         probs.append("4–9. cümleler arasında hayvanın NEYLE beslendiğini somut yiyecek adıyla söyleyen bir cümle yok.")
     if probs and not settings.get("_retry"):
