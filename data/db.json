@@ -8389,7 +8389,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-19",
-   "time": "10:15"
+   "time": "10:15",
+   "hookType": "yanilgi",
+   "updated": "2026-12-18T04:56:00"
   },
   {
    "id": "mk-1218045559-69",
