@@ -8653,7 +8653,220 @@
    "date": "2026-12-19",
    "time": "18:15",
    "hookType": "yasak",
-   "updated": "2026-12-18T14:01:06"
+   "updated": "2026-12-18T14:01:47",
+   "script": "[confident] Şarj aletini asla prizde bırakma.\n[sarcastic] Avel telefonu çekiyo, aleti duvarda unutuyo. Avel diyo ki: \"Boşta bile elektrik yakıyo, ev yanar.\"\n\n[annoyed] Olum mal mısın? [serious] Telefonsuz duran sağlam bir şarj aleti evi yakmaz, faturanı da şişirmez.\n\nBak şimdi, [curious] kaliteli alet boştayken çok az güç çeker. Fark etmezsin bile.\n\n[confident] Telefon dolunca şarjı kendi keser. [whispers] Ama gece boyu prizde kalınca ufak ufak tekrar takviye yapabilir, sıcak da pili yorar.\n\n[mysterious] Asıl risk ucuz, kaynağı belirsiz alet ve yıpranmış kablo. [dramatic] Yorgan ya da yastık altındaki şarj da ısıyı hapseder.\n\nKural basit: Sağlam, markalı alet kullan. Kablo soyulduysa at. Şarjı yorgana gömme.\n\n[chuckles] Şarj aletini hiç çıkarmayan avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ŞARJ ALETİ PRİZDE",
+     "KALSA YAKAR MI?!"
+    ],
+    "hook_prop": {
+     "name": "phone_batt",
+     "args": {
+      "pct": 100,
+      "plugged": true
+     },
+     "scale": 1.1
+    },
+    "hook_face": "smug",
+    "hook_chip": [
+     "asla",
+     "PRİZDE UNUTMAK"
+    ],
+    "olum": {
+     "chip": [
+      "BOŞTA YAKMAZ",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "mal",
+      "ŞARJ ALETİ SUÇSUZ",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "BOŞTA ALET",
+      "chips": [
+       [
+        "kaliteli",
+        "KALİTELİ ALET",
+        "green",
+        "check"
+       ],
+       [
+        "boştayken",
+        "BOŞTA ÇOK AZ GÜÇ",
+        "dark"
+       ],
+       [
+        "fark",
+        "FATURAYA YANSIMAZ",
+        "green",
+        "check"
+       ]
+      ]
+     },
+     {
+      "label": "DOLUNCA",
+      "prop": {
+       "name": "phone_batt",
+       "args": {
+        "pct": 100,
+        "plugged": true
+       }
+      },
+      "chips": [
+       [
+        "dolunca",
+        "DOLUNCA KENDİ KESER",
+        "green",
+        "check"
+       ],
+       [
+        "tekrar",
+        "ARA ARA TAKVİYE",
+        "amber"
+       ],
+       [
+        "sıcak",
+        "SICAK PİLİ YORAR",
+        "red",
+        "x"
+       ]
+      ]
+     },
+     {
+      "label": "ASIL RİSK",
+      "chips": [
+       [
+        "ucuz",
+        "UCUZ ALET",
+        "red",
+        "x"
+       ],
+       [
+        "kablo",
+        "YIPRANMIŞ KABLO",
+        "red",
+        "x"
+       ],
+       [
+        "yorgan",
+        "YORGAN ALTI ISI",
+        "amber"
+       ]
+      ]
+     }
+    ],
+    "rule": [
+     [
+      "sağlam",
+      "1) SAĞLAM, MARKALI ALET"
+     ],
+     [
+      "soyulduysa",
+      "2) SOYULAN KABLOYU AT"
+     ],
+     [
+      "gömme",
+      "3) YORGANA GÖMME"
+     ]
+    ],
+    "end": [
+     "ALETİ ÇIKARMAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "orange",
+     "l1": "ŞARJ ALETİN HEP",
+     "l2": "PRİZDE Mİ KALIYO?",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "phone_batt",
+      "args": {
+       "pct": 100,
+       "plugged": true
+      }
+     },
+     "focus": [
+      0.5,
+      0.85
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "şarj",
+      "do": "hold",
+      "dur": 1.6,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "telefonu",
+      "do": "show",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.5,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.5,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "soyulduysa",
+      "do": "explain",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "çıkarmayan",
+      "do": "arms_cross",
+      "dur": 2.5,
+      "face": "smug",
+      "prop": false
+     }
+    ]
+   },
+   "post": {
+    "ig_desc": "\"Şarj aletini prizde bırakırsan elektrik yakar\" 🔌\nHer gün şarj aletini çıkarmayan ev arkadaşına gönder 👇\n\nŞarj aleti prizde takılı kalınca elektrik yakar mı? Kaliteli, sağlam bir alet telefon çıkınca çok az güç çeker, tek başına bir şey olmaz.\n\nAsıl risk ucuz, kaynağı belirsiz aletler, yıpranmış kablolar ve yorgan ya da yastık altında şarj. Isı hapsolunca sorun çıkabilir.\n\nSen de aleti hep prizde mi bırakıyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #şarjaleti #telefonşarjı #şarjaletiprizdebırakmak #pilömrü",
+    "yt_title": "Şarj aleti prizde kalırsa elektrik yakar mı? 🔌 #shorts",
+    "yt_desc": "Şarj aletini prizde takılı bırakmak elektrik yakar mı? Kaliteli ve sağlam bir alet telefon takılı değilken çok az güç çeker. Asıl risk ucuz aletler, hasarlı kablolar ve yorgan altında şarj etmek.\n\nSağlam, markalı alet kullan, soyulan kabloyu değiştir, şarjı örtülü yerde bırakma. Takip et, şarj aletini hiç çıkarmayan arkadaşına gönder.\n\n#avel #şarj #telefon",
+    "yt_tags": "şarj aleti prizde kalır mı, şarj aleti elektrik yakar mı, telefon şarjı, şarj aleti yangın, boşta şarj aleti, pil ömrü, gece şarj, şarj kablosu, shorts",
+    "yt_hashtags": "#avel #shorts #şarj #telefon #pilömrü #şarjaleti #teknoloji",
+    "tt_desc": "Şarj aleti prizde takılı kalırsa elektrik yakar mı? Sağlam bir alet boşta çok az güç çeker; asıl risk ucuz alet ve hasarlı kablo.",
+    "tt_tags": "#şarjaleti #telefonşarjı #pilömrü #avel #telefon"
+   }
   },
   {
    "id": "mk-1218140104-71",
