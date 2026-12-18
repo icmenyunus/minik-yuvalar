@@ -8606,7 +8606,28 @@
    "date": "2026-12-19",
    "time": "10:15",
    "hookType": "yasak",
-   "updated": "2026-12-18T04:59:36"
+   "updated": "2026-12-18T05:00:15",
+   "script": "[serious] Kiraz karidesini asla yeni kurulmuş akvaryuma hemen koyma.\n[worried] Karidesler su değerlerindeki küçük bozulmaya bile dayanamaz.\n[calm] Geri saralım.\n[curious] Karides saklanmayı sever. O yüzden java yosunu ve mağaralar ekle.\n[gentle] Karidesler temiz sudan hoşlanır. O yüzden süngerli filtre kur.\n[warm] Karidesler otlanır. O yüzden karides yemi ve haşlanmış ıspanak ver.\n[serious] Balıklar karidesi yer. O yüzden yalnız karidesle yaşat.\n[excited] İşte şimdi mutlu bir kiraz karidesi!\n[worried] Yeni gübreyi ekleyince karidesler birden zayıfladı.\n[serious] Çünkü gübredeki bakır karidese zehirdir.\n[calm] Geri saralım.\n[gentle] Bitki gübresi ve ilaçta bakırsız ürün seç.\n[warm] Şimdi karidesler yosunlarda huzurla otlanıyor.\n[excited] Bunu kiraz karidesi olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Yeni kurulmuş akvaryuma hemen karides koymak\n❌ Bakırlı gübre ve ilaç kullanmak\n✅ Java yosunu, mağara ve süngerli filtre kur\n✅ Karides yemi ve haşlanmış ıspanak ver\nKaydet, hayvanı olan arkadaşına gönder.\nSenin karideslerin en çok nerede saklanıyor? Yorumlara yaz 👇\nYarın: Mısır yılanı\n#minikyuvalar #kirazkaridesi #karides #akvaryum #evcilhayvan",
+    "ytTitle": "Kiraz karidesini yeni akvaryuma hemen koyma!",
+    "ytDesc": "Kiraz karidesi için doğru akvaryum nasıl kurulur?\nYosun, mağara ve süngerli filtreyle güvenli yuva, doğru beslenme ve gizli bakır tuzağı.\nBunu karides almayı düşünen arkadaşına gönder!\nYarın: Mısır yılanı\n#kirazkaridesi #karides #akvaryum #evcilhayvan #minikyuvalar",
+    "ytTags": "kiraz karidesi, karides bakımı, karides akvaryumu, neocaridina, java yosunu, süngerli filtre, akvaryum kurulumu, evcil hayvan, minik yuvalar, karides besleme"
+   },
+   "cover": {
+    "hook": [
+     "KİRAZ KARİDESİ",
+     "HEMEN Mİ?!",
+     "ÇOĞU KİŞİ ACELE EDİYOR"
+    ],
+    "color": "#F26B4E"
+   },
+   "scene": {
+    "wrong": "Yeni kurulmuş, boş ve cıvıl cıvıl temiz küçük akvaryum: sadece çıplak çakıl, bitki yok, saklanacak yer yok, filtre henüz çalışmamış; içinde kiraz karidesleri açıkta dolaşıyor.",
+    "right": "Önce ince kum zemin, java yosunu, küçük seramik mağaralar, süngerli filtre, klorsuzlaştırılmış su; sonra karides yemi kabı ve haşlanmış ıspanak yaprağı, yalnızca karidesler.",
+    "twist": "Sahibi akvaryuma bakır içeren bitki gübresi damlatıyor; karidesler yosunun içinde hareketsiz kalıyor. Düzeltme: bakırsız gübre şişesi.",
+    "env": "Pencere kenarında, doğal ışık alan çalışma masası üstü."
+   }
   }
  ],
  "topics": [
