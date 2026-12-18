@@ -43,6 +43,35 @@ def insights(host, tok, mid):
     return out
 
 
+
+def daily(host, tok, uid, old):
+    """[CHANGED] hesap düzeyi günlük veri (video başına yok): profil ziyareti, erişim, takip/takipten çıkma.
+    Eksik günleri (en fazla 14 gün geri) doldurur; bugün yarım gün olduğu için dün dahil sayılır."""
+    have = {d["date"]: d for d in old}
+    out = dict(have); errs = {}
+    today = C.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    for back in range(14, 0, -1):
+        day = today - datetime.timedelta(days=back); key = day.strftime("%Y-%m-%d")
+        if key in have and back > 2: continue                    # son 2 gün Instagram'da geç kesinleşir, yeniden çek
+        since, until = int(day.timestamp()), int((day + datetime.timedelta(days=1)).timestamp())
+        row = dict(have.get(key, {}), date=key)
+        for metric, extra in (("profile_views,reach,accounts_engaged", {}), ("follows_and_unfollows", {"breakdown": "follow_type"})):
+            try:
+                data = get(host, f"{uid}/insights", metric=metric, period="day", metric_type="total_value",
+                           since=since, until=until, access_token=tok, **extra).get("data", [])
+                for m in data:
+                    tv = m.get("total_value") or {}
+                    if m["name"] == "follows_and_unfollows":
+                        for b in (tv.get("breakdowns") or [{}])[0].get("results", []):
+                            kind = (b.get("dimension_values") or [""])[0]
+                            row["follows" if kind == "FOLLOWER" else "unfollows"] = b.get("value")
+                    else:
+                        row[m["name"]] = tv.get("value")
+            except RuntimeError as e:
+                errs[metric.split(",")[0]] = str(e)[:160]
+        out[key] = row
+    return [out[k] for k in sorted(out)][-60:], errs
+
 def channel(ch, db):
     tok = TOKENS.get(ch)
     if not tok: return None
@@ -60,9 +89,10 @@ def channel(ch, db):
     old = (db.get("stats") or {}).get(ch) or {}
     today = C.now().strftime("%Y-%m-%d")
     hist = [h for h in old.get("history", []) if h.get("date") != today][-89:] + [{"date": today, "followers": acc.get("followers_count")}]
-    errs = dict(ERR); BAD.clear(); ERR.clear()   # [FIX] her kanal kendi hatasını görsün
+    days, derr = daily(host, tok, uid, old.get("daily", []))
+    errs = dict(ERR, **{"günlük " + k: v for k, v in derr.items()}); BAD.clear(); ERR.clear()   # [FIX] her kanal kendi hatasını görsün
     return {"updated": C.now().strftime("%Y-%m-%d %H:%M"), "followers": acc.get("followers_count"), "history": hist, "media": rows,
-            "errors": errs}
+            "errors": errs, "daily": days}
 
 
 def main():
