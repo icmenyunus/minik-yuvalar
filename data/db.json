@@ -8882,7 +8882,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-19",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "ters",
+   "updated": "2026-12-18T14:04:39"
   }
  ],
  "topics": [
