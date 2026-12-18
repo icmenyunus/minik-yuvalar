@@ -8639,6 +8639,32 @@
    "release": "v-mk-1218045559-69",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Yeni kurulmuş akvaryuma hemen karides koymak\n❌ Bakırlı gübre ve ilaç kullanmak\n✅ Java yosunu, mağara ve süngerli filtre kur\n✅ Karides yemi ve haşlanmış ıspanak ver\nKaydet, hayvanı olan arkadaşına gönder.\nSenin karideslerin en çok nerede saklanıyor? Yorumlara yaz 👇\nYarın: Mısır yılanı\n#minikyuvalar #kirazkaridesi #karides #akvaryum #evcilhayvan",
    "issue": 23
+  },
+  {
+   "id": "av-1218140104-70",
+   "channel": "avel",
+   "no": 51,
+   "title": "Şarj aleti prizde takılı kalınca elektrik yakar mı?",
+   "category": "Telefon",
+   "topicId": "avel-v10",
+   "notes": "Kime gönderilir: Şarj aletini hiç çıkarmayan ev arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-19",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1218140104-71",
+   "channel": "minik",
+   "no": 20,
+   "title": "Mısır yılanı",
+   "category": "Mısır yılanı",
+   "topicId": "mkt-30",
+   "notes": "Kanca: Saklanma yeri yok, kapak gevşek\nOrtam: Terraryum\nYedek konu",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-19",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -11415,8 +11441,9 @@
    "title": "Şarj aleti prizde takılı kalınca elektrik yakar mı?",
    "category": "Telefon",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Şarj aletini hiç çıkarmayan ev arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Şarj aletini hiç çıkarmayan ev arkadaşına",
+   "videoId": "av-1218140104-70"
   },
   {
    "id": "avel-v11",
@@ -12043,8 +12070,9 @@
    "order": 1,
    "title": "Mısır yılanı",
    "category": "Mısır yılanı",
-   "status": "bekliyor",
-   "notes": "Kanca: Saklanma yeri yok, kapak gevşek\nOrtam: Terraryum\nYedek konu"
+   "status": "secildi",
+   "notes": "Kanca: Saklanma yeri yok, kapak gevşek\nOrtam: Terraryum\nYedek konu",
+   "videoId": "mk-1218140104-71"
   },
   {
    "id": "mkt-31",
