@@ -8391,7 +8391,7 @@
    "date": "2026-12-19",
    "time": "10:15",
    "hookType": "yanilgi",
-   "updated": "2026-12-18T04:56:57",
+   "updated": "2026-12-18T04:59:32",
    "script": "[confident] Herkes bulaşığı makineye koymadan önce yıkamak şart sanıyo. Avel musluğun başında tabakları ovuyo. [sarcastic] Avel diyo ki: \"Makine temizleyemez, ben önden yıkayayım\"…\n\n[annoyed] Olum mal mısın? Makinenin işini sen yapıyosun, [sighs] su da deterjan da boşa gidiyo.\n\n[serious] Bak şimdi, deterjandaki enzimler yemek artığına tutunup çalışıyo. Tabak tertemiz olursa deterjan işsiz kalıyo.\n\n[curious] Üstelik akan musluk çok su harcıyo, modern makine ise bir programı az suyla bitiriyo.\n\n[mysterious] Sadece kemik, kabuk gibi büyük artıkları çöpe sıyır. [chuckles] Filtreyi de ara sıra temizle, yoksa koku yapar.\n\nKural basit: Artığı sıyır, yıkama. Tabakları sprey kollara dönük diz. Filtreyi temizle.\n\n[mischievously] Bulaşığı iki kere yıkayan annene, yani o avellere at gitsin.",
    "plan": {
     "hook": [
@@ -8588,7 +8588,9 @@
     "tt_desc": "Bulaşığı makineye koymadan önce yıkamak gerekir mi? Büyük artıkları sıyırman yeterli, deterjan artıkla çalışıyo. Annene göndermeyi unutma.",
     "tt_tags": "#bulaşıkmakinesi #mutfak #evbilgileri #pratikbilgiler",
     "notes": "Kaynak/doğrulama: genel öneri üretici kılavuzları ve tüketici rehberleri; sayı yazılmadı. Model farklılığı için kılavuza bakılmalı."
-   }
+   },
+   "release": "v-av-1218045559-68",
+   "caption": "\"Bulaşığı makineye koymadan önce yıkamak lazım\" 🍽️\nBulaşığı iki kere yıkayan annene gönder 👇\n\nBulaşık makinesinin deterjanı, tabaktaki yemek artığıyla çalışacak şekilde yapılıyo. Tabağı önceden tertemiz yaparsan deterjan işsiz kalıyo, suyun da emeğin de boşa gidiyo.\n\nBulaşığı makineye koymadan önce yıkamak gerekir mi diye soruyosan: hayır. Kemik, kabuk gibi büyük artıkları çöpe sıyır, tabakları sprey kollara dönük diz, filtreyi ara sıra temizle.\n\nSen de böyle mi yapıyodun? Yorumlara yaz, bulaşığı iki kere yıkayan o avele at gitsin. 👇\n\n#avel #bulaşıkmakinesi #evbilgileri #pratikbilgiler #mutfak"
   },
   {
    "id": "mk-1218045559-69",
