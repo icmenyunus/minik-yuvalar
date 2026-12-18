@@ -12190,12 +12190,16 @@
  },
  "stats": {
   "minik": {
-   "updated": "2026-12-17 21:41",
-   "followers": 1087,
+   "updated": "2026-12-18 09:01",
+   "followers": 1135,
    "history": [
     {
      "date": "2026-12-17",
      "followers": 1087
+    },
+    {
+     "date": "2026-12-18",
+     "followers": 1135
     }
    ],
    "media": [
@@ -12503,11 +12507,15 @@
    }
   },
   "avel": {
-   "updated": "2026-12-17 21:41",
+   "updated": "2026-12-18 09:01",
    "followers": 803,
    "history": [
     {
      "date": "2026-12-17",
+     "followers": 803
+    },
+    {
+     "date": "2026-12-18",
      "followers": 803
     }
    ],
