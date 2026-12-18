@@ -8884,7 +8884,28 @@
    "date": "2026-12-19",
    "time": "18:15",
    "hookType": "ters",
-   "updated": "2026-12-18T14:04:39"
+   "updated": "2026-12-18T14:05:52",
+   "script": "[curious] Mısır yılanının terraryumuna iki saklanma yeri koy.\n[serious] Açıkta kalan yılan stres olur.\n[calm] Geri saralım.\n[warm] Yılan dar yerde rahatlar, o yüzden iki uca kutu koy.\n[confident] Yılan soğukkanlıdır, o yüzden bir uca ısıtıcı koy.\n[serious] Kaçmasın, o yüzden kilitli kapak tak.\n[warm] Yılan kemirgen yer, o yüzden çözdürülmüş yavru fare ver.\n[curious] Yılan su içer, o yüzden sığ su kabı koy.\n[excited] İşte şimdi mutlu bir mısır yılanı!\n[worried] Ama kutu çok geniş, gövdesi duvara değmiyor.\n[calm] Geri saralım.\n[gentle] Kutu dar olsun, yılanın gövdesi duvara değsin.\n[warm] Şimdi yılan kutusunda huzurla uyuyor!\n[excited] Bunu mısır yılanı olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Saklanma yeri yok, kapak gevşek\n✅ Dar iki saklanma kutusu, ısıtıcı, kilitli kapak\n✅ Çözdürülmüş yavru fare ve sığ su kabı\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede saklanıyor? Yorumlara yaz 👇\nYarın: Cüce kirpi\n#minikyuvalar #mısıryılanı #terraryum #yılan #evcilhayvan",
+    "ytTitle": "Mısır yılanına neden iki saklanma yeri gerekir?",
+    "ytDesc": "Mısır yılanının terraryumunda saklanma yeri yoksa stres olur ve kapağı zorlar.\nDoğru kutu, ısıtıcı, kilitli kapak ve beslenme düzenini gör.\nEmin olmadığın konularda veterinere danış.\nYarın: Cüce kirpi\n#mısıryılanı #terraryum #yılan #evcilhayvan #minikyuvalar",
+    "ytTags": "mısır yılanı, mısır yılanı bakımı, terraryum kurulumu, yılan bakımı, saklanma kutusu, evcil yılan, yılan beslenmesi, minik yuvalar, evcil hayvan, yeni başlayanlar için yılan"
+   },
+   "cover": {
+    "hook": [
+     "MISIR YILANI",
+     "SAKLANMAZ MI?!",
+     "CEVAP ŞAŞIRTACAK"
+    ],
+    "color": "#7BC96F"
+   },
+   "scene": {
+    "wrong": "Boş cam terraryum, içinde saklanma yeri yok, kapak gevşek ve aralık, yılan açıkta kıvrılmış.",
+    "right": "Terraryum; bir uca ısıtıcı; iki ucuna dar birer saklanma kutusu; kilitli sağlam kapak; pensle tutulan çözdürülmüş yavru fare kapta görünür; sığ su kabı.",
+    "twist": "Saklanma kutuları çok geniş, yılanın gövdesi duvarlara değmiyor, yılan hâlâ tedirgin; doğrusu gövdeye değecek dar kutu.",
+    "env": "Ev odasında raf üstünde, yan ışıklı terraryum"
+   }
   }
  ],
  "topics": [
