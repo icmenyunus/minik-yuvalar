@@ -12746,6 +12746,15 @@
    "category": "Keklik",
    "status": "bekliyor",
    "notes": ""
+  },
+  {
+   "id": "mkt-mxu574mo",
+   "channel": "minik",
+   "order": -2,
+   "title": "Köpek balığı",
+   "category": "Köpek balığı",
+   "status": "bekliyor",
+   "notes": ""
   }
  ],
  "settings": {
