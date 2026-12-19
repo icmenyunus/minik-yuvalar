@@ -8917,6 +8917,32 @@
    "release": "v-mk-1218140104-71",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Saklanma yeri yok, kapak gevşek\n✅ Dar iki saklanma kutusu, ısıtıcı, kilitli kapak\n✅ Çözdürülmüş yavru fare ve sığ su kabı\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede saklanıyor? Yorumlara yaz 👇\nYarın: Cüce kirpi\n#minikyuvalar #mısıryılanı #terraryum #yılan #evcilhayvan",
    "issue": 25
+  },
+  {
+   "id": "av-1219045253-72",
+   "channel": "avel",
+   "no": 52,
+   "title": "Ters tıraş sivilce yapar mı?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v11",
+   "notes": "Kime gönderilir: Ters tıraş olan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-20",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1219045253-73",
+   "channel": "minik",
+   "no": 21,
+   "title": "Bukalemun",
+   "category": "Bukalemun",
+   "topicId": "mkt-29",
+   "notes": "Kanca: Cam terraryum, su kabı (damladan içer)\nOrtam: Bitkili file kafes\nYedek konu",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-20",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -11704,8 +11730,9 @@
    "title": "Ters tıraş sivilce yapar mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Ters tıraş olan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Ters tıraş olan arkadaşına",
+   "videoId": "av-1219045253-72"
   },
   {
    "id": "avel-v12",
@@ -12313,8 +12340,9 @@
    "order": 0,
    "title": "Bukalemun",
    "category": "Bukalemun",
-   "status": "bekliyor",
-   "notes": "Kanca: Cam terraryum, su kabı (damladan içer)\nOrtam: Bitkili file kafes\nYedek konu"
+   "status": "secildi",
+   "notes": "Kanca: Cam terraryum, su kabı (damladan içer)\nOrtam: Bitkili file kafes\nYedek konu",
+   "videoId": "mk-1219045253-73"
   },
   {
    "id": "mkt-30",
