@@ -8946,9 +8946,8 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
-   "hookType": "ters",
    "updated": "2026-12-19T04:56:23",
-   "script": "[dramatic] Ters tıraştan sonra çıkan o şey aslında sivilce bile değil. [confident] Avel jileti tüyün tersine sürüyo ve diyo ki: \"Daha dibinden olsun, ama yüzüme niye sivilce çıkıyo?\"…\n\n[annoyed] Olum mal mısın? [serious] Jilet sivilce yapmaz, tüyü cildin içine döndürüp batık tüy yapar.\n\nBak şimdi, [curious] tüyü tersine kesince ucu çok kısa kalıyo. Cilde dönüp batan tüy kırmızı bir kabarıklık yapıyo.\n\n[sarcastic] Üstüne ters sürtünce cilt tahriş olup kızarıyo. Gerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo.\n\n[whispers] Kıvırcık tüylülerde daha sık görülüyo. [mysterious] Hep aynı yerden çıkan \"sivilce\", çoğu zaman batık tüydür.\n\nKural basit: Tüyün yönünde tıraş ol. Keskin jilet kullan, ıslak cilde sür. Sonra nemlendir.\n\n[excited] Ters tıraş olan diğer avellere at gitsin.",
+   "script": "",
    "plan": {
     "hook": [
      "TERS TIRAŞ OLUNCA",
@@ -9221,9 +9220,8 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
-   "hookType": "hareket",
    "updated": "2026-12-19T14:03:56",
-   "script": "Sabah kalkınca ilk iş arabaya atlayan Avel, her kırmızıda vitesi N'ye alıyo. [confident] Avel diyo ki: Benzin kazanıyom, şanzıman da dinleniyo…\n\n[annoyed] Olum mal mısın? [sarcastic] Kazandığın benzin yok denecek kadar az.\n\nBak şimdi, [serious] otomatik araba D'de fren basılıyken durmak için tasarlandı. Kırmızıda D'de bekleyebilirsin, normal kullanım bu.\n\n[curious] N'ye alıp tekrar D'ye almak, vites mekanizmasına her seferinde ekstra iş yaptırıyo. Arkadan biri yaklaşırsa N'deyken gaza basıp kaçamazsın bile.\n\n[whispers] En tehlikelisi, yeşil yanınca D'ye geçmeyi unutup gaza basmak. [dramatic] Araba kıpırdamıyo, arkadakiler korna çalıyo.\n\nKural basit: Kısa kırmızıda D'de kal, fren basılı. Çok uzun beklemede kılavuzuna bak. [confident] Giderken asla N'ye alma.\n\n[mischievously] Her kırmızıda N'ye alan diğer avellere at gitsin.",
+   "script": "",
    "plan": {
     "hook": [
      "HER KIRMIZIDA",

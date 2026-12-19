@@ -51,8 +51,9 @@ CLOUD_RULES = """
 - plan.olum.chip ve plan.olum.bottom yaz. plan.rule (2–3 madde) ve plan.end (3 satır) yaz.
 [CHANGED] BÜYÜME KURALLARI (Instagram analizi, Aralık 2026; hedef 10B+ izlenme):
 - [CHANGED] UZUNLUK: toplam 90–115 kelime (≈35–45 sn). 54 sn'lik videolarda izleyicinin %90'ı sona kalmıyo; 43 sn'lik video en iyi tuttu. Her paragraf en fazla 2 kısa cümle.
-- P1'in ilk cümlesi şu kalıplardan biriyle başlar: yaygın yanılgı ("Herkes ... sanıyo"), kesin yasak ("... asla ... yapma"), ters köşe ("... aslında ..."), izleyicinin her gün yaptığı hareket ("Sabah kalkınca ilk iş ..."). İlk cümlede cevap YOK.
-- plan.hook iki satır: 1. satır konu, 2. satır "?!" ile biten soru (ör. ["KIŞIN ARABAYI", "ISITMAK ŞART MI?!"]). Cevabı ele verme.
+- [CHANGED] AÇILIŞ = AVEL'İN SÖZÜ: P1, Avel'in yanlış inancını "Abi ..." diye kendinden emin söylemesiyle kurulur (KANCA notundaki kalıba uy). Bilgi sorusuyla ("... mı?", "Herkes ... sanıyo") AÇMA. İlk cümlede cevap YOK.
+- [CHANGED] plan.hook ve cover.l1/l2 = Avel'in sözü, iki satır, BÜYÜK HARF, "!" ile biter, soru DEĞİL (ör. ["ABİ BAKİYE YOKTU", "KÖPRÜ BEDAVA!"], ["ABİ ŞARJ ALETİ", "ELEKTRİK YAKMAZ!"]). Konu başlığı soru olsa bile kapağa soruyu yazma, Avel'in yanlış iddiasına çevir.
+- [CHANGED] post.ig_desc 1. satırı Avel'in sözü tırnak içinde: "Abi bakiye yoktu, köprü bedava" 🤦
 - post.ig_desc'in SON satırı yorumu tetikleyen kısa bir soru: ör. "Sen de böyle mi yapıyodun? Yorumlara yaz 👇".
 - Konu herkesin hayatına dokunsun (para, sağlık, araba, ev, mutfak); dar uzmanlık konusu ise P1'de herkesin bildiği bir sahneye bağla.
 """
@@ -135,10 +136,9 @@ def build_minik(v, d):
 
 # [CHANGED] kanca testi: her video bir kanca türüyle yazılır (en az denenen tür önce), istatistikte türler karşılaştırılır
 HOOKS = {
-    "avel": {"yanilgi": 'P1 ilk cümlesi YAYGIN YANILGI kalıbında: "Herkes ... sanıyo." ile başlasın',
-             "yasak": 'P1 ilk cümlesi KESİN YASAK kalıbında: "... asla ... yapma." biçiminde başlasın',
-             "ters": 'P1 ilk cümlesi TERS KÖŞE kalıbında: beklenmedik doğruyu ima etsin ("... aslında tam tersi.")',
-             "hareket": 'P1 ilk cümlesi izleyicinin HER GÜN yaptığı hareketle başlasın ("Sabah kalkınca ilk iş ...")'},
+    # [CHANGED] Avel: veri "Abi ..." açılışlarını destekliyo (köprü 30B, protein 18B, diploma 13B; soru açılışları 0,3–2,8B). Test bu kalıbın içinde sürer.
+    "avel": {"abi_sahne": 'P1: Avel yanlışı YAPARKEN tek kısa sahne cümlesi ("Avel köprüye giriyo, HGS bakiyesi bitmiş."), hemen ardından Avel\'in sözü: "Abi ..." (kendinden emin, yanlış inanç). Sonra P2 "Olum mal mısın?"',
+             "abi_direkt": 'P1\'in İLK KELİMESİ "Abi": Avel\'in yanlış inancı doğrudan alıntı ("Abi şarj aleti prizde kalsa ne olcak ya, elektrik yakmaz."). Sahne cümlesi YOK. Sonra P2 "Olum mal mısın?"'},
     "minik": {"yasak": '1. cümle KESİN YASAK kalıbında ("... asla ... yapma." / "... asla ...")',
               "ters": '1. cümle TERS KÖŞE ipucu kalıbında ("... şunu yap" ama şaşırtıcı)',
               "yanilgi": '1. cümle YAYGIN YANILGI kalıbında ("Herkes ... sanıyor.")',

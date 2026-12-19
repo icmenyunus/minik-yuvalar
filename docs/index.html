@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-19b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-19c';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -112,7 +112,7 @@ const sortBy = k => { SORT = k; render(); };
 const n0 = x => (x == null ? '–' : Number(x).toLocaleString('tr'));
 const per = (a, b) => (a == null || !b ? null : a * 1000 / b);
 // [CHANGED] kanca testi özeti: aynı kanca türündeki videoların ortalaması
-const HOOKNAME = {yanilgi: 'Yaygın yanılgı', yasak: 'Kesin yasak', ters: 'Ters köşe', hareket: 'Günlük hareket', sir: 'Davranışın sırrı', sorun: 'Sorun'};
+const HOOKNAME = {yanilgi: 'Yaygın yanılgı', yasak: 'Kesin yasak', ters: 'Ters köşe', hareket: 'Günlük hareket', sir: 'Davranışın sırrı', sorun: 'Sorun', abi_sahne: 'Abi… (sahneli)', abi_direkt: 'Abi… (doğrudan)'};   // [CHANGED] Avel yeni kancalar
 function hookSummary(rows) {
   const g = {}; rows.filter(r => r.hook).forEach(r => (g[r.hook] = g[r.hook] || []).push(r));
   const ks = Object.keys(g); if (!ks.length) return '<div class="mut" style="margin-top:6px">Kanca testi: yeni videolar paylaşıldıkça burada kanca türlerinin karşılaştırması çıkacak.</div>';
