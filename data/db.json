@@ -9070,7 +9070,7 @@
       "p": 1,
       "at": "ters",
       "do": "hold",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug",
       "prop": true
      },
@@ -9094,7 +9094,7 @@
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2.0,
+      "dur": 2,
       "face": "closed",
       "prop": false
      },
@@ -9102,7 +9102,7 @@
       "p": 2,
       "at": "cildin",
       "do": "oops",
-      "dur": 2.0,
+      "dur": 2,
       "face": "shy",
       "prop": false
      },
@@ -9118,7 +9118,7 @@
       "p": 6,
       "at": "keskin",
       "do": "explain",
-      "dur": 2.0,
+      "dur": 2,
       "face": "thinking",
       "prop": false
      },
@@ -12728,6 +12728,15 @@
    "status": "secildi",
    "notes": "",
    "videoId": "mk-1218045559-69"
+  },
+  {
+   "id": "mkt-mxu562ha",
+   "channel": "minik",
+   "order": -1,
+   "title": "Kaz",
+   "category": "Kaz",
+   "status": "bekliyor",
+   "notes": ""
   }
  ],
  "settings": {
