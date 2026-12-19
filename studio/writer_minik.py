@@ -40,7 +40,7 @@ DOĞRULUK
 - Gerekirse web araması ile doğrula.
 
 PAYLAŞIM METNİ
-- Instagram: 1. satır tam olarak "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et." ; sonra 2–4 satır özet (❌/✅ kısa liste olabilir); sonra "Kaydet, hayvanı olan arkadaşına gönder." ; sonra yorumu tetikleyen kısa bir soru (ör. "Seninki nerede uyuyor? Yorumlara yaz 👇") [CHANGED] ; sonra "Yarın: <sonraki konu>" (verildiyse) ; sonra EN FAZLA 5 hashtag (biri #minikyuvalar).
+- Instagram: 1. satır tam olarak "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et." ; [CHANGED] günde 2 paylaşım sonra 2–4 satır özet (❌/✅ kısa liste olabilir); sonra "Kaydet, hayvanı olan arkadaşına gönder." ; sonra yorumu tetikleyen kısa bir soru (ör. "Seninki nerede uyuyor? Yorumlara yaz 👇") [CHANGED] ; sonra "Yarın: <sonraki konu>" (verildiyse) ; sonra EN FAZLA 5 hashtag (biri #minikyuvalar).
 - YouTube: başlık (≤ 70 karakter, merak uyandıran, #Shorts ile bitmez), açıklama (3–5 satır + 5 hashtag), 8–12 etiket (virgülle).
 
 KAPAK
