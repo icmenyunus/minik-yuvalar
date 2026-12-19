@@ -169,7 +169,8 @@ def run(dry=False):
     db["topics"] += [t for t in NEW if t["id"] not in ids]
     for t in db["topics"]:
         if t["id"] in BUMP: t["requests"] = t.get("requests", 1) + BUMP.count(t["id"])
-    db.setdefault("comments", {})["done"] = sorted(set(db["comments"].get("done", [])) | DONE)[-3000:]
+    cm = db.setdefault("comments", {})   # [FIX] ilk çalışmada "comments" yoktu → KeyError, hiçbir şey kaydedilmiyodu
+    cm["done"] = sorted(set(cm.get("done", [])) | DONE)[-3000:]
     db["comments"]["log"] = (db["comments"].get("log", []) + log)[-60:]
     db["comments"]["checked"] = C.now().strftime("%Y-%m-%d %H:%M")
     C.save(db); C.commit(f"yorum yanıtları: {len([l for l in log if 'reply' in l])}")
