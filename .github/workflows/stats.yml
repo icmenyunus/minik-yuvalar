@@ -20,3 +20,4 @@ jobs:
         run: |
           git config user.name minik-bot; git config user.email bot@users.noreply.github.com
           python cloud/stats.py
+          python cloud/comments.py || true   # [CHANGED] yorum yanıtları da hemen denensin

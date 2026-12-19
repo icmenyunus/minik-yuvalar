@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-19a';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-19b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -138,13 +138,29 @@ function dailyView(st) {
 function commentsView(ch) {
   if (ch !== 'minik') return '';
   const on = ((DB.settings.autoReply || {})[ch]) !== false, c = DB.comments || {}, log = (c.log || []).filter(l => l.ch === ch).slice(-15).reverse();
-  return `<h2>Yorum yanıtları</h2><div class="card"><div class="row"><span class="grow mut">Hayvan isteyen yorumlara saatte bir otomatik cevap (08–24). Son kontrol: ${esc(c.checked || '–')}</span>
-    <button class="${on ? 'on' : 'red'}" onclick="toggleReply()">${on ? '▶ Açık' : '⏸ Kapalı'}</button></div>
+  return `<h2>Yorum yanıtları</h2><div class="card"><div class="row"><span class="grow mut">Hayvan isteyen yorumlara saatte bir otomatik cevap (08–24) · istatistik güncellenince de bakılır. Son kontrol: ${esc(c.checked || '–')}</span>
+    <button class="sm" ${STATS_BUSY ? 'disabled' : ''} onclick="updateStats()">${STATS_BUSY ? '<span class="spin"></span>Bakılıyor…' : 'Şimdi kontrol et'}</button> <button class="${on ? 'on' : 'red'}" onclick="toggleReply()">${on ? '▶ Açık' : '⏸ Kapalı'}</button></div>
     ${log.length ? `<div style="overflow-x:auto;margin-top:8px"><table class="st"><tr><th>Ne zaman</th><th>Yorum</th><th>Cevabımız</th></tr>${log.map(l => `<tr><td>${esc(l.at.slice(5))}</td><td style="text-align:left;white-space:normal">${l.error ? '' : '@' + esc(l.user) + ': ' + esc(l.text)}</td><td style="text-align:left;white-space:normal;${l.error ? 'color:var(--bad)' : ''}">${esc(l.error || l.reply)}${l.new ? ' <b>(konu eklendi)</b>' : ''}</td></tr>`).join('')}</table></div>` : '<div class="mut" style="margin-top:6px">Henüz yanıt yok.</div>'}</div>`;
+}
+// [CHANGED] "Şimdi güncelle": GitHub'da iş başlatır (sunucu ~1 dk'da açılır), bitene kadar 10 sn'de bir kontrol eder, gelince tabloyu kendisi yeniler
+let STATS_BUSY = false, STATS_OPEN = false;
+async function updateStats() {
+  if (STATS_BUSY) return;
+  const before = JSON.stringify([(DB.stats || {}).minik?.updated, (DB.stats || {}).avel?.updated, (DB.comments || {}).checked]);
+  STATS_BUSY = true; render();
+  try {
+    await gh('/actions/workflows/stats.yml/dispatches', {method: 'POST', body: JSON.stringify({ref: 'main', inputs: {}})});
+    for (let i = 0; i < 30; i++) {
+      await new Promise(r => setTimeout(r, 10000)); await load();
+      if (JSON.stringify([(DB.stats || {}).minik?.updated, (DB.stats || {}).avel?.updated, (DB.comments || {}).checked]) !== before) { toast('İstatistik güncellendi ✓'); break; }
+      if (i === 29) toast('Hâlâ bitmedi, birazdan tekrar bak');
+    }
+  } catch (e) { toast('Hata: ' + e.message); }
+  STATS_BUSY = false; render();
 }
 function statsView(ch) {
   const st = (DB.stats || {})[ch];
-  const btn = `<button class="sm" onclick="busy(() => run('stats'))()">Şimdi güncelle</button>`;
+  const btn = `<button class="sm" ${STATS_BUSY ? 'disabled' : ''} onclick="updateStats()">${STATS_BUSY ? '<span class="spin"></span>Çekiliyor…' : 'Şimdi güncelle'}</button>`;   // [CHANGED] bitene kadar gösterge
   if (!st) return `<div class="card row"><span class="grow mut">Henüz istatistik yok. Her sabah 09:00'da otomatik çekilir.</span>${btn}</div>`;
   const h = st.history || [], last = h[h.length - 1] || {}, wk = h.filter(x => x.date <= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).pop();
   const gain = wk && last.followers != null && wk.followers != null ? last.followers - wk.followers : null;
@@ -173,7 +189,7 @@ function render() {
      <button class="sm" onclick="addSlot()">+ saat</button>${S.slots[ch].length > 1 ? '<button class="sm" onclick="delSlot()">– saat</button>' : ''}
      <button class="sm" onclick="run('produce', null, TAB)">Şimdi üret</button></div></div>
    <h2>Sıradaki</h2>${up.map(vcard).join('') || '<div class="mut">Planlı video yok. Otomatik üretim boş saatleri doldurur.</div>'}
-   <h2>İstatistik</h2>${statsView(ch)}${commentsView(ch)}
+   <details ${STATS_OPEN ? 'open' : ''} ontoggle="STATS_OPEN = this.open"><summary><h2 style="display:inline">İstatistik</h2></summary>${statsView(ch)}</details>${commentsView(ch)}
    <h2>Konu listesi (${tops.length})</h2>
    <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>
    ${(() => { const fs = freeSlots(ch, tops.length); return tops.map((t, i) => `<div class="card row"><input class="pos" type="number" min="1" max="${tops.length}" value="${i + 1}" title="Sıra numarasını yaz, Enter" onchange="moveTo('${t.id}', this.value)"><span class="grow">${esc(t.title)}<br><span class="mut">${S.paused[ch] ? 'otomatik üretim durdu' : (fs[i] ? '≈ ' + fmt(fs[i]) : '')}</span></span>
