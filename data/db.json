@@ -8946,7 +8946,7 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
-   "updated": "2026-12-19T21:47:31",
+   "updated": "2026-12-19T21:49:23",
    "script": "Avel jileti sakalına ters yönde sürüyo, yüzü kıpkırmızı. [confident] Avel diyo ki: Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz.\n\n[annoyed] Olum mal mısın? Tıraş sivilce yapmıyo ama cildini yakıp tüyü içeri batırıyo.\n\nBak şimdi, [serious] tüy yönüne ters gidince jilet tüyü çok kısa keser. [dramatic] Tüy uzarken kıvrılıp deriye batabiliyo.\n\n[curious] Sivilce sandığın şey çoğu zaman batık tüy ya da tüy kökü iltihabı. [whispers] Kızarık, ağrılı kabarcık çıkıyo.\n\n[mischievously] Kirli ya da körelmiş jilet de işi kötüleştiriyo. [sighs] Ters çekince deri daha çok tahriş oluyo.\n\nKural basit: Tüy yönünde tıraş ol. Keskin jilet, ılık su, sonra nemlendirici.\n\n[confident] Ters tıraş olup yüzü kızaran avellere at gitsin. [chuckles]",
    "plan": {
     "hook": [
@@ -9156,7 +9156,7 @@
     "notes": "Bilgi genel düzeyde tutuldu: ters tıraş akneyi (sivilce) doğrudan yapmaz; batık tüy, tahriş ve tüy kökü iltihabı yapabilir. Kesin oran ya da rakam yazılmadı."
    },
    "release": "v-av-1219045253-72",
-   "caption": "\"Ters tıraş sivilce yapıyo\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraşın ardından yüzde çıkan kırmızı kabarıklıkların çoğu sivilce değil, batık tüy. Tüy tersine kesilince ucu kısa kalıp cilde dönebiliyo, cilt de tahriş oluyo.\n\nGerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olup sonra nemlendirmek işe yarar. Sorun sürerse bir dermatoloğa sor.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #sivilce #batıktüy #erkekbakım",
+   "caption": "\"Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraş sivilce yapmaz ama yüzünde sivilce gibi kabarcık çıkarabilir. Tüy yönüne ters gidince tüy çok kısa kesilir, kıvrılıp deriye batabilir. Çoğu zaman sivilce sandığın şey batık tüy ya da tüy kökü iltihabıdır.\n\nKirli ya da körelmiş jilet de tahrişi artırır. Tüy yönünde tıraş ol, keskin jilet ve ılık su kullan, sonra nemlendirici sür. Ters tıraş olan o avele at gitsin.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #batıktüy #sakal #erkekbakım",
    "issue": 26,
    "hookType": "abi_sahne"
   },
