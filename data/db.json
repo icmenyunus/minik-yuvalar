@@ -9209,12 +9209,12 @@
    "category": "Araba",
    "topicId": "avel-v12",
    "notes": "Kime gönderilir: Her kırmızıda N'ye alan arkadaşına",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
    "hookType": "hareket",
-   "updated": "2026-12-19T14:03:53",
+   "updated": "2026-12-19T14:03:56",
    "script": "Sabah kalkınca ilk iş arabaya atlayan Avel, her kırmızıda vitesi N'ye alıyo. [confident] Avel diyo ki: Benzin kazanıyom, şanzıman da dinleniyo…\n\n[annoyed] Olum mal mısın? [sarcastic] Kazandığın benzin yok denecek kadar az.\n\nBak şimdi, [serious] otomatik araba D'de fren basılıyken durmak için tasarlandı. Kırmızıda D'de bekleyebilirsin, normal kullanım bu.\n\n[curious] N'ye alıp tekrar D'ye almak, vites mekanizmasına her seferinde ekstra iş yaptırıyo. Arkadan biri yaklaşırsa N'deyken gaza basıp kaçamazsın bile.\n\n[whispers] En tehlikelisi, yeşil yanınca D'ye geçmeyi unutup gaza basmak. [dramatic] Araba kıpırdamıyo, arkadakiler korna çalıyo.\n\nKural basit: Kısa kırmızıda D'de kal, fren basılı. Çok uzun beklemede kılavuzuna bak. [confident] Giderken asla N'ye alma.\n\n[mischievously] Her kırmızıda N'ye alan diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -9396,7 +9396,8 @@
     "tt_tags": "#otomatikvites #araba #sürüşipuçları #şanzıman #avel"
    },
    "release": "v-av-1219140105-74",
-   "caption": "\"Kırmızıda vitesi N'ye almak benzin kazandırır\" 🚦\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik arabada kırmızıda vitesi N'ye almak gözle görülür bir tasarruf sağlamıyo. Normal bekleme için fren basılıyken D'de kalmak yeterli.\n\nSürekli N–D arası gidip gelmek vites mekanizmasına gereksiz iş yaptırıyo. Yeşil yanınca D'ye geçmeyi unutursan da arkandakiler korna çalıyo. Hareket halindeyken asla N'ye alma. Uzun beklemelerde aracının kullanım kılavuzuna bak.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #otomatikvites #araba #sürüşipuçları #arabakullanımı"
+   "caption": "\"Kırmızıda vitesi N'ye almak benzin kazandırır\" 🚦\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik arabada kırmızıda vitesi N'ye almak gözle görülür bir tasarruf sağlamıyo. Normal bekleme için fren basılıyken D'de kalmak yeterli.\n\nSürekli N–D arası gidip gelmek vites mekanizmasına gereksiz iş yaptırıyo. Yeşil yanınca D'ye geçmeyi unutursan da arkandakiler korna çalıyo. Hareket halindeyken asla N'ye alma. Uzun beklemelerde aracının kullanım kılavuzuna bak.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #otomatikvites #araba #sürüşipuçları #arabakullanımı",
+   "issue": 28
   },
   {
    "id": "mk-1219140105-75",
