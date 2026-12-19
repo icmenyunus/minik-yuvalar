@@ -8942,11 +8942,11 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v11",
    "notes": "Kime gönderilir: Ters tıraş olan arkadaşına",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
-   "updated": "2026-12-19T22:14:15",
+   "updated": "2026-12-19T22:14:17",
    "script": "Avel jileti sakalına ters yönde sürüyo, yüzü kıpkırmızı. [confident] Avel diyo ki: Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz.\n\n[annoyed] Olum mal mısın? Tıraş sivilce yapmıyo ama cildini yakıp tüyü içeri batırıyo.\n\nBak şimdi, [serious] tüy yönüne ters gidince jilet tüyü çok kısa keser. [dramatic] Tüy uzarken kıvrılıp deriye batabiliyo.\n\n[curious] Sivilce sandığın şey çoğu zaman batık tüy ya da tüy kökü iltihabı. [whispers] Kızarık, ağrılı kabarcık çıkıyo.\n\n[mischievously] Kirli ya da körelmiş jilet de işi kötüleştiriyo. [sighs] Ters çekince deri daha çok tahriş oluyo.\n\nKural basit: Tüy yönünde tıraş ol. Keskin jilet, ılık su, sonra nemlendirici.\n\n[confident] Ters tıraş olup yüzü kızaran avellere at gitsin. [chuckles]",
    "plan": {
     "hook": [
@@ -9158,7 +9158,7 @@
    },
    "release": "v-av-1219045253-72",
    "caption": "\"Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraş sivilce yapmaz ama yüzünde sivilce gibi kabarcık çıkarabilir. Tüy yönüne ters gidince tüy çok kısa kesilir, kıvrılıp deriye batabilir. Çoğu zaman sivilce sandığın şey batık tüy ya da tüy kökü iltihabıdır.\n\nKirli ya da körelmiş jilet de tahrişi artırır. Tüy yönünde tıraş ol, keskin jilet ve ılık su kullan, sonra nemlendirici sür. Ters tıraş olan o avele at gitsin.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #batıktüy #sakal #erkekbakım",
-   "issue": 32,
+   "issue": 34,
    "hookType": "abi_sahne"
   },
   {
