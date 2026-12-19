@@ -108,14 +108,36 @@ def norm(w):
     return re.sub(r"[^\wçğıöşü]", "", tr_low(w))
 
 
-def make_prop(spec):
-    if not spec:
-        return None
+def _args(spec):
     args = dict(spec.get("args", {}))
     for k, v in list(args.items()):
         if isinstance(v, list):
             args[k] = tuple(v)
-    return PROPS[spec["name"]](**args)
+    args.pop("t", None)
+    return args
+
+
+def is_anim(spec):
+    """[CHANGED] canlı sahne: fonksiyonun t (0→1) parametresi varsa sahne boyunca oynar"""
+    import inspect
+    try: return bool(spec) and "t" in inspect.signature(PROPS[spec["name"]]).parameters
+    except Exception: return False
+
+
+def make_prop(spec):
+    if not spec:
+        return None
+    return PROPS[spec["name"]](**_args(spec), **({"t": 1.0} if is_anim(spec) else {}))
+
+
+class Anim:
+    """[CHANGED] canlı sahne kareleri: sahnenin başı→sonu t=0→1, 30 adımda önbellekli"""
+    def __init__(self, spec, s0, s1):
+        self.f, self.a, self.s0, self.s1, self.c = PROPS[spec["name"]], _args(spec), s0, max(s0 + 0.5, s1 - 0.25), {}
+    def at(self, t):
+        k = round(min(1.0, max(0.0, (t - self.s0) / (self.s1 - self.s0))) * 30)
+        if k not in self.c: self.c[k] = self.f(t=k / 30, **self.a)
+        return self.c[k]
 
 
 def fitted(img, bw, bh, mul=1.0):
@@ -334,7 +356,10 @@ def build(plan, script, voice, outdir, no=None, preview=None, log=print):
     # ---- precompute sprites + cue times
     events = []
     hook_prop = make_prop(plan.get("hook_prop"))
-    if hook_prop is not None:
+    hook_anim = Anim(plan["hook_prop"], SCN[0][0], SCN[0][1]) if is_anim(plan.get("hook_prop")) else None   # [CHANGED]
+    if hook_prop is not None and hook_anim:
+        hook_sc = fitted(hook_prop, 900, 600, plan["hook_prop"].get("scale", 1.0))   # canlı sahne: Avel yok, sahne büyük
+    elif hook_prop is not None:
         hs = plan.get("hook_prop", {})
         hook_sc = fitted(hook_prop, 520, 520, hs.get("scale", 1.0))
         actor.set_prop(hook_prop)
@@ -359,12 +384,18 @@ def build(plan, script, voice, outdir, no=None, preview=None, log=print):
 
     fact_cache = {}
     fact_rows = {}
+    ANIM = {}
     for meta in META:
         if meta[0] != "fact":
             continue
         _, p, f = meta
         pr = make_prop(f.get("prop"))
-        sc = fitted(pr, 720, 430, f.get("prop", {}).get("scale", 1.0)) if pr is not None else None  # [CHANGED] smaller prop, safe zone
+        if is_anim(f.get("prop")):   # [CHANGED] canlı sahne: daha büyük, sahne boyunca oynar
+            si_ = next(k for k, m in enumerate(META) if m is meta)
+            ANIM[p] = Anim(f["prop"], SCN[si_][0], SCN[si_][1])
+            sc = fitted(pr, 920, 600, f["prop"].get("scale", 1.0))
+        else:
+            sc = fitted(pr, 720, 430, f.get("prop", {}).get("scale", 1.0)) if pr is not None else None  # [CHANGED] smaller prop, safe zone
         items = []
         fact_rows[p] = [(TL.anchor(p, c[0], 0.25 + 0.25 * k), c[1], SL.CORAL if c[2] == "red" else SL.MINT if c[2] == "green"
                          else SL.YELLOW if c[2] == "amber" else SL.LILAC) for k, c in enumerate(f.get("chips", [])[:3])]
@@ -495,10 +526,12 @@ def build(plan, script, voice, outdir, no=None, preview=None, log=print):
             hl = plan.get("hook", ["", ""])
             if rs and not (plan.get("sets", {}).get("hook", {}).get("prop")):
                 pass  # [CHANGED] the location tells the story; floating hook prop only on request
+            elif hook_anim:   # [CHANGED] canlı sahne: yanlışın yapıldığı an, Avel yerine
+                paste(cv, hook_anim.at(t), W / 2, 1000, scale=hook_sc * pop(t, 0.0, 0.3))
             elif hook_prop is not None and not actor.holds_prop:  # [CHANGED] held props live in Avel's hand
                 hs = plan.get("hook_prop", {})
                 paste(cv, hook_prop, hs.get("x", 760), hs.get("y", 1080), scale=hook_sc * pop(t, 0.3), rot=hs.get("rot", 0))
-            if not rs:
+            if not rs and not hook_anim:
                 actor.full(cv, t, "hook", cx=270, bottom=1420, h=720, face=plan.get("hook_face", "smug"))  # [CHANGED]
             hh_ = plan.get("hook_hold") or (2.6 if (rs and isinstance(rs, SL.MultiSet)) else None)  # [CHANGED] story hooks: title leaves after the first beat
             if not CINE and (hh_ is None or t < hh_):  # [CHANGED] cine: the subtitle line is the hook
@@ -527,7 +560,9 @@ def build(plan, script, voice, outdir, no=None, preview=None, log=print):
             if rs and rs.screen and rs.screen.get("type") == "phone":
                 items, big = [], None  # [CHANGED] drawn inside the phone screen
             has_big = big and t >= big[0]
-            if pr is not None and not (rs and rs.screen):
+            if META[si][1] in ANIM and not (rs and rs.screen):   # [CHANGED] canlı sahne
+                paste(cv, ANIM[META[si][1]].at(t), W / 2, 640, scale=sc * pop(t, s0, 0.3))
+            elif pr is not None and not (rs and rs.screen):
                 paste(cv, pr, W / 2, META[si][2].get("prop", {}).get("y", 700 if has_big or big else 660),  # [CHANGED] optional prop y
                       scale=sc * pop(t, s0, 0.35))
             elif not rs:

@@ -46,7 +46,8 @@ CLOUD_RULES = """
 - HER SAHNE KONUYU ÇİZER: hook_prop = Avel'in yanlışını yaptığı nesne (Avel yanında durur). facts'in her birinde "prop" = o paragrafta anlatılan şeyi gösteren ÇİZİM (şema/kesit/karşılaştırma: ör. hair_diagram(mode="root") "jilet burayı keser, kök dokunulmaz"; tooth_diagram(mode="rinse") "tükürünce flor kalır / çalkalayınca gider"). Chips o çizimin üstüne cümle cümle eklenen kısa etiketlerdir.
 - Listede uygun prop YOKSA uydurma isimle yazma; bunun yerine plan.new_props'a çizilmesini iste:
   plan.new_props = [{"name": "konu_adi_snake", "args": {"mode": "..."} , "desc": "TÜRKÇE: ne çizilecek, hangi yazılar (BÜYÜK HARF, kısa) kutunun içinde, iki taraflı karşılaştırma mı, tek nesne mi"}]
-  ve o prop'u facts/hook_prop/cover içinde bu isimle kullan. Çizimler bir sonraki adımda otomatik yapılır. En fazla 3 yeni prop; nesne prop'u (ör. fırça, kemer, mont) ya da beyaz kutulu şema kartı (ör. diş kesiti, damar, kıyas) olabilir.
+  ve o prop'u facts/hook_prop/cover içinde bu isimle kullan. Çizimler bir sonraki adımda otomatik yapılır. En fazla 5 yeni prop; nesne prop'u (ör. fırça, kemer, mont) ya da beyaz kutulu şema kartı (ör. diş kesiti, damar, kıyas) olabilir.
+- [CHANGED] CANLI SAHNE (öncelikli): hook_prop ve her facts[i].prop mümkünse o paragrafta ANLATILANI CANLANDIRAN 2D sahne olsun (izleyici Avel'i değil olayı görmek istiyo). new_props'ta "anim": true ve desc'te sahnenin başı→ortası→sonu: ör. {"name": "shave_against_grain", "anim": true, "args": {}, "desc": "Banyo aynası, yakın plan yanak: jilet tüy yönüne TERS kayar, deri kızarır"}, {"name": "ingrown_hair", "anim": true, "args": {}, "desc": "Deri kesiti büyüteç: kısa kesilmiş tüy uzar, geri kıvrılır, deriye batar, etrafı kızarıp kabarır"}. Her sahne farklı bir an; aynı sahneyi tekrar kullanma. Kanca sahnesinde canlı sahne varsa Avel orada görünmez (kapak, olum ve kural sahnelerinde görünür). cover.prop canlı sahne OLMAZ (nesne prop'u).
 - Avel hook, olum ve rule'da görünür (acts yaz: p1, p2, p6). facts'te prop varsa Avel görünmez; o yüzden facts'te act YAZMA.
 - plan.olum.chip ve plan.olum.bottom yaz. plan.rule (2–3 madde) ve plan.end (3 satır) yaz.
 [CHANGED] BÜYÜME KURALLARI (Instagram analizi, Aralık 2026; hedef 10B+ izlenme):
@@ -79,8 +80,19 @@ def draw_props(plan, T):
         if p.get("name") not in T.PROPS: todo.setdefault(p["name"], p.get("args") or {})
     src = open(os.path.join(eng, "extra_props.py"), encoding="utf-8").read()
     ex = "\n\n".join(src[src.index(f"def {n}("):].split("\n\n\ndef ")[0] for n in PROP_EXAMPLES if f"def {n}(" in src)
-    for name, args in list(todo.items())[:3]:
+    for name, args in list(todo.items())[:5]:   # [CHANGED] canlı sahneler: kanca + 4 bilgi sahnesine kadar
         desc = (specs.get(name) or {}).get("desc", "")
+        anim = bool((specs.get(name) or {}).get("anim"))
+        if anim: args = {k: v for k, v in args.items() if k != "t"}
+        ANIM_RULE = """
+BU BİR CANLI SAHNE (animasyon): fonksiyon imzası def NAME(t=1.0, ...) — t 0→1 sahnenin başından sonuna ilerleme. Her t için bir kare döndür.
+- HER KARE AYNI BOYUTTA tuval (2x: 1800x1200 önerilir, en-boy 3:2). Arka plan şeffaf DEĞİL: sahnenin kendi sade arka planı olsun (ör. banyo duvarı, deri kesiti zemini), köşeleri yuvarlatılmış (yarıçap 60) OL konturlu bir pencere içinde.
+- Anlatılan olay t ile ADIM ADIM olur: başta durum, ortada değişim, sonda sonuç (ör. t 0–0.4 jilet ters yönde kayar, 0.4–0.7 tüy kısa kesilir, 0.7–1 tüy kıvrılıp deriye batar ve kızarıklık büyür). Hareket yumuşak: ara değerler için doğrusal/ease geçiş, t'ye göre konum/boy/renk/opaklık değiştir. Rastgele sayı kullanma (her çağrıda aynı t aynı kareyi versin).
+- İnsan gerekiyorsa sade çizgi film: yuvarlak kafa, nokta göz, basit ten rengi; yüz yakın planı ya da kesit büyüteci tercih et. Avel karakterini ÇİZME.
+- Yazı en fazla 2 kısa BÜYÜK HARF etiket (font 70–90) ya da hiç; sahne anlatsın.
+- Kontrolde 4 kare yan yana gelir (t=0, .33, .66, 1): olay soldan sağa net okunmalı.
+Örnek canlı sahne (auto_props/ingrown_hair.py):
+""".replace("NAME", name) + open(os.path.join(eng, "auto_props", "ingrown_hair.py"), encoding="utf-8").read() if anim else ""
         prompt = f"""Avel Gibi videosu için bir çizim (prop) yaz. Dosya: auto_props/{name}.py, içinde def {name}(...) fonksiyonu.
 Ne çizilecek: {desc or name}
 Videoda şu argümanlarla çağrılacak: {json.dumps(args, ensure_ascii=False)} — her argümanın varsayılanı olsun; farklı değerler (ör. mode) farklı çizer.
@@ -89,7 +101,7 @@ Kurallar:
 - 2x boyutta çiz, sonda `return down(im)`; RGBA, arka plan şeffaf. Kalın koyu kontur (width 12–16), düz canlı renkler, çizgi film stili. Fotoğraf/gerçekçi doku YOK.
 - Şema/kıyas ise: beyaz kart (fill (250,246,240), OL kontur 16, köşe 60), 2x tuval 1520x1240; içinde kısa BÜYÜK HARF Türkçe etiketler (font 64–96), en fazla 4 yazı. Nesne ise: 2x tuval en fazla 900x1800, tek nesne ortada.
 - Yazılar kartın dışına taşmasın, üst üste binmesin. Konu Türkçe sokak dili değil, etiket kısa ve net.
-- İlk satırda kısa Türkçe docstring (ne çizdiği).
+- İlk satırda kısa Türkçe docstring (ne çizdiği).{ANIM_RULE}
 Örnek prop'lar (stil bu olsun):
 {ex}
 
