@@ -8946,7 +8946,7 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
-   "updated": "2026-12-19T21:57:50",
+   "updated": "2026-12-19T22:11:26",
    "script": "Avel jileti sakalına ters yönde sürüyo, yüzü kıpkırmızı. [confident] Avel diyo ki: Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz.\n\n[annoyed] Olum mal mısın? Tıraş sivilce yapmıyo ama cildini yakıp tüyü içeri batırıyo.\n\nBak şimdi, [serious] tüy yönüne ters gidince jilet tüyü çok kısa keser. [dramatic] Tüy uzarken kıvrılıp deriye batabiliyo.\n\n[curious] Sivilce sandığın şey çoğu zaman batık tüy ya da tüy kökü iltihabı. [whispers] Kızarık, ağrılı kabarcık çıkıyo.\n\n[mischievously] Kirli ya da körelmiş jilet de işi kötüleştiriyo. [sighs] Ters çekince deri daha çok tahriş oluyo.\n\nKural basit: Tüy yönünde tıraş ol. Keskin jilet, ılık su, sonra nemlendirici.\n\n[confident] Ters tıraş olup yüzü kızaran avellere at gitsin. [chuckles]",
    "plan": {
     "hook": [
