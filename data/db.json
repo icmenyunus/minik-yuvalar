@@ -9162,12 +9162,12 @@
    "category": "Bukalemun",
    "topicId": "mkt-29",
    "notes": "Kanca: Cam terraryum, su kabı (damladan içer)\nOrtam: Bitkili file kafes\nYedek konu",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
    "hookType": "yanilgi",
-   "updated": "2026-12-19T05:06:36",
+   "updated": "2026-12-19T05:06:38",
    "script": "[curious] Herkes bukalemunun su kabından içtiğini sanıyor.\n[serious] Oysa o yapraktaki damlayı arar.\n[calm] Geri saralım.\n[gentle] Havayı sever. O yüzden cam yerine file kafes kur.\n[warm] Damla içer. O yüzden damlatan sulama sistemi as.\n[gentle] Böcekçildir. O yüzden cırcır böceği ve un kurdu ver.\n[warm] Tırmanır. O yüzden kalın dallar ve canlı bitki koy.\n[gentle] Güneşlenir. O yüzden ısıtıcı ve UVB lambası tak.\n[excited] İşte şimdi mutlu bir bukalemun!\n[worried] Ama yanına bir bukalemun daha koymuşsun.\n[serious] Yalnız yaşar, görünce strese girer.\n[calm] Geri saralım.\n[gentle] Her bukalemuna ayrı kafes kur.\n[warm] Şimdi her bukalemun kendi dalında huzurla uyuyor!\n[excited] Bunu evinde bukalemun olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
     "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBukalemun durgun suyu görmez, damlayı arar.\n❌ Cam teraryum ve su kabı\n✅ Bitkili file kafes, damlatan sulama, dallar, ısıtıcı ve UVB lambası\nKaydet, hayvanı olan arkadaşına gönder.\nSence bukalemunun en sevdiği dal hangisi? Yorumlara yaz 👇\nYarın: Crested gecko\n#minikyuvalar #bukalemun #evcilhayvan #teraryum #hayvanbakımı",
@@ -9190,7 +9190,8 @@
     "env": "Güneş ışıklı ev odası, pencere kenarı, ahşap raf üstünde kafesler."
    },
    "release": "v-mk-1219045253-73",
-   "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBukalemun durgun suyu görmez, damlayı arar.\n❌ Cam teraryum ve su kabı\n✅ Bitkili file kafes, damlatan sulama, dallar, ısıtıcı ve UVB lambası\nKaydet, hayvanı olan arkadaşına gönder.\nSence bukalemunun en sevdiği dal hangisi? Yorumlara yaz 👇\nYarın: Crested gecko\n#minikyuvalar #bukalemun #evcilhayvan #teraryum #hayvanbakımı"
+   "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBukalemun durgun suyu görmez, damlayı arar.\n❌ Cam teraryum ve su kabı\n✅ Bitkili file kafes, damlatan sulama, dallar, ısıtıcı ve UVB lambası\nKaydet, hayvanı olan arkadaşına gönder.\nSence bukalemunun en sevdiği dal hangisi? Yorumlara yaz 👇\nYarın: Crested gecko\n#minikyuvalar #bukalemun #evcilhayvan #teraryum #hayvanbakımı",
+   "issue": 27
   }
  ],
  "topics": [
