@@ -9363,7 +9363,7 @@
       "p": 6,
       "at": "kural",
       "do": "point_up",
-      "dur": 2.0,
+      "dur": 2,
       "face": "neutral",
       "prop": false
      },
@@ -13045,7 +13045,7 @@
    "avel": "17841472528259585"
   },
   "autoReply": {
-   "minik": true
+   "minik": false
   }
  },
  "stats": {
