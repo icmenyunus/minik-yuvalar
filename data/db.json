@@ -9212,7 +9212,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-20",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "hareket",
+   "updated": "2026-12-19T14:01:07"
   },
   {
    "id": "mk-1219140105-75",
