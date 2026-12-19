@@ -9200,6 +9200,32 @@
    "release": "v-mk-1219045253-73",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBukalemun durgun suyu görmez, damlayı arar.\n❌ Cam teraryum ve su kabı\n✅ Bitkili file kafes, damlatan sulama, dallar, ısıtıcı ve UVB lambası\nKaydet, hayvanı olan arkadaşına gönder.\nSence bukalemunun en sevdiği dal hangisi? Yorumlara yaz 👇\nYarın: Crested gecko\n#minikyuvalar #bukalemun #evcilhayvan #teraryum #hayvanbakımı",
    "issue": 27
+  },
+  {
+   "id": "av-1219140105-74",
+   "channel": "avel",
+   "no": 53,
+   "title": "Kırmızıda otomatik vitesi N'ye almak doğru mu?",
+   "category": "Araba",
+   "topicId": "avel-v12",
+   "notes": "Kime gönderilir: Her kırmızıda N'ye alan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-20",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1219140105-75",
+   "channel": "minik",
+   "no": 22,
+   "title": "Akrep",
+   "category": "Akrep",
+   "topicId": "mkt-mxu59g1q",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-20",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -11998,8 +12024,9 @@
    "title": "Kırmızıda otomatik vitesi N'ye almak doğru mu?",
    "category": "Araba",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Her kırmızıda N'ye alan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Her kırmızıda N'ye alan arkadaşına",
+   "videoId": "av-1219140105-74"
   },
   {
    "id": "avel-v13",
@@ -12771,8 +12798,9 @@
    "order": -1,
    "title": "Akrep",
    "category": "Akrep",
-   "status": "bekliyor",
-   "notes": ""
+   "status": "secildi",
+   "notes": "",
+   "videoId": "mk-1219140105-75"
   }
  ],
  "settings": {
