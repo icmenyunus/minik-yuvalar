@@ -9212,7 +9212,7 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
-   "updated": "2026-12-19T22:22:12",
+   "updated": "2026-12-19T22:24:49",
    "script": "[confident] Abi kırmızıda N'ye alıyom, vites dinlenir, benzin de az yakar. [mischievously] Her kırmızıda tık tık, N, D, N, D.\n\n[annoyed] Olum mal mısın? [sarcastic] Dinlenen bir şey yok, sen vites kutusunu yoruyosun.\n\nBak şimdi, [serious] kısa kırmızıda D'de frene basıp durman yeterli. Araba zaten yerinde duruyo, ekstra bir şey yapmana gerek yok.\n\n[curious] N'ye alıp tekrar D'ye aldıkça vites kutusundaki parçalar her seferinde yeniden devreye giriyo. Günde onlarca kırmızı düşün, uzun vadede aşınmayı artırabilir.\n\n[whispers] Yokuşta N'deyken ayağın frenden kayarsa araba serbest kalıp geri gidebilir. [dramatic] D'de bu risk çok daha az.\n\nKural basit: Kısa kırmızıda D'de frene bas. Çok uzun beklemede ne yapılacağını kullanım kılavuzuna bak. Yokuşta N'ye alma.\n\n[chuckles] Her kırmızıda N'ye alan diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -9252,7 +9252,11 @@
         "green",
         "check"
        ]
-      ]
+      ],
+      "prop": {
+       "name": "kirmizida_otomatik_vites_s1",
+       "args": {}
+      }
      },
      {
       "chips": [
@@ -9272,7 +9276,11 @@
         "HER KIRMIZIDA TEKRAR",
         "amber"
        ]
-      ]
+      ],
+      "prop": {
+       "name": "kirmizida_otomatik_vites_s2",
+       "args": {}
+      }
      },
      {
       "chips": [
@@ -9287,7 +9295,11 @@
         "red",
         "x"
        ]
-      ]
+      ],
+      "prop": {
+       "name": "kirmizida_otomatik_vites_s3",
+       "args": {}
+      }
      }
     ],
     "rule": [
@@ -9379,7 +9391,11 @@
       "prop": false
      }
     ],
-    "outfit": null
+    "outfit": null,
+    "hook_prop": {
+     "name": "kirmizida_otomatik_vites_kanca",
+     "args": {}
+    }
    },
    "post": {
     "ig_desc": "\"Abi kırmızıda N'ye alıyom, vites dinlenir\" 🚗\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik vitesli arabada kırmızıda N'ye almak çoğu zaman gereksiz. Kısa beklemelerde D'de frene basılı tutmak yeterli.\n\nSürekli N–D geçişi vites kutusundaki parçaların her seferinde yeniden devreye girmesine yol açıyo, uzun vadede aşınmayı artırabilir. Yokuşta N'deyken ayağın frenden kayarsa araba serbest kalır.\n\nUzun beklemelerde ne yapılacağını aracın kullanım kılavuzu söyler. Kırmızıda vitesi N'ye almak doğru mu diye merak ediyosan cevap: çoğu zaman gerek yok.\n\nHer kırmızıda N'ye alan o avele at gitsin. 👇\nSen de böyle mi yapıyodun? Yorumlara yaz 👇",
