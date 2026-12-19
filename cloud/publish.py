@@ -102,6 +102,12 @@ def watch(hours=5.2):
                     import stats
                     with GIT: stats.main()
                 except Exception: traceback.print_exc()
+            if 8 <= now.hour <= 23 and now.minute >= 5 and ("cm" + key) not in fired:   # [CHANGED] saatte bir yorum yanıtları
+                fired.add("cm" + key)
+                try:
+                    import comments
+                    with GIT: comments.run()
+                except Exception: traceback.print_exc()
             if now.hour in (2, 14) and now.minute < 30 and key not in fired:   # üretim zamanı
                 fired.add(key); print("üretim başlatılıyor", key)
                 C.sh("gh", "workflow", "run", "produce.yml", "--ref", "main", "-R", C.REPO, check=False)

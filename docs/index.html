@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;font-size:13px;background:#151412;border-radius:9px;pad
 <script>
 // Telefondan çalışan panel: veri bu reponun data/db.json dosyası; işlemler GitHub API ile (anahtar sadece bu cihazda saklanır)
 const REPO = 'icmenyunus/minik-yuvalar', API = 'https://api.github.com/repos/' + REPO;
-const BUILD = '2026-12-18b';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
+const BUILD = '2026-12-19a';   // [CHANGED] bump on every panel change: phones holding an old cached copy reload themselves
 fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = '([^']+)'/)  /* [FIX] sürüm kontrolü bozulmuştu */; if (m && m[1] !== BUILD) location.replace(location.pathname + '?v=' + m[1]);
 }).catch(() => {});
@@ -134,6 +134,14 @@ function dailyView(st) {
   return `<div style="overflow-x:auto;margin-top:10px"><table class="st"><tr><th>Gün</th><th>Takipçi farkı</th><th>Profil ziy.</th><th>Erişim</th><th>O gün çıkan</th></tr>
     ${rows.map(r => `<tr><td>${r.d.slice(8, 10)}.${r.d.slice(5, 7)}</td><td style="text-align:left">${bar(r.g)}</td><td>${n0(r.x.profile_views)}</td><td>${n0(r.x.reach)}</td><td style="text-align:left;white-space:normal">${esc((V[r.d] || []).join(' · '))}</td></tr>`).join('')}</table></div>`;
 }
+// [CHANGED] yorumlara otomatik yanıt: hayvan isteyen yorumlara "yayında / sırada / listeye eklendi" cevabı
+function commentsView(ch) {
+  if (ch !== 'minik') return '';
+  const on = ((DB.settings.autoReply || {})[ch]) !== false, c = DB.comments || {}, log = (c.log || []).filter(l => l.ch === ch).slice(-15).reverse();
+  return `<h2>Yorum yanıtları</h2><div class="card"><div class="row"><span class="grow mut">Hayvan isteyen yorumlara saatte bir otomatik cevap (08–24). Son kontrol: ${esc(c.checked || '–')}</span>
+    <button class="${on ? 'on' : 'red'}" onclick="toggleReply()">${on ? '▶ Açık' : '⏸ Kapalı'}</button></div>
+    ${log.length ? `<div style="overflow-x:auto;margin-top:8px"><table class="st"><tr><th>Ne zaman</th><th>Yorum</th><th>Cevabımız</th></tr>${log.map(l => `<tr><td>${esc(l.at.slice(5))}</td><td style="text-align:left;white-space:normal">${l.error ? '' : '@' + esc(l.user) + ': ' + esc(l.text)}</td><td style="text-align:left;white-space:normal;${l.error ? 'color:var(--bad)' : ''}">${esc(l.error || l.reply)}${l.new ? ' <b>(konu eklendi)</b>' : ''}</td></tr>`).join('')}</table></div>` : '<div class="mut" style="margin-top:6px">Henüz yanıt yok.</div>'}</div>`;
+}
 function statsView(ch) {
   const st = (DB.stats || {})[ch];
   const btn = `<button class="sm" onclick="busy(() => run('stats'))()">Şimdi güncelle</button>`;
@@ -165,7 +173,7 @@ function render() {
      <button class="sm" onclick="addSlot()">+ saat</button>${S.slots[ch].length > 1 ? '<button class="sm" onclick="delSlot()">– saat</button>' : ''}
      <button class="sm" onclick="run('produce', null, TAB)">Şimdi üret</button></div></div>
    <h2>Sıradaki</h2>${up.map(vcard).join('') || '<div class="mut">Planlı video yok. Otomatik üretim boş saatleri doldurur.</div>'}
-   <h2>İstatistik</h2>${statsView(ch)}
+   <h2>İstatistik</h2>${statsView(ch)}${commentsView(ch)}
    <h2>Konu listesi (${tops.length})</h2>
    <div class="card"><div class="row"><input class="grow" id="newt" placeholder="${ch === 'minik' ? 'Hayvan (ör. Axolotl)' : 'Konu (ör. Jöle saç döker mi?)'}"><button class="pri" onclick="addTopic()">Ekle</button></div></div>
    ${(() => { const fs = freeSlots(ch, tops.length); return tops.map((t, i) => `<div class="card row"><input class="pos" type="number" min="1" max="${tops.length}" value="${i + 1}" title="Sıra numarasını yaz, Enter" onchange="moveTo('${t.id}', this.value)"><span class="grow">${esc(t.title)}<br><span class="mut">${S.paused[ch] ? 'otomatik üretim durdu' : (fs[i] ? '≈ ' + fmt(fs[i]) : '')}</span></span>
@@ -221,6 +229,7 @@ const stop = busy(async function (id) {
   const v = V(id); await edit(db => { db.videos.find(x => x.id === id).status = 'durdu'; }, 'durdur ' + id);
   if (v.issue) gh('/issues/' + v.issue, {method: 'PATCH', body: JSON.stringify({state: 'closed'})}).catch(() => {});
 });
+const toggleReply = () => edit(db => { db.settings.autoReply = db.settings.autoReply || {}; db.settings.autoReply[TAB] = db.settings.autoReply[TAB] === false; }, 'yorum yanıtı ' + TAB);   // [CHANGED]
 const togglePause = () => edit(db => { db.settings.paused[TAB] = !db.settings.paused[TAB]; }, 'otomatik ' + TAB);
 const setSlot = (i, val) => edit(db => { db.settings.slots[TAB][i] = val; db.settings.slots[TAB].sort(); }, 'saatler ' + TAB);
 const addSlot = () => edit(db => { db.settings.slots[TAB].push('21:00'); db.settings.slots[TAB].sort(); }, 'saat ekle ' + TAB);
