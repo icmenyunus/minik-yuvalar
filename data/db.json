@@ -8664,12 +8664,12 @@
    "category": "Telefon",
    "topicId": "avel-v10",
    "notes": "Kime gönderilir: Şarj aletini hiç çıkarmayan ev arkadaşına",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-19",
    "time": "18:15",
    "hookType": "yasak",
-   "updated": "2026-12-18T14:04:38",
+   "updated": "2026-12-19T18:15:15",
    "script": "[confident] Şarj aletini asla prizde bırakma.\n[sarcastic] Avel telefonu çekiyo, aleti duvarda unutuyo. Avel diyo ki: \"Boşta bile elektrik yakıyo, ev yanar.\"\n\n[annoyed] Olum mal mısın? [serious] Telefonsuz duran sağlam bir şarj aleti evi yakmaz, faturanı da şişirmez.\n\nBak şimdi, [curious] kaliteli alet boştayken çok az güç çeker. Fark etmezsin bile.\n\n[confident] Telefon dolunca şarjı kendi keser. [whispers] Ama gece boyu prizde kalınca ufak ufak tekrar takviye yapabilir, sıcak da pili yorar.\n\n[mysterious] Asıl risk ucuz, kaynağı belirsiz alet ve yıpranmış kablo. [dramatic] Yorgan ya da yastık altındaki şarj da ısıyı hapseder.\n\nKural basit: Sağlam, markalı alet kullan. Kablo soyulduysa at. Şarjı yorgana gömme.\n\n[chuckles] Şarj aletini hiç çıkarmayan avellere at gitsin.",
    "plan": {
     "hook": [
@@ -8885,7 +8885,11 @@
    },
    "release": "v-av-1218140104-70",
    "caption": "\"Şarj aletini prizde bırakırsan elektrik yakar\" 🔌\nHer gün şarj aletini çıkarmayan ev arkadaşına gönder 👇\n\nŞarj aleti prizde takılı kalınca elektrik yakar mı? Kaliteli, sağlam bir alet telefon çıkınca çok az güç çeker, tek başına bir şey olmaz.\n\nAsıl risk ucuz, kaynağı belirsiz aletler, yıpranmış kablolar ve yorgan ya da yastık altında şarj. Isı hapsolunca sorun çıkabilir.\n\nSen de aleti hep prizde mi bırakıyodun? Yorumlara yaz 👇\n\n#avel #şarjaleti #telefonşarjı #şarjaletiprizdebırakmak #pilömrü",
-   "issue": 24
+   "issue": 24,
+   "igId": "18121761062019554",
+   "igUrl": "https://www.instagram.com/reel/DhImzkEtGek/",
+   "postedAt": "2026-12-19 18:15",
+   "error": ""
   },
   {
    "id": "mk-1218140104-71",
