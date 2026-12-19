@@ -9211,81 +9211,78 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
-   "updated": "2026-12-19T21:50:55",
-   "script": "",
+   "updated": "2026-12-19T21:51:41",
+   "script": "[confident] Abi kırmızıda N'ye alıyom, vites dinlenir, benzin de az yakar. [mischievously] Her kırmızıda tık tık, N, D, N, D.\n\n[annoyed] Olum mal mısın? [sarcastic] Dinlenen bir şey yok, sen vites kutusunu yoruyosun.\n\nBak şimdi, [serious] kısa kırmızıda D'de frene basıp durman yeterli. Araba zaten yerinde duruyo, ekstra bir şey yapmana gerek yok.\n\n[curious] N'ye alıp tekrar D'ye aldıkça vites kutusundaki parçalar her seferinde yeniden devreye giriyo. Günde onlarca kırmızı düşün, uzun vadede aşınmayı artırabilir.\n\n[whispers] Yokuşta N'deyken ayağın frenden kayarsa araba serbest kalıp geri gidebilir. [dramatic] D'de bu risk çok daha az.\n\nKural basit: Kısa kırmızıda D'de frene bas. Çok uzun beklemede ne yapılacağını kullanım kılavuzuna bak. Yokuşta N'ye alma.\n\n[chuckles] Her kırmızıda N'ye alan diğer avellere at gitsin.",
    "plan": {
     "hook": [
-     "HER KIRMIZIDA",
-     "N'YE ALMAK DOĞRU MU?!"
+     "ABİ KIRMIZIDA N'YE",
+     "ALIYOM, DİNLENİR!"
     ],
     "hook_face": "smug",
     "hook_chip": [
-     "vitesi",
-     "KIRMIZIDA N'YE ALIYO"
+     "kırmızıda",
+     "KIRMIZIDA N"
     ],
     "olum": {
      "chip": [
-      "BENZİN KAZANCI ÇOK AZ",
+      "dinlenen",
+      "DİNLENEN BİR ŞEY YOK",
       "red",
       "x"
      ],
      "bottom": [
-      "kazandığın",
-      "GÖZE GÖRÜNMEZ",
+      "vites",
+      "VİTES KUTUSUNU YORUYOSUN",
       "amber"
      ]
     },
     "facts": [
      {
-      "label": "D'DE BEKLEMEK",
       "chips": [
        [
-        "fren",
-        "D'DE FREN BASILI",
+        "frene",
+        "D'DE FREN YETERLİ",
         "green",
         "check"
        ],
        [
-        "normal",
-        "NORMAL KULLANIM",
+        "araba",
+        "ARABA ZATEN DURUYO",
         "green",
         "check"
        ]
       ]
      },
      {
-      "label": "N'YE ALMANIN BEDELİ",
       "chips": [
        [
-        "mekanizmasına",
-        "HER SEFERİNDE EKSTRA İŞ",
+        "n'ye",
+        "N → D → N → D",
         "amber"
        ],
        [
-        "arkadan",
-        "N'DE KAÇAMAZSIN",
+        "parçalar",
+        "PARÇALAR YENİDEN DEVREDE",
         "red",
         "x"
+       ],
+       [
+        "günde",
+        "HER KIRMIZIDA TEKRAR",
+        "amber"
        ]
       ]
      },
      {
-      "label": "YEŞİL YANINCA",
-      "prop": {
-       "name": "traffic_light",
-       "args": {
-        "state": "green"
-       }
-      },
       "chips": [
        [
-        "yeşil",
-        "D'YE GEÇMEYİ UNUTMA",
+        "yokuşta",
+        "YOKUŞTA N'DE",
         "amber"
        ],
        [
-        "korna",
-        "ARKADA KORNA",
+        "serbest",
+        "ARABA SERBEST KALIR",
         "red",
         "x"
        ]
@@ -9298,23 +9295,23 @@
       "1) KISA KIRMIZI: D + FREN"
      ],
      [
-      "uzun",
+      "kılavuza",
       "2) UZUN BEKLEME: KILAVUZ"
      ],
      [
-      "giderken",
-      "3) GİDERKEN ASLA N YOK"
+      "yokuşta",
+      "3) YOKUŞTA N YOK"
      ]
     ],
     "end": [
-     "N'YE ALAN",
+     "HER KIRMIZIDA N'YE ALAN",
      "AVELLERE",
      "AT GİTSİN"
     ],
     "cover": {
      "theme": "red",
-     "l1": "KIRMIZIDA VİTESİ",
-     "l2": "N'YE ALIYO MUSUN?",
+     "l1": "ABİ KIRMIZIDA",
+     "l2": "N'YE ALIYOM!",
      "face": "shock",
      "tag": "SEN DE YAPIYOSUN",
      "top": "HERKES BÖYLE YAPIYO",
@@ -9326,26 +9323,18 @@
     "acts": [
      {
       "p": 1,
-      "at": "sabah",
-      "do": "stretch",
-      "dur": 1.6,
-      "face": "happy",
-      "prop": false
-     },
-     {
-      "p": 1,
-      "at": "vitesi",
-      "do": "show",
-      "dur": 1.8,
+      "at": "abi",
+      "do": "explain",
+      "dur": 2.0,
       "face": "smug",
       "prop": true
      },
      {
       "p": 1,
-      "at": "diyo",
-      "do": "explain",
-      "dur": 2.5,
-      "face": "smug",
+      "at": "her",
+      "do": "hips",
+      "dur": 2.0,
+      "face": "wink",
       "prop": false
      },
      {
@@ -9360,15 +9349,23 @@
       "p": 6,
       "at": "kural",
       "do": "point_up",
-      "dur": 2,
+      "dur": 2.0,
       "face": "neutral",
       "prop": false
      },
      {
       "p": 6,
-      "at": "giderken",
+      "at": "uzun",
+      "do": "explain",
+      "dur": 2.0,
+      "face": "thinking",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "yokuşta",
       "do": "no_no",
-      "dur": 1.6,
+      "dur": 2.0,
       "face": "nope",
       "prop": false
      },
@@ -9380,17 +9377,18 @@
       "face": "smug",
       "prop": false
      }
-    ]
+    ],
+    "outfit": null
    },
    "post": {
-    "ig_desc": "\"Kırmızıda vitesi N'ye almak benzin kazandırır\" 🚦\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik arabada kırmızıda vitesi N'ye almak gözle görülür bir tasarruf sağlamıyo. Normal bekleme için fren basılıyken D'de kalmak yeterli.\n\nSürekli N–D arası gidip gelmek vites mekanizmasına gereksiz iş yaptırıyo. Yeşil yanınca D'ye geçmeyi unutursan da arkandakiler korna çalıyo. Hareket halindeyken asla N'ye alma. Uzun beklemelerde aracının kullanım kılavuzuna bak.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇",
-    "ig_tags": "#avel #otomatikvites #araba #sürüşipuçları #arabakullanımı",
-    "yt_title": "Kırmızıda otomatik vitesi N'ye almak doğru mu? 🚦 #shorts",
-    "yt_desc": "Otomatik şanzımanlı arabada kırmızı ışıkta vitesi N'ye almak gerçekten benzin kazandırıyo mu? Kısa beklemelerde fren basılıyken D'de kalmak normal kullanımdır; sürekli N–D değiştirmek vites mekanizmasına gereksiz iş yaptırır. Uzun beklemelerde aracının kullanım kılavuzuna bakmak en doğrusu.\n\nHareket halindeyken vitesi N'ye almak ise doğru değil. Takip et, her kırmızıda N'ye alan arkadaşına gönder.\n#avel #otomatikvites #araba #shorts",
-    "yt_tags": "otomatik vites,kırmızıda N,vites N'ye almak,otomatik şanzıman,kırmızı ışık,araba kullanma,sürüş ipuçları,yakıt tasarrufu,araba bilgileri,shorts",
-    "yt_hashtags": "#avel #shorts #otomatikvites #araba #sürüş #şanzıman #kırmızıışık",
-    "tt_desc": "Kırmızıda otomatik vitesi N'ye almak doğru mu? Çoğu zaman gerek yok: fren basılıyken D'de beklemek normal kullanım.",
-    "tt_tags": "#otomatikvites #araba #sürüşipuçları #şanzıman #avel"
+    "ig_desc": "\"Abi kırmızıda N'ye alıyom, vites dinlenir\" 🚗\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik vitesli arabada kırmızıda N'ye almak çoğu zaman gereksiz. Kısa beklemelerde D'de frene basılı tutmak yeterli.\n\nSürekli N–D geçişi vites kutusundaki parçaların her seferinde yeniden devreye girmesine yol açıyo, uzun vadede aşınmayı artırabilir. Yokuşta N'deyken ayağın frenden kayarsa araba serbest kalır.\n\nUzun beklemelerde ne yapılacağını aracın kullanım kılavuzu söyler. Kırmızıda vitesi N'ye almak doğru mu diye merak ediyosan cevap: çoğu zaman gerek yok.\n\nHer kırmızıda N'ye alan o avele at gitsin. 👇\nSen de böyle mi yapıyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #otomatikvites #araba #sürücü #arababakımı",
+    "yt_title": "Kırmızıda otomatik vitesi N'ye almak doğru mu? 🚗 #shorts",
+    "yt_desc": "Otomatik vitesli araçlarda kırmızı ışıkta vitesi N'ye almak yaygın bir alışkanlık. Kısa duruşlarda D'de frene basılı tutmak genelde yeterli; sık N–D geçişi vites kutusunda aşınmayı artırabilir, yokuşta N risklidir.\n\nUzun beklemelerde en doğru bilgi aracın kullanım kılavuzundadır. Takip et, her kırmızıda N'ye alan arkadaşına gönder.\n\n#avel #otomatikvites #araba #shorts",
+    "yt_tags": "kırmızıda N'ye almak, otomatik vites, vites kutusu, şanzıman aşınması, kırmızı ışık, araba bakımı, sürüş ipuçları, otomatik vites kullanımı, shorts",
+    "yt_hashtags": "#avel #shorts #otomatikvites #araba #şanzıman #sürüş #arabaipuçları",
+    "tt_desc": "Kırmızıda otomatik vitesi N'ye almak doğru mu? Kısa duruşlarda D'de frene basmak yeterli, sık N–D geçişi vites kutusunu yorabilir.",
+    "tt_tags": "#otomatikvites #araba #şanzıman #kırmızıışık #sürüş"
    },
    "release": "v-av-1219140105-74",
    "caption": "\"Kırmızıda vitesi N'ye almak benzin kazandırır\" 🚦\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik arabada kırmızıda vitesi N'ye almak gözle görülür bir tasarruf sağlamıyo. Normal bekleme için fren basılıyken D'de kalmak yeterli.\n\nSürekli N–D arası gidip gelmek vites mekanizmasına gereksiz iş yaptırıyo. Yeşil yanınca D'ye geçmeyi unutursan da arkandakiler korna çalıyo. Hareket halindeyken asla N'ye alma. Uzun beklemelerde aracının kullanım kılavuzuna bak.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #otomatikvites #araba #sürüşipuçları #arabakullanımı",
