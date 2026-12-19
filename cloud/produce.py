@@ -47,7 +47,7 @@ CLOUD_RULES = """
 - Listede uygun prop YOKSA uydurma isimle yazma; bunun yerine plan.new_props'a çizilmesini iste:
   plan.new_props = [{"name": "konu_adi_snake", "args": {"mode": "..."} , "desc": "TÜRKÇE: ne çizilecek, hangi yazılar (BÜYÜK HARF, kısa) kutunun içinde, iki taraflı karşılaştırma mı, tek nesne mi"}]
   ve o prop'u facts/hook_prop/cover içinde bu isimle kullan. Çizimler bir sonraki adımda otomatik yapılır. En fazla 5 yeni prop; nesne prop'u (ör. fırça, kemer, mont) ya da beyaz kutulu şema kartı (ör. diş kesiti, damar, kıyas) olabilir.
-- [CHANGED] CANLI SAHNE (öncelikli): hook_prop ve her facts[i].prop mümkünse o paragrafta ANLATILANI CANLANDIRAN 2D sahne olsun (izleyici Avel'i değil olayı görmek istiyo). new_props'ta "anim": true ve desc'te sahnenin başı→ortası→sonu: ör. {"name": "shave_against_grain", "anim": true, "args": {}, "desc": "Banyo aynası, yakın plan yanak: jilet tüy yönüne TERS kayar, deri kızarır"}, {"name": "ingrown_hair", "anim": true, "args": {}, "desc": "Deri kesiti büyüteç: kısa kesilmiş tüy uzar, geri kıvrılır, deriye batar, etrafı kızarıp kabarır"}. Her sahne farklı bir an; aynı sahneyi tekrar kullanma. Kanca sahnesinde canlı sahne varsa Avel orada görünmez (kapak, olum ve kural sahnelerinde görünür). cover.prop canlı sahne OLMAZ (nesne prop'u).
+- [CHANGED] CANLI SAHNE (ZORUNLU): hook_prop ve HER facts[i].prop o paragrafta ANLATILANI CANLANDIRAN 2D sahne olsun (izleyici Avel'i değil olayı görmek istiyo). new_props'ta "anim": true ve desc'te sahnenin başı→ortası→sonu: ör. {"name": "shave_against_grain", "anim": true, "args": {}, "desc": "Banyo aynası, yakın plan yanak: jilet tüy yönüne TERS kayar, deri kızarır"}, {"name": "ingrown_hair", "anim": true, "args": {}, "desc": "Deri kesiti büyüteç: kısa kesilmiş tüy uzar, geri kıvrılır, deriye batar, etrafı kızarıp kabarır"}. Her sahne farklı bir an; aynı sahneyi tekrar kullanma. Kanca sahnesinde canlı sahne varsa Avel orada görünmez (kapak, olum ve kural sahnelerinde görünür). cover.prop canlı sahne OLMAZ (nesne prop'u).
 - Avel hook, olum ve rule'da görünür (acts yaz: p1, p2, p6). facts'te prop varsa Avel görünmez; o yüzden facts'te act YAZMA.
 - plan.olum.chip ve plan.olum.bottom yaz. plan.rule (2–3 madde) ve plan.end (3 satır) yaz.
 [CHANGED] BÜYÜME KURALLARI (Instagram analizi, Aralık 2026; hedef 10B+ izlenme):
@@ -124,12 +124,37 @@ Yazınca kontrol et: `python3 check_prop.py {name} '{json.dumps(args, ensure_asc
         C.sh("git", "pull", "-q", "--rebase", check=False); C.sh("git", "push", "-q", check=False)
     except Exception as e: print("prop commit:", e)
 
+def ensure_scenes(v, T):
+    """[CHANGED] ZORUNLU canlı sahne: kanca ve her bilgi paragrafı kendi 2D animasyonunu alır.
+    Yazar istemediyse paragraf metninden sahne siparişi eklenir; draw_props (Claude Code) çizer."""
+    plan = v["plan"]; base = re.sub(r"[^a-z0-9_]", "", C.slug(v["title"]).lower().replace("-", "_"))[:24].strip("_") or "avel"
+    paras = [re.sub(r"\[[^\]]*\]", "", x).strip() for x in re.split(r"\n\s*\n", v["script"].strip())]
+    specs = plan.setdefault("new_props", [])
+    def order(name, text, kanca=False):
+        if not any(x.get("name") == name for x in specs):
+            specs.append({"name": name, "anim": True, "args": {}, "desc": ("Bu cümlelerde anlatılan YANLIŞIN YAPILDIĞI ANI canlandır (kişi yanlışı yaparken, sonucu başlar): " if kanca
+                          else "Bu paragrafta anlatılanı adım adım canlandır (nesneler/insan/kesit, olay t ile ilerler): ") + text})
+    if not T.is_anim(plan.get("hook_prop")) and paras:
+        plan["hook_prop"] = {"name": f"{base}_kanca", "args": {}}; order(f"{base}_kanca", paras[0], True)
+    rule = next((i for i in range(2, len(paras) - 1) if paras[i].lower().startswith("kural")), None)
+    fps = [i for i in range(2, len(paras) - 1) if i != rule]
+    facts = plan.setdefault("facts", [])
+    while len(facts) < len(fps): facts.append({"chips": []})
+    for n, i in enumerate(fps):
+        if not T.is_anim(facts[n].get("prop")):
+            nm = (facts[n].get("prop") or {}).get("name")
+            if nm and any(x.get("name") == nm and x.get("anim") for x in specs): continue   # yazar istedi, birazdan çizilecek
+            facts[n]["prop"] = {"name": f"{base}_s{n + 1}", "args": {}}; order(f"{base}_s{n + 1}", paras[i])
+
+
 def build_avel(v, d):
     import writer, template as T
     if CLOUD_RULES not in writer.AVEL_RULES: writer.AVEL_RULES += CLOUD_RULES
     if not v.get("script") or not v.get("plan") or v["plan"].get("style") in ("cine", "flow") or v["plan"].get("clips") or v["plan"].get("sets"):   # [CHANGED] eski akış planları da yeniden yazılır
         res = writer.write(v["title"], v.get("category", ""), "", {"webSearch": True, "claudeModel": "", "anthropicKey": ""}, AI.claude_http, _AnyProps(T.PROPS), notes=v.get("notes", ""))
-        v.update(res); draw_props(v["plan"], T)   # [CHANGED] eksik çizimler
+        v.update(res)
+    if not T.is_anim(v["plan"].get("hook_prop")) or any(not T.is_anim(f.get("prop")) for f in v["plan"].get("facts", [])) or v["plan"].get("new_props"):
+        ensure_scenes(v, T); draw_props(v["plan"], T)   # [CHANGED] canlı sahneler zorunlu (eski planlar da yeniden üretimde alır)
         C.update(v["id"], script=v["script"], plan=v["plan"], post=v.get("post"))
     # [FIX] "olum" beat: Avel centred and fully in frame (engine default dolly-zoom on Avel), not a camera aimed at some prop
     om = (v["plan"].get("sets") or {}).get("olum")
