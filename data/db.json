@@ -8926,12 +8926,12 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v11",
    "notes": "Kime gönderilir: Ters tıraş olan arkadaşına",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
    "hookType": "ters",
-   "updated": "2026-12-19T04:56:21",
+   "updated": "2026-12-19T04:56:23",
    "script": "[dramatic] Ters tıraştan sonra çıkan o şey aslında sivilce bile değil. [confident] Avel jileti tüyün tersine sürüyo ve diyo ki: \"Daha dibinden olsun, ama yüzüme niye sivilce çıkıyo?\"…\n\n[annoyed] Olum mal mısın? [serious] Jilet sivilce yapmaz, tüyü cildin içine döndürüp batık tüy yapar.\n\nBak şimdi, [curious] tüyü tersine kesince ucu çok kısa kalıyo. Cilde dönüp batan tüy kırmızı bir kabarıklık yapıyo.\n\n[sarcastic] Üstüne ters sürtünce cilt tahriş olup kızarıyo. Gerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo.\n\n[whispers] Kıvırcık tüylülerde daha sık görülüyo. [mysterious] Hep aynı yerden çıkan \"sivilce\", çoğu zaman batık tüydür.\n\nKural basit: Tüyün yönünde tıraş ol. Keskin jilet kullan, ıslak cilde sür. Sonra nemlendir.\n\n[excited] Ters tıraş olan diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -9151,7 +9151,8 @@
     "tt_tags": "#tıraş #batıktüy #sivilce #erkekbakım"
    },
    "release": "v-av-1219045253-72",
-   "caption": "\"Ters tıraş sivilce yapıyo\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraşın ardından yüzde çıkan kırmızı kabarıklıkların çoğu sivilce değil, batık tüy. Tüy tersine kesilince ucu kısa kalıp cilde dönebiliyo, cilt de tahriş oluyo.\n\nGerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olup sonra nemlendirmek işe yarar. Sorun sürerse bir dermatoloğa sor.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #sivilce #batıktüy #erkekbakım"
+   "caption": "\"Ters tıraş sivilce yapıyo\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraşın ardından yüzde çıkan kırmızı kabarıklıkların çoğu sivilce değil, batık tüy. Tüy tersine kesilince ucu kısa kalıp cilde dönebiliyo, cilt de tahriş oluyo.\n\nGerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olup sonra nemlendirmek işe yarar. Sorun sürerse bir dermatoloğa sor.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #sivilce #batıktüy #erkekbakım",
+   "issue": 26
   },
   {
    "id": "mk-1219045253-73",
