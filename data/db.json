@@ -9410,7 +9410,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-20",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "sir",
+   "updated": "2026-12-19T14:03:57"
   }
  ],
  "topics": [
