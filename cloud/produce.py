@@ -121,7 +121,8 @@ Yazınca kontrol et: `python3 check_prop.py {name} '{json.dumps(args, ensure_asc
     try:                                                     # çizilenler kalıcı: sonraki videolar da kullanır
         C.sh("git", "add", os.path.join(eng, "auto_props"))
         C.sh("git", "-c", "user.name=minik-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", "yeni prop'lar", check=False)
-        C.sh("git", "pull", "-q", "--rebase", check=False); C.sh("git", "push", "-q", check=False)
+        if C.sh("git", "pull", "-q", "--rebase", check=False).returncode: C.sh("git", "rebase", "--abort", check=False)   # [FIX] yarım rebase bırakma
+        C.sh("git", "push", "-q", check=False)
     except Exception as e: print("prop commit:", e)
 
 def ensure_scenes(v, T):

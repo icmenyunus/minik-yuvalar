@@ -38,4 +38,6 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-        run: python cloud/produce.py ${{ inputs.video }} ${{ inputs.kanal && inputs.kanal != 'ikisi' && format('--kanal={0}', inputs.kanal) || '' }}
+        run: |   # [FIX] git kimliği: rebase (ör. yeni prop commit'i) kimlik olmadan duruyo, iş yarıda kalıyodu
+          git config user.name minik-bot; git config user.email bot@users.noreply.github.com
+          python cloud/produce.py ${{ inputs.video }} ${{ inputs.kanal && inputs.kanal != 'ikisi' && format('--kanal={0}', inputs.kanal) || '' }}
