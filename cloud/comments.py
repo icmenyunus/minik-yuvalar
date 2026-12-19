@@ -113,12 +113,12 @@ def answer(db, ch, key, cid, user, media_title):
     for i, t in enumerate(queue):
         if matches(key, t.get("category") or t["title"]):
             BUMP.append(t["id"])
-            days = max(1, math.ceil((planned + i + 1) / per_day))
-            return pick(cid, [f"{clean_title(t['title'])} sırada 🐾 Yaklaşık {days} gün içinde geliyor, kaçırmamak için takipte kal!",
-                              f"Listemizde var! {clean_title(t['title'])} yaklaşık {days} gün sonra geliyor 🐾 Takipte kal!"]), None
+            # [CHANGED] gün sayısı verme
+            return pick(cid, [f"{clean_title(t['title'])} sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+                              f"Listemizde var! {clean_title(t['title'])} çok yakında geliyor 🙏🏻 Takipte kal!"]), None
     top = max([t.get("order", 0) for t in db["topics"] if t["channel"] == ch] or [0])
     new = {"id": f"mkt-r{cid[-8:]}", "channel": ch, "order": top + 1, "title": name, "category": name, "status": "bekliyor",
-           "notes": f"İzleyici isteği: @{user}", "requests": 1}
+           "notes": "İzleyici isteği", "requests": 1}   # [CHANGED] kullanıcı adı yazılmaz
     return pick(cid, [f"Harika fikir! {name} listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
                       f"Not aldık! {name} videosu listede 🐾 Takipte kal, gelince görürsün!"]), new
 
