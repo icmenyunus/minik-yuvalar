@@ -137,8 +137,10 @@ def run(dry=False):
         done = set((db.get("comments") or {}).get("done", []))
         titles = {v.get("igId"): (v.get("category") or v.get("title")) for v in db["videos"] if v.get("igId")}
         limit = C.now() - datetime.timedelta(days=DAYS); sent = 0
-        for m in G(f"{uid}/media", fields="id,timestamp", limit=MEDIA).get("data", []):
-            for c in G(f"{m['id']}/comments", fields="id,text,username,timestamp,replies{username}", limit=50).get("data", []):
+        for m in G(f"{uid}/media", fields="id,timestamp,comments_count", limit=MEDIA).get("data", []):
+            cs = G(f"{m['id']}/comments", fields="id,text,username,timestamp,replies{username}", limit=50).get("data", [])
+            print(f"{ch} {m['id']} yorum sayısı {m.get('comments_count')} / API'den gelen {len(cs)}")   # [CHANGED] tanı
+            for c in cs:
                 if sent >= MAX: break
                 cid = c["id"]
                 if cid in done or c.get("username") == me: continue
