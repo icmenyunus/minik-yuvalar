@@ -12743,7 +12743,8 @@
    "title": "Akhatina salyangozu",
    "category": "Akhatina salyangozu",
    "status": "bekliyor",
-   "notes": "Kanca: Kuru kavanoz, kabuğu çatlıyor\nOrtam: Çocuk odası\nPlanlı: 25 Ara akşam"
+   "notes": "Kanca: Kuru kavanoz, kabuğu çatlıyor\nOrtam: Çocuk odası\nPlanlı: 25 Ara akşam",
+   "requests": 2
   },
   {
    "id": "mkt-20",
@@ -12916,7 +12917,8 @@
    "title": "Oscar balığı",
    "category": "Oscar balığı",
    "status": "bekliyor",
-   "notes": "yorumlarda istendi"
+   "notes": "yorumlarda istendi",
+   "requests": 2
   },
   {
    "id": "mkt-Crested_gecko-1797491807",
@@ -13009,6 +13011,36 @@
    "status": "secildi",
    "notes": "",
    "videoId": "mk-1219140105-75"
+  },
+  {
+   "id": "mkt-r45573832",
+   "channel": "minik",
+   "order": 39,
+   "title": "İguana",
+   "category": "İguana",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r98829500",
+   "channel": "minik",
+   "order": 40,
+   "title": "Kertenkele",
+   "category": "Kertenkele",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r17720649",
+   "channel": "minik",
+   "order": 41,
+   "title": "Lepistes",
+   "category": "Lepistes",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 2
   }
  ],
  "settings": {
@@ -14282,8 +14314,121 @@
   }
  },
  "comments": {
-  "done": [],
-  "log": [],
-  "checked": "2026-12-19 22:17"
+  "done": [
+   "17920477533554390",
+   "17975186894961079",
+   "17984401736923076",
+   "17988897260897261",
+   "17996997219073708",
+   "18003502598829500",
+   "18028652384945019",
+   "18031606181923775",
+   "18071305682739786",
+   "18080441366758299",
+   "18086843960347813",
+   "18086938217720649",
+   "18116471618223679",
+   "18119695741852778",
+   "18120053288136896",
+   "18123615356002857",
+   "18125341888978387",
+   "18129628072711355",
+   "18129690913934595",
+   "18133191509490065",
+   "18133289048511119",
+   "18143243185658096",
+   "18152839345573832",
+   "18156981217530196",
+   "18161053372524150",
+   "18199859173403272",
+   "18223833418357268",
+   "18366950797221880",
+   "18456895414192277",
+   "18474150139137070",
+   "18523097563101106"
+  ],
+  "log": [
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "h4zx_124",
+    "text": "İguana olsun",
+    "reply": "Harika fikir! İguana listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
+    "new": true
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "efe_ctnkrn",
+    "text": "Yılan bıle yaptın bı Oscar balığı yapmadın",
+    "reply": "Oscar balığı sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "poyrazzzz_2",
+    "text": "Kertenkele olsun ❤️",
+    "reply": "Harika fikir! Kertenkele listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
+    "new": true
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "hamza.yakupp",
+    "text": "Lepistesleri çekebilir misin",
+    "reply": "Not aldık! Lepistes videosu listede 🐾 Takipte kal, gelince görürsün!",
+    "new": true
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "ayselinaerzengin",
+    "text": "Kaplumbağaa",
+    "reply": "Kaplumbağa videomuz zaten yayında 🐾 7 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "ali_kartvl",
+    "text": "Güvercin",
+    "reply": "Güvercin için video hazırladık bile 🐾 9 gün önce paylaştık, profilimize göz at!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "khavelfan_",
+    "text": "Abi salyangoz",
+    "reply": "Akhatina salyangozu sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "volkanfurkan56_1",
+    "text": "Lepistes balığı",
+    "reply": "Lepistes sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "otakuciux",
+    "text": "Beta baligi yaparmisin abi",
+    "reply": "Beta balığı videomuz zaten yayında 🐾 2 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 22:19",
+    "ch": "minik",
+    "user": "emirbirecikligil_1103",
+    "text": "Beta balığı varmı",
+    "reply": "Beta balığı için video hazırladık bile 🐾 2 gün önce paylaştık, profilimize göz at!",
+    "new": false
+   }
+  ],
+  "checked": "2026-12-19 22:19"
  }
 }
