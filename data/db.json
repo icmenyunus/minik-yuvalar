@@ -9211,7 +9211,7 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
-   "updated": "2026-12-19T21:51:41",
+   "updated": "2026-12-19T21:53:59",
    "script": "[confident] Abi kırmızıda N'ye alıyom, vites dinlenir, benzin de az yakar. [mischievously] Her kırmızıda tık tık, N, D, N, D.\n\n[annoyed] Olum mal mısın? [sarcastic] Dinlenen bir şey yok, sen vites kutusunu yoruyosun.\n\nBak şimdi, [serious] kısa kırmızıda D'de frene basıp durman yeterli. Araba zaten yerinde duruyo, ekstra bir şey yapmana gerek yok.\n\n[curious] N'ye alıp tekrar D'ye aldıkça vites kutusundaki parçalar her seferinde yeniden devreye giriyo. Günde onlarca kırmızı düşün, uzun vadede aşınmayı artırabilir.\n\n[whispers] Yokuşta N'deyken ayağın frenden kayarsa araba serbest kalıp geri gidebilir. [dramatic] D'de bu risk çok daha az.\n\nKural basit: Kısa kırmızıda D'de frene bas. Çok uzun beklemede ne yapılacağını kullanım kılavuzuna bak. Yokuşta N'ye alma.\n\n[chuckles] Her kırmızıda N'ye alan diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -9391,7 +9391,7 @@
     "tt_tags": "#otomatikvites #araba #şanzıman #kırmızıışık #sürüş"
    },
    "release": "v-av-1219140105-74",
-   "caption": "\"Kırmızıda vitesi N'ye almak benzin kazandırır\" 🚦\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik arabada kırmızıda vitesi N'ye almak gözle görülür bir tasarruf sağlamıyo. Normal bekleme için fren basılıyken D'de kalmak yeterli.\n\nSürekli N–D arası gidip gelmek vites mekanizmasına gereksiz iş yaptırıyo. Yeşil yanınca D'ye geçmeyi unutursan da arkandakiler korna çalıyo. Hareket halindeyken asla N'ye alma. Uzun beklemelerde aracının kullanım kılavuzuna bak.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #otomatikvites #araba #sürüşipuçları #arabakullanımı",
+   "caption": "\"Abi kırmızıda N'ye alıyom, vites dinlenir\" 🚗\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik vitesli arabada kırmızıda N'ye almak çoğu zaman gereksiz. Kısa beklemelerde D'de frene basılı tutmak yeterli.\n\nSürekli N–D geçişi vites kutusundaki parçaların her seferinde yeniden devreye girmesine yol açıyo, uzun vadede aşınmayı artırabilir. Yokuşta N'deyken ayağın frenden kayarsa araba serbest kalır.\n\nUzun beklemelerde ne yapılacağını aracın kullanım kılavuzu söyler. Kırmızıda vitesi N'ye almak doğru mu diye merak ediyosan cevap: çoğu zaman gerek yok.\n\nHer kırmızıda N'ye alan o avele at gitsin. 👇\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #otomatikvites #araba #sürücü #arababakımı",
    "issue": 28,
    "hookType": "abi_direkt"
   },
