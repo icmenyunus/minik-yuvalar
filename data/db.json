@@ -8946,7 +8946,7 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
-   "updated": "2026-12-19T21:46:52",
+   "updated": "2026-12-19T21:46:53",
    "script": "",
    "plan": {
     "hook": [
@@ -9167,7 +9167,8 @@
    },
    "release": "v-av-1219045253-72",
    "caption": "\"Ters tıraş sivilce yapıyo\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraşın ardından yüzde çıkan kırmızı kabarıklıkların çoğu sivilce değil, batık tüy. Tüy tersine kesilince ucu kısa kalıp cilde dönebiliyo, cilt de tahriş oluyo.\n\nGerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olup sonra nemlendirmek işe yarar. Sorun sürerse bir dermatoloğa sor.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #sivilce #batıktüy #erkekbakım",
-   "issue": 26
+   "issue": 26,
+   "hookType": "abi_sahne"
   },
   {
    "id": "mk-1219045253-73",
