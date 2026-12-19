@@ -12686,7 +12686,7 @@
   {
    "id": "mkt-Crested_gecko-1797491807",
    "channel": "minik",
-   "order": 1,
+   "order": 0,
    "title": "Crested gecko",
    "category": "Crested gecko",
    "status": "bekliyor",
@@ -12732,7 +12732,7 @@
   {
    "id": "mkt-mxu562ha",
    "channel": "minik",
-   "order": 0,
+   "order": 1,
    "title": "Kaz",
    "category": "Kaz",
    "status": "bekliyor",
