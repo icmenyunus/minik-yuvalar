@@ -9114,7 +9114,7 @@
       "p": 6,
       "at": "kural",
       "do": "point_up",
-      "dur": 2.0,
+      "dur": 2,
       "face": "idea",
       "prop": false
      },
@@ -9207,7 +9207,7 @@
    "category": "Araba",
    "topicId": "avel-v12",
    "notes": "Kime gönderilir: Her kırmızıda N'ye alan arkadaşına",
-   "status": "plan",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
