@@ -8946,12 +8946,12 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
-   "updated": "2026-12-19T21:46:53",
-   "script": "",
+   "updated": "2026-12-19T21:47:31",
+   "script": "Avel jileti sakalına ters yönde sürüyo, yüzü kıpkırmızı. [confident] Avel diyo ki: Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz.\n\n[annoyed] Olum mal mısın? Tıraş sivilce yapmıyo ama cildini yakıp tüyü içeri batırıyo.\n\nBak şimdi, [serious] tüy yönüne ters gidince jilet tüyü çok kısa keser. [dramatic] Tüy uzarken kıvrılıp deriye batabiliyo.\n\n[curious] Sivilce sandığın şey çoğu zaman batık tüy ya da tüy kökü iltihabı. [whispers] Kızarık, ağrılı kabarcık çıkıyo.\n\n[mischievously] Kirli ya da körelmiş jilet de işi kötüleştiriyo. [sighs] Ters çekince deri daha çok tahriş oluyo.\n\nKural basit: Tüy yönünde tıraş ol. Keskin jilet, ılık su, sonra nemlendirici.\n\n[confident] Ters tıraş olup yüzü kızaran avellere at gitsin. [chuckles]",
    "plan": {
     "hook": [
-     "TERS TIRAŞ OLUNCA",
-     "SİVİLCE ÇIKAR MI?!"
+     "ABİ TERS TIRAŞ",
+     "BİR ŞEY YAPMAZ!"
     ],
     "hook_prop": {
      "name": "razor",
@@ -8960,79 +8960,92 @@
     },
     "hook_face": "smug",
     "hook_chip": [
-     "tersine",
-     "TERS SÜRÜYO"
+     "jileti",
+     "TERS YÖNDE ÇEKİYO"
     ],
     "olum": {
      "chip": [
-      "JİLET SİVİLCE YAPMAZ",
+      "tıraş",
+      "SİVİLCE DEĞİL, TAHRİŞ",
       "red",
       "x"
      ],
      "bottom": [
-      "batık",
-      "PESİ BATIK TÜY",
+      "batırıyo",
+      "TÜY İÇERİ BATIYO",
       "amber"
      ]
     },
     "facts": [
      {
+      "prop": {
+       "name": "hair_diagram",
+       "args": {
+        "mode": "tips"
+       }
+      },
       "chips": [
        [
-        "tersine",
-        "TÜYÜN UCU KISA KALIYO",
-        "amber",
-        null
-       ],
-       [
-        "batan",
-        "CİLDE DÖNÜP BATIYO",
+        "ters",
+        "TERS YÖN",
         "red",
         "x"
        ],
        [
-        "kabarıklık",
-        "KIRMIZI KABARIKLIK",
-        "dark",
-        null
+        "kısa",
+        "ÇOK KISA KESİM",
+        "amber"
+       ],
+       [
+        "batabiliyo",
+        "DERİYE BATAR",
+        "red",
+        "x"
        ]
       ]
      },
      {
       "chips": [
        [
-        "tahriş",
-        "TERS SÜRTÜNME = TAHRİŞ",
-        "red",
-        "x"
-       ],
-       [
-        "yağ",
-        "SİVİLCE: YAĞ + GÖZENEK",
-        "green",
-        "check"
-       ]
-      ]
-     },
-     {
-      "chips": [
-       [
-        "kıvırcık",
-        "KIVIRCIK TÜY RİSKLİ",
-        "amber",
-        null
-       ],
-       [
-        "aynı",
-        "HEP AYNI YER",
-        "dark",
-        null
+        "sivilce",
+        "SİVİLCE SANDIN",
+        "amber"
        ],
        [
         "batık",
-        "BÜYÜK İHTİMALLE BATIK TÜY",
-        "green",
-        "check"
+        "BATIK TÜY",
+        "red",
+        "x"
+       ],
+       [
+        "kabarcık",
+        "KIZARIK KABARCIK",
+        "dark"
+       ]
+      ]
+     },
+     {
+      "prop": {
+       "name": "razor",
+       "args": {}
+      },
+      "chips": [
+       [
+        "kirli",
+        "KİRLİ JİLET",
+        "red",
+        "x"
+       ],
+       [
+        "körelmiş",
+        "KÖRELMİŞ JİLET",
+        "red",
+        "x"
+       ],
+       [
+        "tahriş",
+        "DERİ TAHRİŞİ",
+        "amber"
        ]
       ]
      }
@@ -9040,15 +9053,15 @@
     "rule": [
      [
       "yönünde",
-      "1) TÜYÜN YÖNÜNDE TIRAŞ"
+      "1) TÜY YÖNÜNDE TIRAŞ"
      ],
      [
       "keskin",
-      "2) KESKİN JİLET, ISLAK CİLT"
+      "2) KESKİN JİLET, ILIK SU"
      ],
      [
-      "nemlendir",
-      "3) SONRA NEMLENDİR"
+      "nemlendirici",
+      "3) SONRA NEMLENDİRİCİ"
      ]
     ],
     "end": [
@@ -9058,8 +9071,8 @@
     ],
     "cover": {
      "theme": "red",
-     "l1": "TERS TIRAŞ OLUP",
-     "l2": "SİVİLCE ÇIKIYO MU?",
+     "l1": "ABİ TERS TIRAŞ",
+     "l2": "BİR ŞEY YAPMAZ!",
      "face": "shock",
      "tag": "SEN DE YAPIYOSUN",
      "top": "HERKES BÖYLE YAPIYO",
@@ -9075,49 +9088,33 @@
     "acts": [
      {
       "p": 1,
-      "at": "ters",
+      "at": "avel",
       "do": "hold",
-      "dur": 2,
-      "face": "smug",
-      "prop": true
-     },
-     {
-      "p": 1,
-      "at": "jileti",
-      "do": "show",
       "dur": 1.8,
       "face": "smug",
       "prop": true
      },
      {
       "p": 1,
-      "at": "diyo",
+      "at": "abi",
       "do": "explain",
-      "dur": 2.5,
-      "face": "confused",
+      "dur": 2.2,
+      "face": "smug",
       "prop": false
      },
      {
       "p": 2,
       "at": "olum",
       "do": "facepalm",
-      "dur": 2,
+      "dur": 2.5,
       "face": "closed",
-      "prop": false
-     },
-     {
-      "p": 2,
-      "at": "cildin",
-      "do": "oops",
-      "dur": 2,
-      "face": "shy",
       "prop": false
      },
      {
       "p": 6,
       "at": "kural",
       "do": "point_up",
-      "dur": 1.8,
+      "dur": 2.0,
       "face": "idea",
       "prop": false
      },
@@ -9125,15 +9122,7 @@
       "p": 6,
       "at": "keskin",
       "do": "explain",
-      "dur": 2,
-      "face": "thinking",
-      "prop": false
-     },
-     {
-      "p": 6,
-      "at": "nemlendir",
-      "do": "thumbs_up",
-      "dur": 1.5,
+      "dur": 2.2,
       "face": "happy",
       "prop": false
      },
@@ -9148,22 +9137,23 @@
      {
       "p": 7,
       "at": "avellere",
-      "do": "laugh",
+      "do": "shrug",
       "dur": 1.8,
-      "face": "laugh",
+      "face": "wink",
       "prop": false
      }
     ]
    },
    "post": {
-    "ig_desc": "\"Ters tıraş sivilce yapıyo\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraşın ardından yüzde çıkan kırmızı kabarıklıkların çoğu sivilce değil, batık tüy. Tüy tersine kesilince ucu kısa kalıp cilde dönebiliyo, cilt de tahriş oluyo.\n\nGerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olup sonra nemlendirmek işe yarar. Sorun sürerse bir dermatoloğa sor.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇",
-    "ig_tags": "#avel #tıraş #sivilce #batıktüy #erkekbakım",
+    "ig_desc": "\"Abi ters tıraş dibinden alıyo, yüzüme bir şey olmaz\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraş sivilce yapmaz ama yüzünde sivilce gibi kabarcık çıkarabilir. Tüy yönüne ters gidince tüy çok kısa kesilir, kıvrılıp deriye batabilir. Çoğu zaman sivilce sandığın şey batık tüy ya da tüy kökü iltihabıdır.\n\nKirli ya da körelmiş jilet de tahrişi artırır. Tüy yönünde tıraş ol, keskin jilet ve ılık su kullan, sonra nemlendirici sür. Ters tıraş olan o avele at gitsin.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #tıraş #batıktüy #sakal #erkekbakım",
     "yt_title": "Ters tıraş sivilce yapar mı? 🪒 #shorts",
-    "yt_desc": "Ters tıraştan sonra çıkan kırmızı kabarıklıklar çoğu zaman sivilce değil, batık tüydür. Tüy tersine kesilince ucu kısa kalır, cilde dönüp batabilir ve cilt tahriş olur.\n\nGerçek sivilce yağ ve tıkanmış gözenekten oluşur. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olmak ve sonrasında nemlendirmek genel olarak tavsiye edilir. Takip et, ters tıraş olan arkadaşına gönder.\n\n#avel #tıraş #batıktüy #shorts",
-    "yt_tags": "ters tıraş,tıraş sivilce,batık tüy,tıraş sonrası sivilce,sakal tıraşı,erkek bakım,jilet,tıraş tahrişi,shorts",
-    "yt_hashtags": "#avel #shorts #tıraş #batıktüy #erkekbakım #sivilce #sakal",
-    "tt_desc": "Ters tıraş sivilce yapar mı? Çıkanlar çoğu zaman sivilce değil, batık tüy. Tüyün yönünde tıraş ol.",
-    "tt_tags": "#tıraş #batıktüy #sivilce #erkekbakım"
+    "yt_desc": "Ters tıraş doğrudan sivilce yapmaz. Ama tüy yönüne ters gidince tüy kısa kesilip deriye batabilir, kızarıklık ve kabarcık oluşabilir. Çoğu zaman sivilce sanılan şey batık tüy ya da tüy kökü iltihabıdır.\n\nTüy yönünde tıraş olmak, keskin jilet ve ılık su kullanmak, tıraştan sonra nemlendirici sürmek tahrişi azaltmaya yardımcı olur. Takip et, ters tıraş olan arkadaşına gönder.\n\n#avel #tıraş #sakal #shorts",
+    "yt_tags": "ters tıraş, ters tıraş sivilce, batık tüy, tıraş tahrişi, sakal bakımı, erkek bakım, jilet, tıraş sonrası bakım, shorts",
+    "yt_hashtags": "#avel #shorts #tıraş #sakal #batıktüy #erkekbakım #bakım",
+    "tt_desc": "Ters tıraş sivilce yapar mı? Sivilce değil ama batık tüy ve tahriş yapabilir, tüy yönünde tıraş olmak işe yarıyo.",
+    "tt_tags": "#tıraş #sakal #batıktüy #erkekbakım",
+    "notes": "Bilgi genel düzeyde tutuldu: ters tıraş akneyi (sivilce) doğrudan yapmaz; batık tüy, tahriş ve tüy kökü iltihabı yapabilir. Kesin oran ya da rakam yazılmadı."
    },
    "release": "v-av-1219045253-72",
    "caption": "\"Ters tıraş sivilce yapıyo\" 🪒\nTers tıraş olan arkadaşına gönder 👇\n\nTers tıraşın ardından yüzde çıkan kırmızı kabarıklıkların çoğu sivilce değil, batık tüy. Tüy tersine kesilince ucu kısa kalıp cilde dönebiliyo, cilt de tahriş oluyo.\n\nGerçek sivilce yağdan ve tıkanmış gözenekten çıkıyo. Tüyün yönünde, keskin jiletle ve ıslak cilde tıraş olup sonra nemlendirmek işe yarar. Sorun sürerse bir dermatoloğa sor.\n\nSen de ters mi tıraş oluyodun? Yorumlara yaz 👇\n\n#avel #tıraş #sivilce #batıktüy #erkekbakım",
