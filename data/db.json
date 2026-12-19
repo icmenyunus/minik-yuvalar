@@ -8942,7 +8942,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v11",
    "notes": "Kime gönderilir: Ters tıraş olan arkadaşına",
-   "status": "plan",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-20",
    "time": "10:15",
@@ -9325,7 +9325,7 @@
       "p": 1,
       "at": "abi",
       "do": "explain",
-      "dur": 2.0,
+      "dur": 2,
       "face": "smug",
       "prop": true
      },
@@ -9333,7 +9333,7 @@
       "p": 1,
       "at": "her",
       "do": "hips",
-      "dur": 2.0,
+      "dur": 2,
       "face": "wink",
       "prop": false
      },
@@ -9349,7 +9349,7 @@
       "p": 6,
       "at": "kural",
       "do": "point_up",
-      "dur": 2.0,
+      "dur": 2,
       "face": "neutral",
       "prop": false
      },
@@ -9357,7 +9357,7 @@
       "p": 6,
       "at": "uzun",
       "do": "explain",
-      "dur": 2.0,
+      "dur": 2,
       "face": "thinking",
       "prop": false
      },
@@ -9365,7 +9365,7 @@
       "p": 6,
       "at": "yokuşta",
       "do": "no_no",
-      "dur": 2.0,
+      "dur": 2,
       "face": "nope",
       "prop": false
      },
