@@ -12737,6 +12737,15 @@
    "category": "Kaz",
    "status": "bekliyor",
    "notes": ""
+  },
+  {
+   "id": "mkt-mxu56wo1",
+   "channel": "minik",
+   "order": -1,
+   "title": "Keklik",
+   "category": "Keklik",
+   "status": "bekliyor",
+   "notes": ""
   }
  ],
  "settings": {
