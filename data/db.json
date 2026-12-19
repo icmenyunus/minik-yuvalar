@@ -8954,9 +8954,8 @@
      "BİR ŞEY YAPMAZ!"
     ],
     "hook_prop": {
-     "name": "razor",
-     "args": {},
-     "scale": 1.1
+     "name": "shave_against_grain",
+     "args": {}
     },
     "hook_face": "smug",
     "hook_chip": [
@@ -8979,10 +8978,8 @@
     "facts": [
      {
       "prop": {
-       "name": "hair_diagram",
-       "args": {
-        "mode": "tips"
-       }
+       "name": "ingrown_hair",
+       "args": {}
       },
       "chips": [
        [
@@ -9022,7 +9019,11 @@
         "KIZARIK KABARCIK",
         "dark"
        ]
-      ]
+      ],
+      "prop": {
+       "name": "ingrown_hair",
+       "args": {}
+      }
      },
      {
       "prop": {
