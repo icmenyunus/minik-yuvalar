@@ -9211,7 +9211,7 @@
    "where": "cloud",
    "date": "2026-12-20",
    "time": "18:15",
-   "updated": "2026-12-19T21:50:54",
+   "updated": "2026-12-19T21:50:55",
    "script": "",
    "plan": {
     "hook": [
@@ -9394,7 +9394,8 @@
    },
    "release": "v-av-1219140105-74",
    "caption": "\"Kırmızıda vitesi N'ye almak benzin kazandırır\" 🚦\nHer kırmızıda N'ye alan arkadaşına gönder 👇\n\nOtomatik arabada kırmızıda vitesi N'ye almak gözle görülür bir tasarruf sağlamıyo. Normal bekleme için fren basılıyken D'de kalmak yeterli.\n\nSürekli N–D arası gidip gelmek vites mekanizmasına gereksiz iş yaptırıyo. Yeşil yanınca D'ye geçmeyi unutursan da arkandakiler korna çalıyo. Hareket halindeyken asla N'ye alma. Uzun beklemelerde aracının kullanım kılavuzuna bak.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #otomatikvites #araba #sürüşipuçları #arabakullanımı",
-   "issue": 28
+   "issue": 28,
+   "hookType": "abi_direkt"
   },
   {
    "id": "mk-1219140105-75",
