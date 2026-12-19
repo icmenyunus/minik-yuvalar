@@ -12952,7 +12952,8 @@
    "title": "Tetra balığı",
    "category": "Tetra balığı",
    "status": "bekliyor",
-   "notes": "yorumlarda istendi"
+   "notes": "yorumlarda istendi",
+   "requests": 2
   },
   {
    "id": "mkt-Uromastyx-1797491807",
@@ -12989,7 +12990,8 @@
    "title": "Kaz",
    "category": "Kaz",
    "status": "bekliyor",
-   "notes": ""
+   "notes": "",
+   "requests": 2
   },
   {
    "id": "mkt-mxu56wo1",
@@ -13036,7 +13038,7 @@
    "category": "İguana",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 1
+   "requests": 3
   },
   {
    "id": "mkt-r98829500",
@@ -13056,7 +13058,17 @@
    "category": "Lepistes",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 2
+   "requests": 5
+  },
+  {
+   "id": "mkt-r99216760",
+   "channel": "minik",
+   "order": 42,
+   "title": "Örümcek",
+   "category": "Örümcek",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
   }
  ],
  "settings": {
@@ -14331,36 +14343,57 @@
  },
  "comments": {
   "done": [
+   "17894933733620593",
    "17920477533554390",
+   "17930289417450490",
+   "17971592427227832",
+   "17972830899216760",
    "17975186894961079",
+   "17980111935151736",
    "17984401736923076",
    "17988897260897261",
+   "17992198626108674",
    "17996997219073708",
    "18003502598829500",
    "18028652384945019",
    "18031606181923775",
+   "18033185042923825",
+   "18042864732473567",
    "18071305682739786",
    "18080441366758299",
+   "18086230217380913",
+   "18086589920348441",
    "18086843960347813",
    "18086938217720649",
+   "18098050451705033",
+   "18102839159555603",
+   "18115058513354663",
    "18116471618223679",
    "18119695741852778",
    "18120053288136896",
    "18123615356002857",
    "18125341888978387",
+   "18128005453909326",
+   "18128622760916726",
    "18129628072711355",
    "18129690913934595",
    "18133191509490065",
    "18133289048511119",
    "18143243185658096",
+   "18152241742497038",
    "18152839345573832",
    "18156981217530196",
    "18161053372524150",
    "18199859173403272",
+   "18205808812381088",
    "18223833418357268",
+   "18228274303342520",
+   "18361826701218157",
    "18366950797221880",
+   "18419690986095200",
    "18456895414192277",
    "18474150139137070",
+   "18484544761137876",
    "18523097563101106"
   ],
   "log": [
@@ -14443,8 +14476,88 @@
     "text": "Beta balığı varmı",
     "reply": "Beta balığı için video hazırladık bile 🐾 2 gün önce paylaştık, profilimize göz at!",
     "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "goktug3851",
+    "text": "Abi kaz yaparmısın ( 2. Yazışım)",
+    "reply": "Kaz sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "goncacecelioglu",
+    "text": "Tetrayapabilimisiniz",
+    "reply": "Listemizde var! Tetra balığı çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "sususudem9",
+    "text": "Beta balığı yapar mısınnn",
+    "reply": "Beta balığı için video hazırladık bile 🐾 2 gün önce paylaştık, profilimize göz at!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "efedenizk1",
+    "text": "Zıplayan örümcek besleyeceğim lütfen bilgi lazım zıplayan örümcek yaparmısın 🙏",
+    "reply": "Not aldık! Örümcek videosu listede 🐾 Takipte kal, gelince görürsün!",
+    "new": true
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "yuswf_7",
+    "text": "Kedi balığı",
+    "reply": "Kedi yavrusu videomuz zaten yayında 🐾 4 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "kaya_ctn0",
+    "text": "İguana yap artık aq",
+    "reply": "Listemizde var! İguana çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "quliyev_ayx",
+    "text": "Lepistes yap",
+    "reply": "Listemizde var! Lepistes çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "h4zx_124",
+    "text": "iguana videodu gelsin",
+    "reply": "Listemizde var! İguana çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "yahyyoztrk",
+    "text": "Sıradaki videoda lepistes yapar mısınız",
+    "reply": "Listemizde var! Lepistes çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-19 23:05",
+    "ch": "minik",
+    "user": "sabo_dursun",
+    "text": "Guppy Lepistes yapar misin",
+    "reply": "Lepistes sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-19 22:19"
+  "checked": "2026-12-19 23:05"
  }
 }
