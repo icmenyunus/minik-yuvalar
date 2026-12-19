@@ -9167,7 +9167,28 @@
    "date": "2026-12-20",
    "time": "10:15",
    "hookType": "yanilgi",
-   "updated": "2026-12-19T04:56:24"
+   "updated": "2026-12-19T04:57:00",
+   "script": "[curious] Herkes bukalemunun su kabından içtiğini sanıyor.\n[serious] Oysa o yapraktaki damlayı arar.\n[calm] Geri saralım.\n[gentle] Havayı sever. O yüzden cam yerine file kafes kur.\n[warm] Damla içer. O yüzden damlatan sulama sistemi as.\n[gentle] Böcekçildir. O yüzden cırcır böceği ve un kurdu ver.\n[warm] Tırmanır. O yüzden kalın dallar ve canlı bitki koy.\n[gentle] Güneşlenir. O yüzden ısıtıcı ve UVB lambası tak.\n[excited] İşte şimdi mutlu bir bukalemun!\n[worried] Ama yanına bir bukalemun daha koymuşsun.\n[serious] Yalnız yaşar, görünce strese girer.\n[calm] Geri saralım.\n[gentle] Her bukalemuna ayrı kafes kur.\n[warm] Şimdi her bukalemun kendi dalında huzurla uyuyor!\n[excited] Bunu evinde bukalemun olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nBukalemun durgun suyu görmez, damlayı arar.\n❌ Cam teraryum ve su kabı\n✅ Bitkili file kafes, damlatan sulama, dallar, ısıtıcı ve UVB lambası\nKaydet, hayvanı olan arkadaşına gönder.\nSence bukalemunun en sevdiği dal hangisi? Yorumlara yaz 👇\nYarın: Crested gecko\n#minikyuvalar #bukalemun #evcilhayvan #teraryum #hayvanbakımı",
+    "ytTitle": "Bukalemun su kabından içmez! Peki nasıl içer?",
+    "ytDesc": "Bukalemun neden su kabından içmez? Doğru kurulumu adım adım gösterdik.\nCam teraryum yerine bitkili file kafes, damlatan sulama, dallar, ısıtıcı ve UVB lambası.\nSağlık sorunlarında mutlaka bir egzotik hayvan veterinerine danış.\nYarın: Crested gecko\n#bukalemun #evcilhayvan #minikyuvalar #teraryum #hayvanbakımı",
+    "ytTags": "bukalemun, bukalemun bakımı, bukalemun kafesi, bukalemun su içme, teraryum, evcil hayvan, minik yuvalar, sürüngen bakımı, file kafes, damlatan sulama"
+   },
+   "cover": {
+    "hook": [
+     "BUKALEMUN",
+     "SU KABINDAN MI?!",
+     "HERKES BUNU YANLIŞ SANIYOR"
+    ],
+    "color": "#6BBF59"
+   },
+   "scene": {
+    "wrong": "Cam terraryum, içinde düz bir su kabı, az bitki, bukalemun yakın planda kapta suya bakıyor.",
+    "right": "Bitkili file kafes, tepeden damlatan sulama sistemi, kalın çapraz dallar ve canlı bitkiler, kapta cırcır böceği ve un kurdu, üstte ısıtıcı lamba ve UVB lambası.",
+    "twist": "Kafese ikinci bir bukalemun konmuş, ikisi birbirini görünce gerginleşip renk değiştiriyor; sonra her biri ayrı kafese alınıyor.",
+    "env": "Güneş ışıklı ev odası, pencere kenarı, ahşap raf üstünde kafesler."
+   }
   }
  ],
  "topics": [
