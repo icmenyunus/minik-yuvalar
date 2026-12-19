@@ -18,4 +18,18 @@ _L = re.compile(r"(?<![\wÇĞİÖŞÜçğıöşü'’])([" + "".join(LETTER) + r
 def say(text):
     """'SMS'i' → 'es em es'i' (suffixes after the apostrophe stay)"""
     text = _RX.sub(lambda m: SAY[m.group(1)], text)
-    return _L.sub(lambda m: LETTER[m.group(1)] + ("'" + m.group(2) if m.group(2) else ""), text)   # [FIX] kesme kalır: "de'de" (dede değil), vurgu harfte
+    return _L.sub(_letter, text)
+
+
+# [FIX] vites harfi + ek: "D'de" "dede" gibi okunuyodu → "de konumunda", "N'ye" → "ne konumuna" (karışma ihtimali yok)
+_CASE = [(r"[dt][ae]n", "konumundan"), (r"[dt][ae]", "konumunda"), (r"n[ıi]n", "konumunun"), (r"y?[ıi]", "konumunu"), (r"y?[ae]", "konumuna")]
+
+
+def _letter(m):
+    L, suf = m.group(1), m.group(2)
+    if not suf: return LETTER[L]
+    if L in "PRND":
+        for rx, word in _CASE:
+            k = re.match(rx, suf)
+            if k: return f"{LETTER[L]} {word}{suf[k.end():]}"
+    return LETTER[L] + "'" + suf
