@@ -353,7 +353,9 @@ def build(plan, script, voice, outdir, no=None, preview=None, log=print):
         bt = TL.anchor(1, om["bottom"][0], 0.6)
         bottom = (om["bottom"][1], COL.get(om["bottom"][2], RED), om["bottom"][3] if len(om["bottom"]) > 3 else None, bt)
         events.append((bt, "pop", .55))
-    swap_chip = (om["chip"][0], COL.get(om["chip"][1], RED), om["chip"][2] if len(om["chip"]) > 2 else None) if om.get("chip") else None
+    oc = list(om.get("chip") or [])
+    if len(oc) >= 3 and oc[1] not in COL and oc[2] in COL: oc = oc[1:]   # [FIX] yazar bazen bottom gibi [ANCHOR, METİN, renk, ikon] veriyo → ilk kelime etikette çıkıyo, renk ikon sanılıyodu
+    swap_chip = (oc[0], COL.get(oc[1], RED) if len(oc) > 1 else RED, oc[2] if len(oc) > 2 and oc[2] in ("check", "x") else None) if oc else None
 
     fact_cache = {}
     fact_rows = {}

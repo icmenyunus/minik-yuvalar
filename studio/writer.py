@@ -36,7 +36,7 @@ SAHNE PLANI (plan) — JSON
  "hook_prop": {"name": PROP, "args": {...}, "scale": 1.0},
  "hook_face": "smug" | "shock" | "neutral" | "sad",
  "hook_chip": [ANCHOR, "KISA ETİKET"],
- "olum": {"chip": ["ÇÜRÜTEN ETİKET", "red", "x"], "bottom": [ANCHOR, "İKİNCİ ETİKET", "amber"]},
+ "olum": {"chip": ["ÇÜRÜTEN ETİKET", "red", "x"], "bottom": [ANCHOR, "İKİNCİ ETİKET", "amber"]},   // [FIX] chip'te ANCHOR YOK: 3 öğe (metin, renk, ikon)
  "facts": [  // P3, P4, P5 için TAM 3 öğe, sırayla
    {"label": "SAHNE BAŞLIĞI", "prop": {"name": PROP, "args": {...}},
     "big": [ANCHOR, "BÜYÜK YAZI"],            // isteğe bağlı, en fazla 22 karakter

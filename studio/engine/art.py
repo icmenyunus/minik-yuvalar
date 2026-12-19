@@ -339,6 +339,7 @@ def paper_plane():
 
 
 def chip(text, bg, fg=(255, 255, 255, 255), icon=None, size=64):
+    if icon not in ("check", "x"): icon = None   # [FIX] bilinmeyen ikon solda boş yer bırakıp yazıyı sağa itiyodu
     # [FIX] text (+icon) centered exactly inside the pill, using real glyph bbox (2x units)
     f2 = font(size * 2)
     l, t, r, b = f2.getbbox(text)
