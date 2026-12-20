@@ -13558,7 +13558,7 @@
    "category": "İguana",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 8
+   "requests": 10
   },
   {
    "id": "mkt-r98829500",
@@ -13609,6 +13609,16 @@
    "status": "bekliyor",
    "notes": "İzleyici isteği",
    "requests": 19
+  },
+  {
+   "id": "mkt-r84614243",
+   "channel": "minik",
+   "order": 44,
+   "title": "Gelincik",
+   "category": "Gelincik",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
   }
  ],
  "settings": {
@@ -14951,6 +14961,7 @@
    "17960698296268162",
    "17963384430015561",
    "17970192642245018",
+   "17970986540981477",
    "17971397349207135",
    "17971492275240432",
    "17971592427227832",
@@ -14997,6 +15008,7 @@
    "18063507617805546",
    "18070607609512171",
    "18071305682739786",
+   "18074510684787642",
    "18080441366758299",
    "18081444947759365",
    "18082468649770025",
@@ -15032,6 +15044,7 @@
    "18116471618223679",
    "18116639750272988",
    "18117851264180026",
+   "18118305584614243",
    "18119023613159785",
    "18119585903027631",
    "18119695741852778",
@@ -15429,8 +15442,24 @@
     "text": "Sultan papağanı kafesi düzeni yap",
     "reply": "Sultan papağanı videomuz zaten yayında 🐾 6 gün önce paylaştık, profilimizde bulabilirsin!",
     "new": false
+   },
+   {
+    "at": "2026-12-20 18:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Evcil gelincik",
+    "reply": "Not aldık! Gelincik videosu listede 🐾 Takipte kal, gelince görürsün!",
+    "new": true
+   },
+   {
+    "at": "2026-12-20 18:05",
+    "ch": "minik",
+    "user": "kenan0707tpz",
+    "text": "İguana yaparmisiiiiiiiiin",
+    "reply": "İguana sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-20 17:05"
+  "checked": "2026-12-20 18:05"
  }
 }
