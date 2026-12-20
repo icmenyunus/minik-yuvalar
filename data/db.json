@@ -13529,7 +13529,7 @@
    "category": "İguana",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 4
+   "requests": 5
   },
   {
    "id": "mkt-r98829500",
@@ -15017,6 +15017,7 @@
    "18129690913934595",
    "18130785889992791",
    "18131124046910814",
+   "18132074501298588",
    "18133191509490065",
    "18133289048511119",
    "18133294585873634",
@@ -15381,8 +15382,16 @@
     "text": "İguana gelsin",
     "reply": "Listemizde var! İguana çok yakında geliyor 🙏🏻 Takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-20 14:05",
+    "ch": "minik",
+    "user": "gulumyigiteren",
+    "text": "Sultan papağanı kafesi düzeni yap",
+    "reply": "Sultan papağanı videomuz zaten yayında 🐾 6 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
    }
   ],
-  "checked": "2026-12-20 13:49"
+  "checked": "2026-12-20 14:05"
  }
 }
