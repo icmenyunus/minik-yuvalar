@@ -13334,7 +13334,7 @@
    "category": "Örümcek",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 6
+   "requests": 7
   },
   {
    "id": "mkt-r20357228",
@@ -13354,7 +13354,7 @@
    "category": "Bıldırcın",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 13
+   "requests": 16
   }
  ],
  "settings": {
@@ -14764,6 +14764,7 @@
    "18124461968060819",
    "18124793756601106",
    "18124799018089495",
+   "18124933778002440",
    "18125341888978387",
    "18125982397989142",
    "18126497179966006",
@@ -15130,6 +15131,6 @@
     "new": false
    }
   ],
-  "checked": "2026-12-20 11:05"
+  "checked": "2026-12-20 12:05"
  }
 }
