@@ -13304,7 +13304,7 @@
    "category": "İguana",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 3
+   "requests": 4
   },
   {
    "id": "mkt-r98829500",
@@ -14690,6 +14690,7 @@
    "17950997802362948",
    "17956834818338884",
    "17958057534311858",
+   "17960136048296095",
    "17960268162320403",
    "17960698296268162",
    "17963384430015561",
@@ -15147,8 +15148,16 @@
     "text": "Akrep olabilir.",
     "reply": "Çok yakında! Akrep videosu bugün geliyor 🐾 Takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-20 13:49",
+    "ch": "minik",
+    "user": "h4zx_124",
+    "text": "İguana gelsin",
+    "reply": "Listemizde var! İguana çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-20 13:31"
+  "checked": "2026-12-20 13:49"
  }
 }
