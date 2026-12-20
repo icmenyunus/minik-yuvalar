@@ -13322,7 +13322,8 @@
    "title": "Sakallı ejder",
    "category": "Sakallı ejder",
    "status": "bekliyor",
-   "notes": "Kanca: UVB'siz, küçük terraryum\nOrtam: Terraryum\nPlanlı: 27 Ara akşam"
+   "notes": "Kanca: UVB'siz, küçük terraryum\nOrtam: Terraryum\nPlanlı: 27 Ara akşam",
+   "requests": 2
   },
   {
    "id": "mkt-24",
@@ -15034,6 +15035,7 @@
    "18098050451705033",
    "18098469887183991",
    "18099349358404907",
+   "18101294351143555",
    "18102839159555603",
    "18103714496403475",
    "18104432195434744",
@@ -15091,6 +15093,7 @@
    "18139146427671456",
    "18140614639740935",
    "18141029209642400",
+   "18141771970735637",
    "18143243185658096",
    "18145312390716940",
    "18147200236621843",
@@ -15477,8 +15480,16 @@
     "text": "Köpek balığı lütfen pagesius türü",
     "reply": "Köpek yavrusu videomuz zaten yayında 🐾 2 gün önce paylaştık, profilimizde bulabilirsin!",
     "new": false
+   },
+   {
+    "at": "2026-12-20 22:05",
+    "ch": "minik",
+    "user": "yilmazacr06",
+    "text": "sakallı ejder lütfen",
+    "reply": "Listemizde var! Sakallı ejder çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-20 21:05"
+  "checked": "2026-12-20 22:05"
  }
 }
