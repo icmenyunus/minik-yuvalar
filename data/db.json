@@ -9727,7 +9727,202 @@
    "date": "2026-12-21",
    "time": "18:15",
    "hookType": "abi_direkt",
-   "updated": "2026-12-20T14:01:26"
+   "updated": "2026-12-20T14:05:12",
+   "script": "Abi her gün yıkayınca saçım dökülüyo, elimde tutam kalıyo. [dramatic] Avel diyo ki: haftada iki yıkarım, dökülmesin.\n\n[annoyed] Olum mal mısın? O saçlar zaten dökülmüştü, yıkamak sadece onları alıyo.\n\nBak şimdi, [curious] insan her gün yaklaşık elli ile yüz tel saç döker. [serious] Bu normal.\n\n[sarcastic] Yıkamayınca o saçlar kafanda birikiyo. Üç gün sonra hepsi birden elinde kalıyo, sen de dökülüyo sanıyosun.\n\n[whispers] Asıl sorun yağ ve kepek birikmesi olabilir. Kaşıntı ve tahriş yapabilir.\n\nKural basit: [confident] Ilık su, hafif şampuan. Kafa derisini tırnakla değil parmak ucuyla ov. Saç çok dökülüyosa doktora git.\n\n[mischievously] Her gün saç yıkayan diğer avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ HER GÜN YIKARSAN",
+     "SAÇ DÖKÜLÜR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "yıkayınca",
+     "HER GÜN YIKAMAK"
+    ],
+    "olum": {
+     "chip": [
+      "O SAÇ ZATEN DÖKÜLMÜŞTÜ",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "yıkamak",
+      "YIKAMAK SADECE ALIYO",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "chips": [
+       [
+        "elli",
+        "GÜNDE 50-100 TEL",
+        "green",
+        "check"
+       ],
+       [
+        "normal",
+        "BU NORMAL",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "saci_her_gun_yikamak_sac_s1",
+       "args": {}
+      }
+     },
+     {
+      "chips": [
+       [
+        "birikiyo",
+        "KAFADA BİRİKİYO",
+        "amber"
+       ],
+       [
+        "üç",
+        "ÜÇ GÜN SONRA TOPLU",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "saci_her_gun_yikamak_sac_s2",
+       "args": {}
+      }
+     },
+     {
+      "chips": [
+       [
+        "yağ",
+        "YAĞ VE KEPEK",
+        "amber"
+       ],
+       [
+        "tahriş",
+        "KAŞINTI, TAHRİŞ",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "saci_her_gun_yikamak_sac_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "ılık",
+      "1) ILIK SU, HAFİF ŞAMPUAN"
+     ],
+     [
+      "parmak",
+      "2) PARMAK UCUYLA OV"
+     ],
+     [
+      "doktora",
+      "3) ÇOK DÖKÜLÜRSE DOKTOR"
+     ]
+    ],
+    "end": [
+     "HER GÜN YIKAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "ABİ HER GÜN",
+     "l2": "YIKAYINCA DÖKÜLÜR!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "focus": [
+      0.5,
+      0.4
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "abi",
+      "do": "scratch_head",
+      "dur": 2.0,
+      "face": "confused",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "explain",
+      "dur": 2.5,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "yıkamak",
+      "do": "oops",
+      "dur": 2.0,
+      "face": "shy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "ılık",
+      "do": "point_up",
+      "dur": 2.0,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kafa",
+      "do": "explain",
+      "dur": 2.5,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "doktora",
+      "do": "nod",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "arms_cross",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "saci_her_gun_yikamak_sac_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi her gün saç yıkayınca saçım dökülüyo\" 🚿\nGünaşırı yıkamayı marifet sanan arkadaşına gönder 👇\n\nGünde elli ile yüz tel saç dökmek normal. Yıkamasan da o saçlar dökülüyo, sadece kafanda birikiyo ve üç gün sonra toplu halde elinde kalıyo.\n\nSaçı her gün yıkamak saç döker mi diye soruyosan: tek başına yıkamak dökmez. Ilık su ve hafif şampuan yeterli. Yağ ve kepek birikirse kaşıntı yapabilir. Saç gözle görülür derecede çok dökülüyosa bir dermatoloğa git.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #saçdökülmesi #saçbakımı #şampuan #saçyıkamak",
+    "yt_title": "Saçı her gün yıkamak saç döker mi? 🚿 #shorts",
+    "yt_desc": "Saçı her gün yıkamak saç dökülmesine neden olmaz. Yıkarken eline gelen saçlar zaten dökülmüş saçlardır; insan günde yaklaşık elli ile yüz tel saç döker.\n\nİki üç günde bir yıkayınca bu saçlar kafada birikir ve toplu dökülüyomuş gibi görünür. Ilık su, hafif şampuan ve parmak ucuyla ovmak genel olarak yeterlidir; aşırı dökülmede doktora başvur. Takip et, her gün saç yıkayan arkadaşına gönder.\n\n#avel #saçbakımı #shorts",
+    "yt_tags": "saç dökülmesi, saç yıkamak, her gün saç yıkamak, şampuan, saç bakımı, kepek, saç derisi, saç dökülmesi nedenleri, shorts",
+    "yt_hashtags": "#avel #shorts #saçbakımı #saçdökülmesi #şampuan #saç #bakım",
+    "tt_desc": "Saçı her gün yıkamak saç döker mi? Elindeki saçlar zaten dökülmüştü, yıkamak sadece onları alıyo.",
+    "tt_tags": "#saçdökülmesi #saçbakımı #şampuan #saç #bakım"
+   }
   },
   {
    "id": "mk-1220140124-79",
