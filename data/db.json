@@ -9713,6 +9713,32 @@
    "release": "v-mk-1220044009-77",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nCrested gecko serin ve nemli ağaç tepelerinin hayvanı.\n❌ Isıtma taşı, boş cam, geceleri açık ışık\n✅ Uzun terraryum, dal ve bitki, günlük sis, meyveli gecko maması, geceleri karanlık\nKaydet, hayvanı olan arkadaşına gönder.\nSenin crested gecko'n geceleri ne yapıyor? Yorumlara yaz 👇\nYarın: Keklik\n#crestedgecko #gecko #minikyuvalar #evcilhayvan #teraryum",
    "issue": 39
+  },
+  {
+   "id": "av-1220140124-78",
+   "channel": "avel",
+   "no": 55,
+   "title": "Saçı her gün yıkamak saç döker mi?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v15",
+   "notes": "Kime gönderilir: Her gün saç yıkayan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-21",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1220140124-79",
+   "channel": "minik",
+   "no": 24,
+   "title": "Keklik",
+   "category": "Keklik",
+   "topicId": "mkt-mxu56wo1",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-21",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -12543,8 +12569,9 @@
    "title": "Saçı her gün yıkamak saç döker mi?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Her gün saç yıkayan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Her gün saç yıkayan arkadaşına",
+   "videoId": "av-1220140124-78"
   },
   {
    "id": "avel-v16",
@@ -13265,8 +13292,9 @@
    "order": 0,
    "title": "Keklik",
    "category": "Keklik",
-   "status": "bekliyor",
-   "notes": ""
+   "status": "secildi",
+   "notes": "",
+   "videoId": "mk-1220140124-79"
   },
   {
    "id": "mkt-mxu574mo",
