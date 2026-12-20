@@ -13334,7 +13334,7 @@
    "category": "Örümcek",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 5
+   "requests": 6
   },
   {
    "id": "mkt-r20357228",
@@ -13354,7 +13354,7 @@
    "category": "Bıldırcın",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 10
+   "requests": 13
   }
  ],
  "settings": {
@@ -15130,6 +15130,6 @@
     "new": false
    }
   ],
-  "checked": "2026-12-20 10:05"
+  "checked": "2026-12-20 11:05"
  }
 }
