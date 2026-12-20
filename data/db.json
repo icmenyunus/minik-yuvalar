@@ -9450,6 +9450,32 @@
    "release": "v-mk-1219140105-75",
    "caption": "Her gün bir evcil hayvan, doğru yuvasıyla. Takip et.\nAkrep gündüz ortadan kaybolur çünkü gece avcısıdır ve ışıktan kaçar.\n❌ Parlak ışık, boş zemin, saklanacak yer yok\n✅ Ağaç kabuğundan sığınak, sıkı kapak, bir köşede ısıtıcı\n✅ Ağır taşları önce dibe koy, toprağı sonra ser\nKaydet, hayvanı olan arkadaşına gönder.\nSenin akrebin gündüz nerede saklanıyor? Yorumlara yaz 👇\nYarın: Crested gecko\n#minikyuvalar #akrep #egzotikhayvan #terraryum #evcilhayvan",
    "issue": 29
+  },
+  {
+   "id": "av-1220044009-76",
+   "channel": "avel",
+   "no": 54,
+   "title": "Kulak çubuğuyla kulak temizlemek zararlı mı?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v13",
+   "notes": "Kime gönderilir: Duştan çıkınca kulak çubuğu arayana",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-21",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1220044009-77",
+   "channel": "minik",
+   "no": 23,
+   "title": "Crested gecko",
+   "category": "Crested gecko",
+   "topicId": "mkt-Crested_gecko-1797491807",
+   "notes": "yorumlarda istendi",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-21",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -12259,8 +12285,9 @@
    "title": "Kulak çubuğuyla kulak temizlemek zararlı mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Duştan çıkınca kulak çubuğu arayana"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Duştan çıkınca kulak çubuğu arayana",
+   "videoId": "av-1220044009-76"
   },
   {
    "id": "avel-v14",
@@ -12942,8 +12969,9 @@
    "order": 0,
    "title": "Crested gecko",
    "category": "Crested gecko",
-   "status": "bekliyor",
-   "notes": "yorumlarda istendi"
+   "status": "secildi",
+   "notes": "yorumlarda istendi",
+   "videoId": "mk-1220044009-77"
   },
   {
    "id": "mkt-Tetra_baligi-1797491807",
