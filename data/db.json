@@ -9935,12 +9935,12 @@
    "category": "Keklik",
    "topicId": "mkt-mxu56wo1",
    "notes": "",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-21",
    "time": "18:15",
    "hookType": "yasak",
-   "updated": "2026-12-20T14:12:40",
+   "updated": "2026-12-20T14:12:42",
    "script": "[serious] Kekliği asla çıplak tel tabanlı kafeste tutma.\n[worried] Keklik yerde yürür, tel ayağını yorar.\n[calm] Geri saralım.\n[warm] Yerde eşelenirler. O yüzden kum ve saman ser.\n[gentle] Toz banyosu severler. O yüzden sığ bir kum kabı koy.\n[curious] Korkunca saklanır. O yüzden çam dalları yerleştir.\n[warm] Tohum yerler. O yüzden buğday, darı ve yeşillik ver.\n[gentle] Su şart. O yüzden sığ, devrilmeyen kap koy.\n[excited] İşte şimdi mutlu bir keklik!\n[curious] Ama keklik zıplayınca tavana çarpıyor.\n[worried] Hızlı havalanır, sert tavanda kafasını çarpar.\n[calm] Geri saralım.\n[gentle] Tavanı yumuşak tül ağla ört.\n[warm] Şimdi keklik çalıların arasında dinleniyor!\n[excited] Bunu evinde keklik olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
     "ig": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKeklik yerde yaşayan bir hayvan: tel taban ayağını yorar, sert tavan da korkunca başını çarpmasına yol açar.\n❌ Çıplak tel taban, sert tavan\n✅ Kum ve saman zemin, toz banyosu, saklanma dalları, yumuşak tül tavan\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede dinleniyor? Yorumlara yaz 👇\nYarın: Kaz\n#minikyuvalar #keklik #evcilhayvan #hayvanseverler #bakım",
@@ -9963,7 +9963,8 @@
     "env": "Sıcak ışıklı bir bahçe kenarı kulübesi, içinde kum ve saman zemin, doğal dallar"
    },
    "release": "v-mk-1220140124-79",
-   "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKeklik yerde yaşayan bir hayvan: tel taban ayağını yorar, sert tavan da korkunca başını çarpmasına yol açar.\n❌ Çıplak tel taban, sert tavan\n✅ Kum ve saman zemin, toz banyosu, saklanma dalları, yumuşak tül tavan\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede dinleniyor? Yorumlara yaz 👇\nYarın: Kaz\n#minikyuvalar #keklik #evcilhayvan #hayvanseverler #bakım"
+   "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKeklik yerde yaşayan bir hayvan: tel taban ayağını yorar, sert tavan da korkunca başını çarpmasına yol açar.\n❌ Çıplak tel taban, sert tavan\n✅ Kum ve saman zemin, toz banyosu, saklanma dalları, yumuşak tül tavan\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede dinleniyor? Yorumlara yaz 👇\nYarın: Kaz\n#minikyuvalar #keklik #evcilhayvan #hayvanseverler #bakım",
+   "issue": 41
   }
  ],
  "topics": [
