@@ -9464,7 +9464,205 @@
    "date": "2026-12-21",
    "time": "10:15",
    "hookType": "abi_sahne",
-   "updated": "2026-12-20T04:40:10"
+   "updated": "2026-12-20T04:43:35",
+   "script": "[confident] Avel duştan çıkıyo, kulak çubuğunu kulağına daldırıyo. Avel diyo ki: [sarcastic] Abi kulak kiri pislik, çubukla içini temizlemezsem olmaz.\n\n[annoyed] Olum mal mısın? Kulak kendini zaten temizliyo, sen çubukla kiri içeri itiyosun.\n\nBak şimdi, [curious] kulak kiri pislik değil. Kulağı nemli tutup koruyo, çiğnedikçe ve konuştukça yavaşça dışarı kayıyo.\n\n[serious] Çubuk bu akışı bozuyo. Kiri içeri itip tıkaç yapabiliyo, kulak zarına zarar verme riski de var.\n\n[dramatic] Tıkanınca kulakta dolgunluk, çınlama, duymada azalma olabiliyo. [sighs] Temizleyim derken kulağını tıkıyosun.\n\nKural basit: Sadece kulağın dışını nemli bezle sil. İçine hiçbir şey sokma. Tıkanıklık varsa doktora git.\n\n[mischievously] Duştan çıkınca kulak çubuğu arayan avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ KULAK KİRİ",
+     "ÇUBUKLA ÇIKAR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "çubuğunu",
+     "DUŞTAN ÇIKINCA REFLEKS"
+    ],
+    "olum": {
+     "chip": [
+      "ÇUBUK KİRİ İTİYO",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "itiyosun",
+      "KULAK KENDİNİ TEMİZLİYO",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "KİR NE İŞE YARAR",
+      "chips": [
+       [
+        "nemli",
+        "KULAĞI NEMLİ TUTUYO",
+        "green",
+        "check"
+       ],
+       [
+        "çiğnedikçe",
+        "ÇİĞNEYİNCE KAYIYO",
+        "dark"
+       ],
+       [
+        "dışarı",
+        "KENDİ KENDİNE ÇIKIYO",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "kulak_cubuguyla_kulak_te_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "ÇUBUK NE YAPIYO",
+      "chips": [
+       [
+        "akışı",
+        "DOĞAL AKIŞ BOZULUYO",
+        "red",
+        "x"
+       ],
+       [
+        "tıkaç",
+        "KİR TIKAÇ OLUYO",
+        "red",
+        "x"
+       ],
+       [
+        "zarına",
+        "ZARA ZARAR RİSKİ",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "kulak_cubuguyla_kulak_te_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "TIKANINCA",
+      "chips": [
+       [
+        "tıkanınca",
+        "KULAK DOLGUNLUĞU",
+        "amber"
+       ],
+       [
+        "çınlama",
+        "ÇINLAMA",
+        "amber"
+       ],
+       [
+        "duymada",
+        "DUYMA AZALMASI",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "kulak_cubuguyla_kulak_te_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "dışını",
+      "1) SADECE DIŞINI NEMLİ BEZLE SİL"
+     ],
+     [
+      "hiçbir",
+      "2) İÇİNE HİÇBİR ŞEY SOKMA"
+     ],
+     [
+      "doktora",
+      "3) TIKANIKLIKTA DOKTORA GİT"
+     ]
+    ],
+    "end": [
+     "ÇUBUK ARAYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "ABİ KULAK KİRİ",
+     "l2": "ÇUBUKLA ÇIKAR!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "DUŞTAN ÇIKINCA",
+     "focus": [
+      0.5,
+      0.45
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "hold",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.5,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.5,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "hiçbir",
+      "do": "no_no",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "shrug",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "kulak_cubuguyla_kulak_te_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi kulak kiri pislik, çubukla temizlemezsem olmaz\" 🤦\nDuştan çıkınca kulak çubuğu arayana gönder 👇\n\nKulak kiri pislik değil, kulağı koruyan bir tabaka. Çiğneme ve konuşma hareketiyle zamanla kendi kendine dışarı doğru ilerliyo.\n\nKulak çubuğuyla kulağı temizlemek zararlı mı? Çubuk kiri çoğu zaman içeri itiyo, tıkaç yapabiliyo ve kulak zarına zarar verme riski taşıyo.\n\nKulağın sadece dışını nemli bezle sil. Tıkanıklık, ağrı ya da duymada azalma varsa doktora git.\n\nSen de duştan sonra çubuğa mı uzanıyosun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #kulakçubuğu #kulakkiri #kulaktemizliği #sağlık",
+    "yt_title": "Kulak çubuğuyla kulak temizlemek zararlı mı? 🤔 #shorts",
+    "yt_desc": "Kulak kiri pislik değil, kulağı nemli tutan ve koruyan doğal bir yapı. Kulak kendini zamanla temizliyo, kir çiğneme ve konuşmayla dışarı doğru ilerliyo.\n\nKulak çubuğu kiri içeri itip tıkanıklığa yol açabilir, kulak zarına zarar verme riski de var. Kulağın dışını nemli bezle silmek yeterli; tıkanıklık, ağrı veya duymada azalma varsa doktora başvur.\n\nTakip et, duştan çıkınca kulak çubuğu arayan arkadaşına gönder.\n\n#avel #kulakçubuğu #kulakkiri #shorts",
+    "yt_tags": "kulak çubuğu, kulak çubuğu zararlı mı, kulak temizliği, kulak kiri, kulak tıkanıklığı, kulak kiri nasıl temizlenir, kulak zarı, duş sonrası kulak, shorts",
+    "yt_hashtags": "#avel #shorts #kulakçubuğu #kulakkiri #kulaktemizliği #sağlık #bakım",
+    "tt_desc": "Kulak çubuğuyla kulak temizlemek zararlı mı? Kulak kiri koruyucu bir tabaka ve çoğu zaman kendi kendine dışarı çıkıyo; çubuk onu içeri itebiliyo.",
+    "tt_tags": "#kulakçubuğu #kulakkiri #kulaktemizliği #sağlık #avel"
+   }
   },
   {
    "id": "mk-1220044009-77",
