@@ -9462,7 +9462,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-21",
-   "time": "10:15"
+   "time": "10:15",
+   "hookType": "abi_sahne",
+   "updated": "2026-12-20T04:40:10"
   },
   {
    "id": "mk-1220044009-77",
