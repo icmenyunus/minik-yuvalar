@@ -9940,7 +9940,28 @@
    "date": "2026-12-21",
    "time": "18:15",
    "hookType": "yasak",
-   "updated": "2026-12-20T14:07:25"
+   "updated": "2026-12-20T14:07:56",
+   "script": "[serious] Kekliği asla çıplak tel tabanlı kafeste tutma.\n[worried] Keklik yerde yürür, tel ayağını yorar.\n[calm] Geri saralım.\n[warm] Yerde eşelenirler. O yüzden kum ve saman ser.\n[gentle] Toz banyosu severler. O yüzden sığ bir kum kabı koy.\n[curious] Korkunca saklanır. O yüzden çam dalları yerleştir.\n[warm] Tohum yerler. O yüzden buğday, darı ve yeşillik ver.\n[gentle] Su şart. O yüzden sığ, devrilmeyen kap koy.\n[excited] İşte şimdi mutlu bir keklik!\n[curious] Ama keklik zıplayınca tavana çarpıyor.\n[worried] Hızlı havalanır, sert tavanda kafasını çarpar.\n[calm] Geri saralım.\n[gentle] Tavanı yumuşak tül ağla ört.\n[warm] Şimdi keklik çalıların arasında dinleniyor!\n[excited] Bunu evinde keklik olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKeklik yerde yaşayan bir hayvan: tel taban ayağını yorar, sert tavan da korkunca başını çarpmasına yol açar.\n❌ Çıplak tel taban, sert tavan\n✅ Kum ve saman zemin, toz banyosu, saklanma dalları, yumuşak tül tavan\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede dinleniyor? Yorumlara yaz 👇\nYarın: Kaz\n#minikyuvalar #keklik #evcilhayvan #hayvanseverler #bakım",
+    "ytTitle": "Kekliği Bu Kafeste Tutmak Büyük Hata mı?",
+    "ytDesc": "Keklik için doğru yuva nasıl kurulur? Zemin, toz banyosu, saklanma yeri ve beslenme.\nKum ve saman zemin, sığ kum kabı, çam dalları ve yumuşak tül tavan.\nBeslenme ve sağlık için mutlaka veterinere danış.\nYarın: Kaz\n#keklik #evcilhayvan #hayvanbakımı #minikyuvalar #hayvanlar",
+    "ytTags": "keklik, keklik bakımı, keklik kafesi, keklik yuvası, evcil hayvan, hayvan bakımı, keklik beslenmesi, toz banyosu, minik yuvalar, doğru yuva"
+   },
+   "cover": {
+    "hook": [
+     "KEKLİĞİ",
+     "KAFESE Mİ?!",
+     "ÇOĞU KİŞİ BUNU YANLIŞ YAPIYOR"
+    ],
+    "color": "#D98E3F"
+   },
+   "scene": {
+    "wrong": "Çıplak metal tel tabanlı, sert ve alçak tavanlı kafeste tek başına bir keklik; içeride saklanacak yer ve kum yok, yalnızca küçük bir yem kabı var.",
+    "right": "1) Tabana kalın kum ve saman tabakası 2) Köşede sığ kum kabı (toz banyosu) 3) Çam dalları ve saklanma köşesi 4) Kapta buğday, darı ve taze yeşillik 5) Sığ, devrilmeyen su kabı",
+    "twist": "Keklik korkunca hızla yukarı havalanıp sert tavana çarpıyor; çözüm olarak tavan yumuşak tül ağla örtülüyor.",
+    "env": "Sıcak ışıklı bir bahçe kenarı kulübesi, içinde kum ve saman zemin, doğal dallar"
+   }
   }
  ],
  "topics": [
