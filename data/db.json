@@ -12896,7 +12896,8 @@
    "title": "Ördek yavrusu",
    "category": "Ördek yavrusu",
    "status": "bekliyor",
-   "notes": "Kanca: Küvette sürekli suda\nOrtam: Banyo → bahçe\nPlanlı: 19 Ara sabah"
+   "notes": "Kanca: Küvette sürekli suda\nOrtam: Banyo → bahçe\nPlanlı: 19 Ara sabah",
+   "requests": 2
   },
   {
    "id": "mkt-07",
@@ -13248,7 +13249,7 @@
    "category": "Kaz",
    "status": "bekliyor",
    "notes": "",
-   "requests": 2
+   "requests": 3
   },
   {
    "id": "mkt-mxu56wo1",
@@ -13315,7 +13316,7 @@
    "category": "Lepistes",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 5
+   "requests": 6
   },
   {
    "id": "mkt-r99216760",
@@ -13323,6 +13324,16 @@
    "order": 42,
    "title": "Örümcek",
    "category": "Örümcek",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 2
+  },
+  {
+   "id": "mkt-r20357228",
+   "channel": "minik",
+   "order": 43,
+   "title": "Sincap",
+   "category": "Sincap",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
    "requests": 1
@@ -14600,58 +14611,102 @@
  },
  "comments": {
   "done": [
+   "17872227303692718",
+   "17892510249488273",
    "17894933733620593",
+   "17896982655621686",
+   "17911997745672385",
+   "17912777964334525",
+   "17915615994305283",
+   "17919250071578812",
+   "17920398468500474",
    "17920477533554390",
    "17930289417450490",
+   "17970192642245018",
+   "17971397349207135",
    "17971592427227832",
    "17972830899216760",
+   "17972959140208834",
    "17975186894961079",
+   "17975197985962367",
    "17980111935151736",
+   "17984051201921801",
    "17984401736923076",
+   "17984789367135020",
+   "17985037859918722",
    "17988897260897261",
    "17992198626108674",
+   "17992584137881767",
    "17996997219073708",
    "18003502598829500",
+   "18003961992020349",
+   "18009361650000979",
+   "18023263919954629",
+   "18023379395950698",
+   "18024803420957338",
    "18028652384945019",
    "18031606181923775",
    "18033185042923825",
+   "18039842285669813",
    "18042864732473567",
+   "18070607609512171",
    "18071305682739786",
    "18080441366758299",
+   "18081444947759365",
+   "18084481577734347",
    "18086230217380913",
+   "18086579420357228",
    "18086589920348441",
    "18086843960347813",
    "18086938217720649",
+   "18096215111294344",
    "18098050451705033",
+   "18099349358404907",
    "18102839159555603",
+   "18109135175009953",
+   "18112403680967636",
    "18115058513354663",
    "18116471618223679",
    "18119695741852778",
    "18120053288136896",
+   "18122531018089759",
    "18123615356002857",
+   "18124461968060819",
    "18125341888978387",
+   "18126497179966006",
    "18128005453909326",
    "18128622760916726",
    "18129628072711355",
    "18129690913934595",
+   "18130785889992791",
+   "18131124046910814",
    "18133191509490065",
    "18133289048511119",
+   "18133808486478301",
+   "18136823386765894",
+   "18137510461774690",
    "18143243185658096",
    "18152241742497038",
    "18152839345573832",
    "18156981217530196",
+   "18159972721477629",
    "18161053372524150",
+   "18176134711410504",
    "18199859173403272",
+   "18204136111382275",
    "18205808812381088",
    "18223833418357268",
    "18228274303342520",
    "18361826701218157",
    "18366950797221880",
+   "18403956835163257",
+   "18418364038089741",
    "18419690986095200",
    "18456895414192277",
    "18474150139137070",
    "18484544761137876",
-   "18523097563101106"
+   "18523097563101106",
+   "18656486878050874"
   ],
   "log": [
    {
@@ -14813,8 +14868,88 @@
     "text": "Guppy Lepistes yapar misin",
     "reply": "Lepistes sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "alim.iracakmercan",
+    "text": "Lepistes yaparmısın takipteyim",
+    "reply": "Lepistes sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "sumeyra.temiz_kardas",
+    "text": "Sultan papağanı yap",
+    "reply": "Sultan papağanı için video hazırladık bile 🐾 6 gün önce paylaştık, profilimize göz at!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "goktug3851",
+    "text": "Abi kaz yaparmısın❤️",
+    "reply": "Listemizde var! Kaz çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "nathan_drake_olucam_31_tr",
+    "text": "Bukalemun gelsin artık",
+    "reply": "Çok yakında! Bukalemun videosu bugün geliyor 🐾 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "shitpostistan44",
+    "text": "Zıplayan örümcek yaparmısın kral",
+    "reply": "Listemizde var! Örümcek çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "nathan_drake_olucam_31_tr",
+    "text": "Bukalemun gelsin artık",
+    "reply": "Bukalemun videosu bugün yayında 🐾 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "nezih_evkin",
+    "text": "Abi ördek gelsinn ördek alıcam🦆",
+    "reply": "Listemizde var! Ördek yavrusu çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "hazelnut_chucky",
+    "text": "Jako papağan olsunnnnnnnnnnnnnnn❤️",
+    "reply": "Sultan papağanı için video hazırladık bile 🐾 6 gün önce paylaştık, profilimize göz at!",
+    "new": false
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "hatice_sahin_5454",
+    "text": "Sincap olurmu",
+    "reply": "Harika fikir! Sincap listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
+    "new": true
+   },
+   {
+    "at": "2026-12-20 08:06",
+    "ch": "minik",
+    "user": "dorukyanidodo",
+    "text": "Abi yılan için teraryum yapabilir misin??",
+    "reply": "Mısır yılanı için video hazırladık bile 🐾 Dün paylaştık, profilimize göz at!",
+    "new": false
    }
   ],
-  "checked": "2026-12-19 23:05"
+  "checked": "2026-12-20 08:06"
  }
 }
