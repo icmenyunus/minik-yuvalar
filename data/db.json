@@ -9987,7 +9987,221 @@
    "date": "2026-12-22",
    "time": "10:15",
    "hookType": "abi_sahne",
-   "updated": "2026-12-21T04:48:49"
+   "updated": "2026-12-21T04:52:40",
+   "script": "[confident] Avel ıslak telefonu pirinç dolu kaseye gömüyo. Avel diyo ki: Abi telefon ıslandı, pirince koydum, suyunu çeker çıkar.\n\n[annoyed] Olum mal mısın? [sarcastic] Pirinç telefonun içindeki suyu çekmez, sen sadece vakit kaybediyosun.\n\nBak şimdi, [serious] pirincin telefonun içindeki suyu çektiğine dair güvenilir bir kanıt yok. Apple gibi üreticiler pirinç önermiyo.\n\n[curious] Üstelik pirinç tozu ve nişastası şarj girişine kaçabiliyo. [mischievously] İş düzelmiyo, kirleniyo.\n\n[dramatic] Asıl zarar sonra geliyo. [whispers] Telefon açıkken ya da şarjdayken kısa devre yapıyo, paslanma başlıyo.\n\nKural basit: Hemen kapat. Kılıfı çıkar, kuru bezle sil. Şarja takma, havadar yerde beklet.\n\n[chuckles] Telefonu suya düşürüp pirince gömen diğer avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ PİRİNCE GÖMDÜM",
+     "SUYUNU ÇEKER!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "avel",
+     "PİRİNÇ KASESİ"
+    ],
+    "olum": {
+     "chip": [
+      "PİRİNÇ İŞE YARAMAZ",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "pirinç",
+      "SU İÇERDE KALIR",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "chips": [
+       [
+        "kanıt",
+        "KANIT YOK",
+        "red",
+        "x"
+       ],
+       [
+        "üreticiler",
+        "ÜRETİCİ ÖNERMİYO",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "islak_telefonu_pirince_k_s1",
+       "args": {}
+      }
+     },
+     {
+      "chips": [
+       [
+        "tozu",
+        "PİRİNÇ TOZU",
+        "amber"
+       ],
+       [
+        "şarj",
+        "GİRİŞİ TIKAR",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "islak_telefonu_pirince_k_s2",
+       "args": {}
+      }
+     },
+     {
+      "chips": [
+       [
+        "şarjdayken",
+        "ŞARJDA KISA DEVRE",
+        "red",
+        "x"
+       ],
+       [
+        "paslanma",
+        "PASLANMA BAŞLAR",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "islak_telefonu_pirince_k_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "hemen",
+      "1) HEMEN KAPAT"
+     ],
+     [
+      "kılıfı",
+      "2) KILIFI ÇIKAR, SİL"
+     ],
+     [
+      "beklet",
+      "3) ŞARJ YOK, HAVADA BEKLET"
+     ]
+    ],
+    "end": [
+     "PİRİNCE GÖMEN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "orange",
+     "l1": "ABİ PİRİNCE KOY",
+     "l2": "SUYUNU ÇEKER!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "rice_bowl",
+      "args": {}
+     },
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "hold",
+      "dur": 1.6,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "pirinç",
+      "do": "show",
+      "dur": 1.4,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "çeker",
+      "do": "thumbs_up",
+      "dur": 1.5,
+      "face": "wink",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "mal",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "vakit",
+      "do": "oops",
+      "dur": 1.6,
+      "face": "shy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "hemen",
+      "do": "point_up",
+      "dur": 1.5,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kılıfı",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "şarja",
+      "do": "no_no",
+      "dur": 1.5,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "telefonu",
+      "do": "arms_cross",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "islak_telefonu_pirince_k_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi telefon ıslandı, pirince koydum, suyunu çeker\" 📱\nTelefonu suya düşüren arkadaşına gönder 👇\n\nIslak telefonu pirince gömmek işe yaramıyo. Pirincin telefonun içindeki suyu çektiğine dair güvenilir bir kanıt yok, Apple gibi üreticiler de pirinç önermiyo.\n\nPirinç tozu şarj girişine kaçabilir. Asıl zarar da telefon açıkken ya da şarjdayken kısa devre ve paslanmayla gelir.\n\nIslak telefon ne yapılır? Hemen kapat, kılıfı çıkar, kuru bezle sil, şarja takma, havadar yerde beklet. Sorun sürerse servise götür.\n\nTelefonu pirince gömen o avele at gitsin. 👇\n\nSen de telefonu pirince gömdün mü? Yorumlara yaz 👇",
+    "ig_tags": "#avel #ıslaktelefon #telefon #pirinç #telefonsuyadüştü",
+    "yt_title": "Islak telefonu pirince koymak işe yarar mı? 📱 #shorts",
+    "yt_desc": "Islak telefonu pirince gömmek yaygın bir alışkanlık ama pirincin telefonun içindeki suyu çektiğine dair güvenilir bir kanıt yok. Apple gibi üreticiler de bu yöntemi önermiyo. Pirinç tozu şarj girişine kaçabilir.\n\nSuya düşen telefonda önce cihazı kapat, kılıfı çıkar, kuru bezle sil, şarja takma ve havadar bir yerde beklet. Sorun sürerse yetkili servise başvur.\n\nTakip et, telefonu suya düşüren arkadaşına gönder.\n\n#avel #shorts #telefon #ıslaktelefon",
+    "yt_tags": "ıslak telefon, telefon suya düştü, pirinç işe yarar mı, ıslak telefon ne yapılır, telefon suya düşerse, telefon kurutma, telefon su zararı, avel, shorts",
+    "yt_hashtags": "#avel #shorts #telefon #ıslaktelefon #pirinç #teknoloji #ipucu",
+    "tt_desc": "Islak telefonu pirince koymak işe yarar mı? Pirincin telefonun içindeki suyu çektiğine dair güvenilir bir kanıt yok. Önce kapat, şarja takma, havadar yerde beklet.",
+    "tt_tags": "#telefon #ıslaktelefon #pirinç #telefonsuyadüştü #avel"
+   }
   },
   {
    "id": "mk-1221044848-81",
