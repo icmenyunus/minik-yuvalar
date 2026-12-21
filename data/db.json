@@ -13716,7 +13716,8 @@
    "title": "Süs faresi",
    "category": "Süs faresi",
    "status": "bekliyor",
-   "notes": "Kanca: Tek başına, kafes boş\nOrtam: Çocuk odası\nPlanlı: 21 Ara akşam"
+   "notes": "Kanca: Tek başına, kafes boş\nOrtam: Çocuk odası\nPlanlı: 21 Ara akşam",
+   "requests": 2
   },
   {
    "id": "mkt-12",
@@ -13734,7 +13735,8 @@
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
    "status": "bekliyor",
-   "notes": "Kanca: Soğuk odada, kış uykusuna yatıyor\nOrtam: Yatak odası\nPlanlı: 22 Ara akşam"
+   "notes": "Kanca: Soğuk odada, kış uykusuna yatıyor\nOrtam: Yatak odası\nPlanlı: 22 Ara akşam",
+   "requests": 2
   },
   {
    "id": "mkt-14",
@@ -14113,7 +14115,7 @@
    "category": "Sincap",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 1
+   "requests": 2
   },
   {
    "id": "mkt-r00157122",
@@ -14131,6 +14133,36 @@
    "order": 41,
    "title": "Gelincik",
    "category": "Gelincik",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r27419160",
+   "channel": "minik",
+   "order": 42,
+   "title": "Şeker planör",
+   "category": "Şeker planör",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r28001585",
+   "channel": "minik",
+   "order": 43,
+   "title": "Degu",
+   "category": "Degu",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r85237244",
+   "channel": "minik",
+   "order": 44,
+   "title": "Tilki",
+   "category": "Tilki",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
    "requests": 1
@@ -15501,10 +15533,12 @@
  "comments": {
   "done": [
    "17872227303692718",
+   "17885989404631222",
    "17892510249488273",
    "17893821648479485",
    "17894933733620593",
    "17896982655621686",
+   "17906923209378615",
    "17911997745672385",
    "17912777964334525",
    "17915615994305283",
@@ -15517,6 +15551,7 @@
    "17922081084265987",
    "17922299562556424",
    "17924448501466281",
+   "17926497903462078",
    "17929054650448774",
    "17930289417450490",
    "17930651598440581",
@@ -15588,7 +15623,9 @@
    "18039842285669813",
    "18040642979850873",
    "18042864732473567",
+   "18045102587890115",
    "18049439540827086",
+   "18049759568832860",
    "18063507617805546",
    "18070607609512171",
    "18071305682739786",
@@ -15639,6 +15676,7 @@
    "18119695741852778",
    "18119933810157827",
    "18120053288136896",
+   "18120270272034161",
    "18120543221037422",
    "18122531018089759",
    "18122571386596309",
@@ -15657,6 +15695,7 @@
    "18129690913934595",
    "18130785889992791",
    "18131124046910814",
+   "18131405929913820",
    "18132038338882599",
    "18132074501298588",
    "18133191509490065",
@@ -15677,6 +15716,7 @@
    "18141771970735637",
    "18142675351659665",
    "18143243185658096",
+   "18145171474627070",
    "18145312390716940",
    "18147200236621843",
    "18148121296720556",
@@ -15689,6 +15729,7 @@
    "18182920708452288",
    "18184620709429717",
    "18185699818437096",
+   "18191647327419160",
    "18199859173403272",
    "18204136111382275",
    "18205808812381088",
@@ -15703,6 +15744,7 @@
    "18356985043253033",
    "18361826701218157",
    "18366950797221880",
+   "18389414485237244",
    "18395176021234227",
    "18403956835163257",
    "18418364038089741",
@@ -15717,7 +15759,8 @@
    "18516308701096965",
    "18523097563101106",
    "18600187462069645",
-   "18656486878050874"
+   "18656486878050874",
+   "18658318528001585"
   ],
   "log": [
    {
@@ -16079,8 +16122,64 @@
     "text": "Yılanlar hakkında video gelsin acil",
     "reply": "Mısır yılanı videomuz zaten yayında 🐾 2 gün önce paylaştık, profilimizde bulabilirsin!",
     "new": false
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Şeker planör",
+    "reply": "Harika fikir! Şeker planör listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
+    "new": true
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Degu",
+    "reply": "Not aldık! Degu videosu listede 🐾 Takipte kal, gelince görürsün!",
+    "new": true
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Sincap",
+    "reply": "Listemizde var! Sincap çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Kirpi",
+    "reply": "Cüce kirpi sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "ara papağanı",
+    "reply": "Sultan papağanı videomuz zaten yayında 🐾 7 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Fare",
+    "reply": "Listemizde var! Süs faresi çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
+   },
+   {
+    "at": "2026-12-21 20:05",
+    "ch": "minik",
+    "user": "batu_akcy_35",
+    "text": "Abi Evcil tilki",
+    "reply": "Not aldık! Tilki videosu listede 🐾 Takipte kal, gelince görürsün!",
+    "new": true
    }
   ],
-  "checked": "2026-12-21 19:05"
+  "checked": "2026-12-21 20:05"
  }
 }
