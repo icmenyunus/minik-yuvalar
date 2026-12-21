@@ -9973,6 +9973,32 @@
    "release": "v-mk-1220140124-79",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKeklik yerde yaşayan bir hayvan: tel taban ayağını yorar, sert tavan da korkunca başını çarpmasına yol açar.\n❌ Çıplak tel taban, sert tavan\n✅ Kum ve saman zemin, toz banyosu, saklanma dalları, yumuşak tül tavan\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki nerede dinleniyor? Yorumlara yaz 👇\nYarın: Kaz\n#minikyuvalar #keklik #evcilhayvan #hayvanseverler #bakım",
    "issue": 41
+  },
+  {
+   "id": "av-1221044848-80",
+   "channel": "avel",
+   "no": 56,
+   "title": "Islak telefonu pirince koymak işe yarar mı?",
+   "category": "Telefon",
+   "topicId": "avel-v16",
+   "notes": "Kime gönderilir: Telefonu suya düşüren arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-22",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1221044848-81",
+   "channel": "minik",
+   "no": 25,
+   "title": "Kaz",
+   "category": "Kaz",
+   "topicId": "mkt-mxu562ha",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-22",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -12814,8 +12840,9 @@
    "title": "Islak telefonu pirince koymak işe yarar mı?",
    "category": "Telefon",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Telefonu suya düşüren arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Telefonu suya düşüren arkadaşına",
+   "videoId": "av-1221044848-80"
   },
   {
    "id": "avel-v17",
@@ -13517,9 +13544,10 @@
    "order": 1,
    "title": "Kaz",
    "category": "Kaz",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "requests": 3
+   "requests": 3,
+   "videoId": "mk-1221044848-81"
   },
   {
    "id": "mkt-mxu56wo1",
