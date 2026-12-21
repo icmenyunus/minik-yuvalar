@@ -9738,12 +9738,12 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v15",
    "notes": "Kime gönderilir: Her gün saç yıkayan arkadaşına",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-21",
    "time": "18:15",
    "hookType": "abi_direkt",
-   "updated": "2026-12-20T14:07:23",
+   "updated": "2026-12-21T18:15:15",
    "script": "Abi her gün yıkayınca saçım dökülüyo, elimde tutam kalıyo. [dramatic] Avel diyo ki: haftada iki yıkarım, dökülmesin.\n\n[annoyed] Olum mal mısın? O saçlar zaten dökülmüştü, yıkamak sadece onları alıyo.\n\nBak şimdi, [curious] insan her gün yaklaşık elli ile yüz tel saç döker. [serious] Bu normal.\n\n[sarcastic] Yıkamayınca o saçlar kafanda birikiyo. Üç gün sonra hepsi birden elinde kalıyo, sen de dökülüyo sanıyosun.\n\n[whispers] Asıl sorun yağ ve kepek birikmesi olabilir. Kaşıntı ve tahriş yapabilir.\n\nKural basit: [confident] Ilık su, hafif şampuan. Kafa derisini tırnakla değil parmak ucuyla ov. Saç çok dökülüyosa doktora git.\n\n[mischievously] Her gün saç yıkayan diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -9941,7 +9941,11 @@
    },
    "release": "v-av-1220140124-78",
    "caption": "\"Abi her gün saç yıkayınca saçım dökülüyo\" 🚿\nGünaşırı yıkamayı marifet sanan arkadaşına gönder 👇\n\nGünde elli ile yüz tel saç dökmek normal. Yıkamasan da o saçlar dökülüyo, sadece kafanda birikiyo ve üç gün sonra toplu halde elinde kalıyo.\n\nSaçı her gün yıkamak saç döker mi diye soruyosan: tek başına yıkamak dökmez. Ilık su ve hafif şampuan yeterli. Yağ ve kepek birikirse kaşıntı yapabilir. Saç gözle görülür derecede çok dökülüyosa bir dermatoloğa git.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #saçdökülmesi #saçbakımı #şampuan #saçyıkamak",
-   "issue": 40
+   "issue": 40,
+   "igId": "18112111712258381",
+   "igUrl": "https://www.instagram.com/reel/DhNwZgTN288/",
+   "postedAt": "2026-12-21 18:15",
+   "error": ""
   },
   {
    "id": "mk-1220140124-79",
