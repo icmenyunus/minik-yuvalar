@@ -10252,6 +10252,32 @@
    "release": "v-mk-1221044848-81",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKaz yemini suyla yutar, başını suya daldırıp burnunu temizler.\n❌ Tek kaz, sığ kap, ıslak saman\n✅ İki kaz, derin leğen, çim ve kaz yemi, kuru saman, kapalı kulübe\nKaydet, hayvanı olan arkadaşına gönder.\nSenin kazın suyu en çok nerede döküyor? Yorumlara yaz 👇\nYarın: Köpek balığı\n#minikyuvalar #kaz #evcilhayvan #hayvanbakımı #çiftlikhayvanları",
    "issue": 43
+  },
+  {
+   "id": "av-1221140130-82",
+   "channel": "avel",
+   "no": 57,
+   "title": "Sıcak yemeği buzdolabına koymak bozar mı?",
+   "category": "Ev",
+   "topicId": "avel-v17",
+   "notes": "Kime gönderilir: Tencerenin soğumasını bekleyen annene",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-22",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1221140130-83",
+   "channel": "minik",
+   "no": 26,
+   "title": "İguana",
+   "category": "İguana",
+   "topicId": "mkt-r45573832",
+   "notes": "İzleyici isteği",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-22",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -13104,8 +13130,9 @@
    "title": "Sıcak yemeği buzdolabına koymak bozar mı?",
    "category": "Ev",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Tencerenin soğumasını bekleyen annene"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Tencerenin soğumasını bekleyen annene",
+   "videoId": "av-1221140130-82"
   },
   {
    "id": "avel-v18",
@@ -13846,9 +13873,10 @@
    "order": 0,
    "title": "İguana",
    "category": "İguana",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "İzleyici isteği",
-   "requests": 10
+   "requests": 10,
+   "videoId": "mk-1221140130-83"
   },
   {
    "id": "mkt-r98829500",
