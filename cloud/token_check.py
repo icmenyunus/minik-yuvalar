@@ -38,7 +38,13 @@ def main():
         if not tok: continue
         try:
             if tok.startswith("EAA"):
-                text, days = describe(tok)
+                try: text, days = describe(tok)
+                except RuntimeError as e:
+                    if "#100" not in str(e): raise
+                    # [FIX] sistem kullanıcısı anahtarı debug_token'a kendini sorduramıyo (#100) → yanlış alarm veriyodu.
+                    #       Bunun yerine anahtarın çalıştığını doğrula; sistem kullanıcısı anahtarları süresiz.
+                    _get("https://graph.facebook.com/v23.0/me?" + urllib.parse.urlencode({"fields": "id", "access_token": tok}))
+                    text, days = "süresiz (sistem kullanıcısı, çalışıyor)", None
                 state = "uyari" if days is not None and days < WARN_DAYS else "ok"
                 print(f"{name}\t{state}\tbitiş: {text}")
             else:
