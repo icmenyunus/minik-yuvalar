@@ -10266,7 +10266,165 @@
    "date": "2026-12-22",
    "time": "18:15",
    "hookType": "abi_direkt",
-   "updated": "2026-12-21T14:01:32"
+   "updated": "2026-12-21T14:05:26",
+   "script": "Abi sıcak yemeği dolaba koyarsam bozulur, sabaha kadar tencere soğusun. [confident] Avel diyo ki: \"Tezgâhta uyusun, sabah koyarım.\"\n\n[annoyed] Olum mal mısın? [serious] Yemeği bozan dolap değil, tezgâhta bekleyen saatler.\n\nBak şimdi, yemek iki saatten fazla dışarıda kalmasın. [mysterious] Bakteriler ılık yerde hızla çoğalıyo.\n\n[sighs] Büyük tencereyi komple koyma. [curious] Küçük, yayvan kaplara böl, içi çabuk soğusun.\n\n[whispers] Dolap biraz ısınır diye korkuyosan, kapları sıkıştırma, hava dolaşsın. [chuckles] Dolap bunun için çalışıyo.\n\nKural basit: Yemeği iki saat içinde dolaba al. Küçük kaplara böl. Sabaha bırakma.\n\n[mischievously] Tencerenin soğumasını bekleyen annen gibi avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ SICAK YEMEK",
+     "DOLABA GİRMEZ!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "tencere",
+     "TENCERE TEZGÂHTA"
+    ],
+    "olum": {
+     "chip": [
+      "TEZGÂHTA BEKLEMEK",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "dolap",
+      "DOLAP SUÇSUZ",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "chips": [],
+      "prop": {
+       "name": "sicak_yemegi_buzdolabina_s1",
+       "args": {}
+      }
+     },
+     {
+      "chips": [],
+      "prop": {
+       "name": "sicak_yemegi_buzdolabina_s2",
+       "args": {}
+      }
+     },
+     {
+      "chips": [],
+      "prop": {
+       "name": "sicak_yemegi_buzdolabina_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "iki",
+      "1) İKİ SAAT İÇİNDE DOLABA"
+     ],
+     [
+      "küçük",
+      "2) KÜÇÜK KAPLARA BÖL"
+     ],
+     [
+      "sabaha",
+      "3) SABAHA BIRAKMA"
+     ]
+    ],
+    "end": [
+     "TENCEREYİ BEKLETEN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "orange",
+     "l1": "ABİ SICAK YEMEK",
+     "l2": "DOLABA GİRMEZ!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "prop": {
+      "name": "rice_bowl",
+      "args": {}
+     },
+     "focus": [
+      0.5,
+      0.4
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "abi",
+      "do": "arms_cross",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "diyo",
+      "do": "explain",
+      "dur": 2.4,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "mal",
+      "do": "facepalm",
+      "dur": 2.5,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 2.0,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "küçük",
+      "do": "explain",
+      "dur": 2.0,
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "sabaha",
+      "do": "no_no",
+      "dur": 1.5,
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "tencerenin",
+      "do": "shrug",
+      "dur": 2.0,
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "laugh",
+      "dur": 2.0,
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "sicak_yemegi_buzdolabina_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi sıcak yemeği dolaba koyarsam bozulur\" 🍲\nTencerenin soğumasını bekleyen annene gönder 👇\n\nSıcak yemeği buzdolabına koymak yemeği bozmaz. Asıl sorun yemeğin tezgâhta saatlerce beklemesi.\n\nGenel kural: yemeği en geç iki saat içinde dolaba al. Büyük tenceredeysen küçük, yayvan kaplara böl, böylece içi çabuk soğur.\n\nKapları sıkıştırma, hava dolaşsın. Sıcak yemek buzdolabına konur mu diye soranlara cevap bu.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #yemekgüvenliği #buzdolabı #mutfak #pratikbilgiler",
+    "yt_title": "Sıcak yemeği buzdolabına koymak bozar mı? 🍲 #shorts",
+    "yt_desc": "Sıcak yemeği buzdolabına koymak yemeği bozmaz. Asıl risk, yemeğin oda sıcaklığında uzun süre beklemesi. Genel öneri yemeği en geç iki saat içinde dolaba almak ve büyük tencereyi küçük, yayvan kaplara bölmek.\n\nKapları sıkıştırmadan, hava dolaşacak şekilde yerleştirmek yemeğin daha çabuk soğumasına yardım eder.\n\nTakip et, tencerenin soğumasını bekleyen annene gönder.\n\n#avel #yemekgüvenliği #buzdolabı #shorts",
+    "yt_tags": "sıcak yemek buzdolabı, yemek soğutma, yemek güvenliği, yemek bozulur mu, tencere soğutma, buzdolabı kullanımı, mutfak ipuçları, yemek saklama, avel, shorts",
+    "yt_hashtags": "#avel #shorts #yemekgüvenliği #buzdolabı #mutfak #yemeksaklama #pratikbilgiler",
+    "tt_desc": "Sıcak yemeği buzdolabına koymak bozar mı? Yemeği iki saat içinde dolaba almak ve küçük kaplara bölmek genel kural, tezgâhta sabahlatmak asıl sorun.",
+    "tt_tags": "#yemekgüvenliği #buzdolabı #mutfak #yemeksaklama #avel",
+    "notes": "Sabit yorum gerekmiyor (klasik stil). Bilgi genel gıda güvenliği önerilerine dayanıyo: iki saat kuralı ve yayvan kaplara bölme."
+   }
   },
   {
    "id": "mk-1221140130-83",
