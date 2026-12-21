@@ -10219,7 +10219,28 @@
    "date": "2026-12-22",
    "time": "10:15",
    "hookType": "ters",
-   "updated": "2026-12-21T04:54:20"
+   "updated": "2026-12-21T04:54:54",
+   "script": "[curious] Kazının yemini su kabının yanına koy.\n[serious] Kazlar yemeği suyla yutar.\n[calm] Geri saralım.\n[confident] Kazlar sürü sever, o yüzden iki kaz al.\n[gentle] Başını suya daldırır, o yüzden derin leğen koy.\n[warm] Kazlar otçuldur, o yüzden çim ve kaz yemi ver.\n[calm] Yere yatarlar, o yüzden kuru saman ser.\n[serious] Geceleri tilki gelir, o yüzden kapalı kulübe kur.\n[excited] İşte şimdi mutlu bir kaz!\n[curious] Ama kaz leğeni sıçratıp samanı ıslatıyor.\n[annoyed] Islak saman küflenir.\n[calm] Geri saralım.\n[gentle] Leğen yemin yanında, kulübeden uzakta olsun.\n[warm] Şimdi kazlar kuru kulübede huzurla uyuyor!\n[excited] Bunu evinde kaz olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\nKaz yemini suyla yutar, başını suya daldırıp burnunu temizler.\n❌ Tek kaz, sığ kap, ıslak saman\n✅ İki kaz, derin leğen, çim ve kaz yemi, kuru saman, kapalı kulübe\nKaydet, hayvanı olan arkadaşına gönder.\nSenin kazın suyu en çok nerede döküyor? Yorumlara yaz 👇\nYarın: Köpek balığı\n#minikyuvalar #kaz #evcilhayvan #hayvanbakımı #çiftlikhayvanları",
+    "ytTitle": "Kazın yemini suyun yanına koy: neden?",
+    "ytDesc": "Kazlar yemeği suyla yutar, bu yüzden su ve yem yan yana olmalı.\nAma ıslak saman küflenir, leğeni kulübeden uzağa koy.\nÇim, kaz yemi, kuru saman ve kapalı kulübe ile doğru kaz yuvası.\nKazlar sürü hayvanıdır, tek başına tutma.\n#kaz #evcilhayvan #minikyuvalar #hayvanbakımı #çiftlik",
+    "ytTags": "kaz, kaz bakımı, kaz yuvası, kaz neyle beslenir, evcil kaz, kaz kulübesi, hayvan bakımı, çiftlik hayvanları, minik yuvalar, evcil hayvan"
+   },
+   "cover": {
+    "hook": [
+     "KAZIN YEMİNİ",
+     "SUYA YAKIN MI?!",
+     "CEVAP ŞAŞIRTACAK"
+    ],
+    "color": "#4DB6E2"
+   },
+   "scene": {
+    "wrong": "Tek bir kaz, küçük kapalı bir kafeste; sığ bir tabakta az su, yanında ekmek parçaları, zemin çıplak.",
+    "right": "Çimenli bahçe köşesi; ikinci bir kaz; derin geniş plastik leğen; yanında yem kabında taze çim ve kaz yemi; zemine kuru saman; tahta kapalı kulübe.",
+    "twist": "Leğen kulübenin hemen yanında; kaz suyu sıçratıp samanı ıslatıyor, saman küflenmeye başlıyor. Çözüm: leğeni kulübeden uzağa, çakıllı zemine al.",
+    "env": "Ev arkasındaki küçük çimenli bahçe, sabah ışığı"
+   }
   }
  ],
  "topics": [
