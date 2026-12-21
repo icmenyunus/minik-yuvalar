@@ -10440,7 +10440,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-22",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "yanilgi",
+   "updated": "2026-12-21T14:07:36"
   }
  ],
  "topics": [
