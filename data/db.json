@@ -10277,12 +10277,12 @@
    "category": "Ev",
    "topicId": "avel-v17",
    "notes": "Kime gönderilir: Tencerenin soğumasını bekleyen annene",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-22",
    "time": "18:15",
    "hookType": "abi_direkt",
-   "updated": "2026-12-21T14:07:34",
+   "updated": "2026-12-22T18:15:12",
    "script": "Abi sıcak yemeği dolaba koyarsam bozulur, sabaha kadar tencere soğusun. [confident] Avel diyo ki: \"Tezgâhta uyusun, sabah koyarım.\"\n\n[annoyed] Olum mal mısın? [serious] Yemeği bozan dolap değil, tezgâhta bekleyen saatler.\n\nBak şimdi, yemek iki saatten fazla dışarıda kalmasın. [mysterious] Bakteriler ılık yerde hızla çoğalıyo.\n\n[sighs] Büyük tencereyi komple koyma. [curious] Küçük, yayvan kaplara böl, içi çabuk soğusun.\n\n[whispers] Dolap biraz ısınır diye korkuyosan, kapları sıkıştırma, hava dolaşsın. [chuckles] Dolap bunun için çalışıyo.\n\nKural basit: Yemeği iki saat içinde dolaba al. Küçük kaplara böl. Sabaha bırakma.\n\n[mischievously] Tencerenin soğumasını bekleyen annen gibi avellere at gitsin.",
    "plan": {
     "hook": [
@@ -10443,7 +10443,11 @@
    },
    "release": "v-av-1221140130-82",
    "caption": "\"Abi sıcak yemeği dolaba koyarsam bozulur\" 🍲\nTencerenin soğumasını bekleyen annene gönder 👇\n\nSıcak yemeği buzdolabına koymak yemeği bozmaz. Asıl sorun yemeğin tezgâhta saatlerce beklemesi.\n\nGenel kural: yemeği en geç iki saat içinde dolaba al. Büyük tenceredeysen küçük, yayvan kaplara böl, böylece içi çabuk soğur.\n\nKapları sıkıştırma, hava dolaşsın. Sıcak yemek buzdolabına konur mu diye soranlara cevap bu.\n\nSen de böyle mi yapıyodun? Yorumlara yaz 👇\n\n#avel #yemekgüvenliği #buzdolabı #mutfak #pratikbilgiler",
-   "issue": 44
+   "issue": 44,
+   "igId": "18019882544813902",
+   "igUrl": "https://www.instagram.com/reel/DhQVHvhMWTv/",
+   "postedAt": "2026-12-22 18:15",
+   "error": ""
   },
   {
    "id": "mk-1221140130-83",
