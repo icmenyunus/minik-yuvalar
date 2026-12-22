@@ -10700,7 +10700,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-23",
-   "time": "10:15"
+   "time": "10:15",
+   "hookType": "sir",
+   "updated": "2026-12-22T06:46:48"
   }
  ],
  "topics": [
