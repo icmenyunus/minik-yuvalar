@@ -10475,6 +10475,32 @@
    "release": "v-mk-1221140130-83",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\nİguana küçük camda yaşamaz: tırmanır, güneşlenir, otla beslenir.\n❌ Küçük cam, böcek, lamba dala çok yakın\n✅ Yüksek terarya, dallar, ısıtma ve UVB lambası, yeşil yapraklar\n\nKaydet, hayvanı olan arkadaşına gönder.\n\nSenin iguanan en çok nerede güneşleniyor? Yorumlara yaz 👇\n\nYarın: Köpek balığı\n\n#minikyuvalar #iguana #evcilhayvan #teraryum #sürüngen",
    "issue": 45
+  },
+  {
+   "id": "av-1222064030-84",
+   "channel": "avel",
+   "no": 58,
+   "title": "Bankadan aradılar, kodu okudum",
+   "category": "Para",
+   "topicId": "avel-v18",
+   "notes": "Kime gönderilir: Telefonda kod okuyan teyzene",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-23",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1222064030-85",
+   "channel": "minik",
+   "no": 27,
+   "title": "Muhabbet kuşu 2",
+   "category": "Muhabbet kuşu 2",
+   "topicId": "mkt-15",
+   "notes": "Kanca: Yeni kuşu direkt kafese koymak\nOrtam: Salon\nPlanlı: 23 Ara akşam",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-23",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -13338,8 +13364,9 @@
    "title": "Bankadan aradılar, kodu okudum",
    "category": "Para",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Telefonda kod okuyan teyzene"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Telefonda kod okuyan teyzene",
+   "videoId": "av-1222064030-84"
   },
   {
    "id": "avel-v19",
@@ -13753,8 +13780,9 @@
    "order": 0,
    "title": "Muhabbet kuşu 2",
    "category": "Muhabbet kuşu 2",
-   "status": "bekliyor",
-   "notes": "Kanca: Yeni kuşu direkt kafese koymak\nOrtam: Salon\nPlanlı: 23 Ara akşam"
+   "status": "secildi",
+   "notes": "Kanca: Yeni kuşu direkt kafese koymak\nOrtam: Salon\nPlanlı: 23 Ara akşam",
+   "videoId": "mk-1222064030-85"
   },
   {
    "id": "mkt-16",
