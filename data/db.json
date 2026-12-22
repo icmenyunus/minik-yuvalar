@@ -10697,12 +10697,12 @@
    "category": "Muhabbet kuşu 2",
    "topicId": "mkt-15",
    "notes": "Kanca: Yeni kuşu direkt kafese koymak\nOrtam: Salon\nPlanlı: 23 Ara akşam",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2026-12-23",
    "time": "10:15",
    "hookType": "sir",
-   "updated": "2026-12-22T06:51:35",
+   "updated": "2026-12-22T06:51:37",
    "script": "[curious] Muhabbet kuşun yeni arkadaşını neden hep kovalıyor?\n[worried] Çünkü kafesini sahiplenir.\n[calm] Geri saralım.\n[serious] Yeni gelen hastalık taşıyabilir; o yüzden ayrı kafese koy.\n[calm] Birkaç hafta ayrı odada tutup veterinere göster.\n[warm] Tünemeyi sever, o yüzden farklı kalınlıkta dallar tak.\n[cheerful] Tohum sever, o yüzden muhabbet yemi ve brokoli ver.\n[gentle] Sesle tanışırlar, o yüzden sonra kafesleri yaklaştır.\n[confident] Yemde çekişebilirler, o yüzden geniş kafese iki yemlik tak.\n[excited] İşte şimdi mutlu bir muhabbet kuşu!\n[annoyed] Ama tek salıncak astın, ikisi atışıyor!\n[calm] Geri saralım.\n[serious] İkinci salıncağı as, yaralama olursa hemen ayır.\n[softly] Şimdi ikisi yan yana tüy kabartıyor.\n[warm] Bunu evinde muhabbet kuşu olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
     "ig": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Yeni muhabbet kuşunu direkt eskisinin kafesine koymak\n✅ Önce ayrı kafes, ayrı oda ve veteriner kontrolü\n✅ Sonra kafesleri yaklaştırıp yavaşça tanıştırmak\n✅ Ortak kafeste iki yemlik, iki salıncak\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninkiler ilk tanıştığında ne yaptı? Yorumlara yaz 👇\nYarın: Köpek balığı\n\n#minikyuvalar #muhabbetkuşu #muhabbetkuşubakımı #evcilhayvan #hayvanbakımı",
@@ -10725,7 +10725,8 @@
     "env": "Aydınlık salon: koltuk, kitaplık, perdeli pencere ve saksı bitkileri. Kafesler cereyandan ve doğrudan güneşten uzakta. Karantina için kapısı görünen ayrı bir çalışma odası. Video sonunda sahne boşaltılıp başa döner."
    },
    "release": "v-mk-1222064030-85",
-   "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Yeni muhabbet kuşunu direkt eskisinin kafesine koymak\n✅ Önce ayrı kafes, ayrı oda ve veteriner kontrolü\n✅ Sonra kafesleri yaklaştırıp yavaşça tanıştırmak\n✅ Ortak kafeste iki yemlik, iki salıncak\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninkiler ilk tanıştığında ne yaptı? Yorumlara yaz 👇\nYarın: Köpek balığı\n\n#minikyuvalar #muhabbetkuşu #muhabbetkuşubakımı #evcilhayvan #hayvanbakımı"
+   "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Yeni muhabbet kuşunu direkt eskisinin kafesine koymak\n✅ Önce ayrı kafes, ayrı oda ve veteriner kontrolü\n✅ Sonra kafesleri yaklaştırıp yavaşça tanıştırmak\n✅ Ortak kafeste iki yemlik, iki salıncak\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninkiler ilk tanıştığında ne yaptı? Yorumlara yaz 👇\nYarın: Köpek balığı\n\n#minikyuvalar #muhabbetkuşu #muhabbetkuşubakımı #evcilhayvan #hayvanbakımı",
+   "issue": 49
   }
  ],
  "topics": [
