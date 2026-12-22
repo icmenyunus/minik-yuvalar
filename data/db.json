@@ -10747,7 +10747,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-23",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "abi_direkt",
+   "updated": "2026-12-22T14:01:22"
   },
   {
    "id": "mk-1222140121-87",
