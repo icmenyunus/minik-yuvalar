@@ -9998,12 +9998,12 @@
    "category": "Telefon",
    "topicId": "avel-v16",
    "notes": "Kime gönderilir: Telefonu suya düşüren arkadaşına",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-22",
    "time": "10:15",
    "hookType": "abi_sahne",
-   "updated": "2026-12-21T04:54:19",
+   "updated": "2026-12-22T10:15:17",
    "script": "[confident] Avel ıslak telefonu pirinç dolu kaseye gömüyo. Avel diyo ki: Abi telefon ıslandı, pirince koydum, suyunu çeker çıkar.\n\n[annoyed] Olum mal mısın? [sarcastic] Pirinç telefonun içindeki suyu çekmez, sen sadece vakit kaybediyosun.\n\nBak şimdi, [serious] pirincin telefonun içindeki suyu çektiğine dair güvenilir bir kanıt yok. Apple gibi üreticiler pirinç önermiyo.\n\n[curious] Üstelik pirinç tozu ve nişastası şarj girişine kaçabiliyo. [mischievously] İş düzelmiyo, kirleniyo.\n\n[dramatic] Asıl zarar sonra geliyo. [whispers] Telefon açıkken ya da şarjdayken kısa devre yapıyo, paslanma başlıyo.\n\nKural basit: Hemen kapat. Kılıfı çıkar, kuru bezle sil. Şarja takma, havadar yerde beklet.\n\n[chuckles] Telefonu suya düşürüp pirince gömen diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -10220,7 +10220,11 @@
    },
    "release": "v-av-1221044848-80",
    "caption": "\"Abi telefon ıslandı, pirince koydum, suyunu çeker\" 📱\nTelefonu suya düşüren arkadaşına gönder 👇\n\nIslak telefonu pirince gömmek işe yaramıyo. Pirincin telefonun içindeki suyu çektiğine dair güvenilir bir kanıt yok, Apple gibi üreticiler de pirinç önermiyo.\n\nPirinç tozu şarj girişine kaçabilir. Asıl zarar da telefon açıkken ya da şarjdayken kısa devre ve paslanmayla gelir.\n\nIslak telefon ne yapılır? Hemen kapat, kılıfı çıkar, kuru bezle sil, şarja takma, havadar yerde beklet. Sorun sürerse servise götür.\n\nTelefonu pirince gömen o avele at gitsin. 👇\n\nSen de telefonu pirince gömdün mü? Yorumlara yaz 👇\n\n#avel #ıslaktelefon #telefon #pirinç #telefonsuyadüştü",
-   "issue": 42
+   "issue": 42,
+   "igId": "18191117422421106",
+   "igUrl": "https://www.instagram.com/reel/DhPeMf1p_pA/",
+   "postedAt": "2026-12-22 10:15",
+   "error": ""
   },
   {
    "id": "mk-1221044848-81",
