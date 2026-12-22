@@ -10487,7 +10487,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-23",
-   "time": "10:15"
+   "time": "10:15",
+   "hookType": "abi_sahne",
+   "updated": "2026-12-22T06:40:31"
   },
   {
    "id": "mk-1222064030-85",
