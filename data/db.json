@@ -10735,6 +10735,32 @@
    "release": "v-mk-1222064030-85",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Yeni muhabbet kuşunu direkt eskisinin kafesine koymak\n✅ Önce ayrı kafes, ayrı oda ve veteriner kontrolü\n✅ Sonra kafesleri yaklaştırıp yavaşça tanıştırmak\n✅ Ortak kafeste iki yemlik, iki salıncak\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninkiler ilk tanıştığında ne yaptı? Yorumlara yaz 👇\nYarın: Köpek balığı\n\n#minikyuvalar #muhabbetkuşu #muhabbetkuşubakımı #evcilhayvan #hayvanbakımı",
    "issue": 49
+  },
+  {
+   "id": "av-1222140121-86",
+   "channel": "avel",
+   "no": 59,
+   "title": "Kışın lastik basıncı kendiliğinden düşer mi?",
+   "category": "Araba / Kış",
+   "topicId": "avel-v19",
+   "notes": "Kime gönderilir: Lastiğe yazda bakan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-23",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1222140121-87",
+   "channel": "minik",
+   "no": 28,
+   "title": "Köpek balığı",
+   "category": "Köpek balığı",
+   "topicId": "mkt-mxu574mo",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-23",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -13609,8 +13635,9 @@
    "title": "Kışın lastik basıncı kendiliğinden düşer mi?",
    "category": "Araba / Kış",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Lastiğe yazda bakan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Lastiğe yazda bakan arkadaşına",
+   "videoId": "av-1222140121-86"
   },
   {
    "id": "avel-v20",
@@ -14306,8 +14333,9 @@
    "order": 1,
    "title": "Köpek balığı",
    "category": "Köpek balığı",
-   "status": "bekliyor",
-   "notes": ""
+   "status": "secildi",
+   "notes": "",
+   "videoId": "mk-1222140121-87"
   },
   {
    "id": "mkt-mxu589zg",
