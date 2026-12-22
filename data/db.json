@@ -14705,6 +14705,26 @@
    "status": "bekliyor",
    "notes": "İzleyici isteği",
    "requests": 1
+  },
+  {
+   "id": "mkt-r54047240",
+   "channel": "minik",
+   "order": 45,
+   "title": "Yengeç",
+   "category": "Yengeç",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r69639442",
+   "channel": "minik",
+   "order": 46,
+   "title": "Hindi",
+   "category": "Hindi",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
   }
  ],
  "settings": {
@@ -16112,6 +16132,7 @@
  "comments": {
   "done": [
    "17872227303692718",
+   "17879068569639442",
    "17885989404631222",
    "17892510249488273",
    "17893821648479485",
@@ -16271,6 +16292,7 @@
    "18124799018089495",
    "18124933778002440",
    "18125341888978387",
+   "18125385175760696",
    "18125982397989142",
    "18126497179966006",
    "18128005453909326",
@@ -16317,6 +16339,7 @@
    "18191647327419160",
    "18199859173403272",
    "18204136111382275",
+   "18204778927388141",
    "18205808812381088",
    "18223833418357268",
    "18224022805347691",
@@ -16346,7 +16369,8 @@
    "18523097563101106",
    "18600187462069645",
    "18656486878050874",
-   "18658318528001585"
+   "18658318528001585",
+   "18665888554047240"
   ],
   "log": [
    {
@@ -16772,8 +16796,24 @@
     "text": "sakallı ejder gelsin",
     "reply": "Listemizde var! Sakallı ejder çok yakında geliyor 🙏🏻 Takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-22 19:05",
+    "ch": "minik",
+    "user": "mehmet_eren_gunes77",
+    "text": "Yengeç",
+    "reply": "Not aldık! Yengeç videosu listede 🐾 Takipte kal, gelince görürsün!",
+    "new": true
+   },
+   {
+    "at": "2026-12-22 19:05",
+    "ch": "minik",
+    "user": "mehmet_eren_gunes77",
+    "text": "Hindi",
+    "reply": "Harika fikir! Hindi listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
+    "new": true
    }
   ],
-  "checked": "2026-12-22 18:05"
+  "checked": "2026-12-22 19:05"
  }
 }
