@@ -14505,7 +14505,7 @@
    "category": "Oscar balığı",
    "status": "bekliyor",
    "notes": "yorumlarda istendi",
-   "requests": 2
+   "requests": 3
   },
   {
    "id": "mkt-Crested_gecko-1797491807",
@@ -16322,6 +16322,7 @@
    "18140614639740935",
    "18141029209642400",
    "18141771970735637",
+   "18142088938730796",
    "18142675351659665",
    "18143243185658096",
    "18145171474627070",
@@ -16813,8 +16814,16 @@
     "text": "Hindi",
     "reply": "Harika fikir! Hindi listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
     "new": true
+   },
+   {
+    "at": "2026-12-22 21:05",
+    "ch": "minik",
+    "user": "efe_ctnkrn",
+    "text": "Oscar balığı gelsin artık🙌",
+    "reply": "Listemizde var! Oscar balığı çok yakında geliyor 🙏🏻 Takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-22 20:05"
+  "checked": "2026-12-22 21:05"
  }
 }
