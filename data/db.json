@@ -10489,7 +10489,7 @@
    "date": "2026-12-23",
    "time": "10:15",
    "hookType": "abi_sahne",
-   "updated": "2026-12-22T06:44:32",
+   "updated": "2026-12-22T06:46:44",
    "script": "[curious] Avel telefonda SMS kodunu okuyo. Avel diyo ki: [confident] Abi bankadan aradılar, vermesem param gidecekti!\n\n[annoyed] Olum mal mısın? O kodu okuyunca hesabının kapısını dolandırıcıya kendin açıyosun, paran gidebiliyo.\n\n[serious] Bak şimdi, banka senden telefonda SMS kodu istemez. Kart şifreni de istemez.\n\n[dramatic] Ekranda bankanın numarası görünse bile hemen inanma. Dolandırıcı o numarayı taklit edebiliyo.\n\n[mysterious] Seni korkutup acele ettiriyolar. [sighs] Gelen mesajda çoğu zaman neyi onayladığın yazıyo, ama panikle okumuyosun.\n\nKural basit: Kodu kimseye söyleme. Telefonu kapat, kartın arkasındaki numarayı kendin ara. [serious] Verdiysen hemen bankana haber ver.\n\n[mischievously] Telefonda kod okuyan teyzen gibi diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -10684,7 +10684,9 @@
     "yt_hashtags": "#avel #shorts #dolandırıcılık #smskodu #banka #güvenlik",
     "tt_desc": "Bankadan arayana SMS kodu verilir mi? Banka telefonda kod istemez; kapat ve bankanı kendin ara.",
     "tt_tags": "#dolandırıcılık #smskodu #bankacılık #telefondolandırıcılığı"
-   }
+   },
+   "release": "v-av-1222064030-84",
+   "caption": "\"Abi bankadan aradılar, kodu okudum\" 🤦\nTelefonda kod okuyan teyzene gönder 👇\n\nBankadan arayan biri SMS kodu isterse dikkat et. Banka senden telefonda SMS kodu ya da kart şifresi istemez.\n\nEkranda bankanın numarası görünmesi de güvenmeye yetmez, arayan numara taklit edilebiliyor.\n\nTelefonu kapat, kartının arkasındaki numarayı kendin ara. Kodu verdiysen vakit kaybetmeden bankanı ara.\n\nSana da böyle arayan oldu mu? Yorumlara yaz 👇\n\n#avel #dolandırıcılık #telefondolandırıcılığı #smskodu #bankacılık"
   },
   {
    "id": "mk-1222064030-85",
