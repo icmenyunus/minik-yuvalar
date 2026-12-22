@@ -10489,7 +10489,202 @@
    "date": "2026-12-23",
    "time": "10:15",
    "hookType": "abi_sahne",
-   "updated": "2026-12-22T06:40:31"
+   "updated": "2026-12-22T06:44:32",
+   "script": "[curious] Avel telefonda SMS kodunu okuyo. Avel diyo ki: [confident] Abi bankadan aradılar, vermesem param gidecekti!\n\n[annoyed] Olum mal mısın? O kodu okuyunca hesabının kapısını dolandırıcıya kendin açıyosun, paran gidebiliyo.\n\n[serious] Bak şimdi, banka senden telefonda SMS kodu istemez. Kart şifreni de istemez.\n\n[dramatic] Ekranda bankanın numarası görünse bile hemen inanma. Dolandırıcı o numarayı taklit edebiliyo.\n\n[mysterious] Seni korkutup acele ettiriyolar. [sighs] Gelen mesajda çoğu zaman neyi onayladığın yazıyo, ama panikle okumuyosun.\n\nKural basit: Kodu kimseye söyleme. Telefonu kapat, kartın arkasındaki numarayı kendin ara. [serious] Verdiysen hemen bankana haber ver.\n\n[mischievously] Telefonda kod okuyan teyzen gibi diğer avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ BANKA ARADI",
+     "KODU OKUDUM!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "kodunu",
+     "SMS KODU GİDİYO"
+    ],
+    "olum": {
+     "chip": [
+      "KODU SEN VERDİN",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "paran",
+      "PARAN GİDEBİLİR",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "BANKA KOD İSTEMEZ",
+      "chips": [
+       [
+        "sms",
+        "SMS KODU İSTEMEZ",
+        "green",
+        "check"
+       ],
+       [
+        "şifreni",
+        "KART ŞİFRESİ İSTEMEZ",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "bankadan_aradilar_kodu_o_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "NUMARA SAHTE OLABİLİR",
+      "chips": [
+       [
+        "numarası",
+        "TANIDIK NUMARA",
+        "amber"
+       ],
+       [
+        "taklit",
+        "TAKLİT EDİLEBİLİR",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "bankadan_aradilar_kodu_o_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "ACELE TUZAĞI",
+      "chips": [
+       [
+        "korkutup",
+        "ÖNCE KORKUTMA",
+        "red",
+        "x"
+       ],
+       [
+        "mesajda",
+        "MESAJI SONUNA KADAR OKU",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "bankadan_aradilar_kodu_o_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "kodu",
+      "1) KODU KİMSEYE SÖYLEME"
+     ],
+     [
+      "telefonu",
+      "2) KAPAT, BANKAYI SEN ARA"
+     ],
+     [
+      "verdiysen",
+      "3) VERDİYSEN HEMEN BİLDİR"
+     ]
+    ],
+    "end": [
+     "KOD OKUYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "red",
+     "l1": "ABİ BANKA ARADI",
+     "l2": "KODU OKUDUM!",
+     "face": "shock",
+     "tag": "SEN DE OKUR MUSUN?",
+     "top": "SANA DA ARAYAN OLDU",
+     "prop": {
+      "name": "phone_sms",
+      "args": {}
+     },
+     "focus": [
+      0.5,
+      0.45
+     ]
+    },
+    "acts": [
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "paran",
+      "do": "oops",
+      "dur": 1.4,
+      "face": "shock",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.3,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kodu",
+      "do": "no_no",
+      "dur": 1.4,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "telefonu",
+      "do": "phone_call",
+      "dur": 2.4,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "verdiysen",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "thinking",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "telefonda",
+      "do": "arms_cross",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "bankadan_aradilar_kodu_o_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi bankadan aradılar, kodu okudum\" 🤦\nTelefonda kod okuyan teyzene gönder 👇\n\nBankadan arayan biri SMS kodu isterse dikkat et. Banka senden telefonda SMS kodu ya da kart şifresi istemez.\n\nEkranda bankanın numarası görünmesi de güvenmeye yetmez, arayan numara taklit edilebiliyor.\n\nTelefonu kapat, kartının arkasındaki numarayı kendin ara. Kodu verdiysen vakit kaybetmeden bankanı ara.\n\nSana da böyle arayan oldu mu? Yorumlara yaz 👇",
+    "ig_tags": "#avel #dolandırıcılık #telefondolandırıcılığı #smskodu #bankacılık",
+    "yt_title": "Bankadan arayana SMS kodu verilir mi? 📱 #shorts",
+    "yt_desc": "Banka, müşterisinden telefonda SMS doğrulama kodu ya da kart şifresi istemez. Arayan numara bankanınki gibi görünse bile taklit edilmiş olabilir.\n\nŞüpheli bir aramada telefonu kapatıp bankayı kartın arkasındaki numaradan kendin aramak daha güvenlidir. Kod paylaşıldıysa hemen bankaya haber verilmelidir.\n\nTakip et, telefonda kod okuyan arkadaşına gönder.\n\n#dolandırıcılık #smskodu #bankacılık",
+    "yt_tags": "telefon dolandırıcılığı, sms kodu, banka dolandırıcılığı, sahte banka araması, doğrulama kodu, kart şifresi, dolandırıcılardan korunma, avel, shorts",
+    "yt_hashtags": "#avel #shorts #dolandırıcılık #smskodu #banka #güvenlik",
+    "tt_desc": "Bankadan arayana SMS kodu verilir mi? Banka telefonda kod istemez; kapat ve bankanı kendin ara.",
+    "tt_tags": "#dolandırıcılık #smskodu #bankacılık #telefondolandırıcılığı"
+   }
   },
   {
    "id": "mk-1222064030-85",
