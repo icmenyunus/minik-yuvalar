@@ -52,7 +52,7 @@ CLOUD_RULES = """
 - plan.olum.chip ve plan.olum.bottom yaz. plan.rule (2–3 madde) ve plan.end (3 satır) yaz.
 [CHANGED] BÜYÜME KURALLARI (Instagram analizi, Aralık 2026; hedef 10B+ izlenme):
 - [CHANGED] UZUNLUK: toplam 90–115 kelime (≈35–45 sn). 54 sn'lik videolarda izleyicinin %90'ı sona kalmıyo; 43 sn'lik video en iyi tuttu. Her paragraf en fazla 2 kısa cümle.
-- [CHANGED] AÇILIŞ = AVEL'İN SÖZÜ: P1, Avel'in yanlış inancını "Abi ..." diye kendinden emin söylemesiyle kurulur (KANCA notundaki kalıba uy). Bilgi sorusuyla ("... mı?", "Herkes ... sanıyo") AÇMA. İlk cümlede cevap YOK.
+- [CHANGED] AÇILIŞ = AVEL'İN SÖZÜ: P1, Avel'in yanlış inancını "Abi ..." diye kendinden emin söylemesiyle kurulur (KANCA notundaki kalıba uy; not "Abi" YOK diyorsa sözü, kapağı ve ig_desc'i "Abi"siz yaz). Bilgi sorusuyla ("... mı?", "Herkes ... sanıyo") AÇMA. İlk cümlede cevap YOK.
 - [CHANGED] plan.hook ve cover.l1/l2 = Avel'in sözü, iki satır, BÜYÜK HARF, "!" ile biter, soru DEĞİL (ör. ["ABİ BAKİYE YOKTU", "KÖPRÜ BEDAVA!"], ["ABİ ŞARJ ALETİ", "ELEKTRİK YAKMAZ!"]). Konu başlığı soru olsa bile kapağa soruyu yazma, Avel'in yanlış iddiasına çevir.
 - [CHANGED] post.ig_desc 1. satırı Avel'in sözü tırnak içinde: "Abi bakiye yoktu, köprü bedava" 🤦
 - post.ig_desc'in SON satırı yorumu tetikleyen kısa bir soru: ör. "Sen de böyle mi yapıyodun? Yorumlara yaz 👇".
@@ -176,7 +176,9 @@ def build_minik(v, d):
 HOOKS = {
     # [CHANGED] Avel: veri "Abi ..." açılışlarını destekliyo (köprü 30B, protein 18B, diploma 13B; soru açılışları 0,3–2,8B). Test bu kalıbın içinde sürer.
     "avel": {"abi_sahne": 'P1: Avel yanlışı YAPARKEN tek kısa sahne cümlesi ("Avel köprüye giriyo, HGS bakiyesi bitmiş."), hemen ardından Avel\'in sözü: "Abi ..." (kendinden emin, yanlış inanç). Sonra P2 "Olum mal mısın?"',
-             "abi_direkt": 'P1\'in İLK KELİMESİ "Abi": Avel\'in yanlış inancı doğrudan alıntı ("Abi şarj aleti prizde kalsa ne olcak ya, elektrik yakmaz."). Sahne cümlesi YOK. Sonra P2 "Olum mal mısın?"'},
+             "abi_direkt": 'P1\'in İLK KELİMESİ "Abi": Avel\'in yanlış inancı doğrudan alıntı ("Abi şarj aleti prizde kalsa ne olcak ya, elektrik yakmaz."). Sahne cümlesi YOK. Sonra P2 "Olum mal mısın?"',
+             # [CHANGED] kanalın en çok izlenen videosunun açılışı (338B): "Ne kadar tıraş olursam sakalım o kadar gür çıkar."
+             "inanis": 'P1 herkesin duyduğu HALK İNANIŞINI Avel\'in ağzından, sebep-sonuç kuran TEK kısa cümleyle söyler; "Abi" kelimesi YOK ("Ne kadar tıraş olursam sakalım o kadar gür çıkar.", "Lastiğin üstünde 51 PSI yazıyor, o kadar basarım."). Kapak ve ig_desc 1. satırı da bu cümleden, "ABİ" olmadan. Sonra P2 "Olum mal mısın?"'},
     "minik": {"yasak": '1. cümle KESİN YASAK kalıbında ("... asla ... yapma." / "... asla ...")',
               "ters": '1. cümle TERS KÖŞE ipucu kalıbında ("... şunu yap" ama şaşırtıcı)',
               "yanilgi": '1. cümle YAYGIN YANILGI kalıbında ("Herkes ... sanıyor.")',
