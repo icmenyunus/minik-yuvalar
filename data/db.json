@@ -11022,7 +11022,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-24",
-   "time": "10:15"
+   "time": "10:15",
+   "hookType": "abi_sahne",
+   "updated": "2026-12-23T06:04:01"
   },
   {
    "id": "mk-1223060400-89",
