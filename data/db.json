@@ -14501,7 +14501,7 @@
   {
    "id": "avel-v22",
    "channel": "avel",
-   "order": 17,
+   "order": 26,
    "title": "Telefonu yastık altında şarj etmek tehlikeli mi?",
    "category": "Telefon",
    "platform": "İkisi",
@@ -14511,7 +14511,7 @@
   {
    "id": "avel-v23",
    "channel": "avel",
-   "order": 18,
+   "order": 23,
    "title": "Silecek suyuna kışın sadece su koymak sorun mu?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14521,7 +14521,7 @@
   {
    "id": "avel-v24",
    "channel": "avel",
-   "order": 19,
+   "order": 27,
    "title": "Hızlı şarj bataryayı bitirir mi?",
    "category": "Telefon",
    "platform": "İkisi",
@@ -14531,7 +14531,7 @@
   {
    "id": "avel-v25",
    "channel": "avel",
-   "order": 13,
+   "order": 21,
    "title": "Parfümü bileğe sürtmek kokuyu bozar mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
@@ -14541,7 +14541,7 @@
   {
    "id": "avel-v26",
    "channel": "avel",
-   "order": 12,
+   "order": 11,
    "title": "Kışın arabada farları açık unutmak aküyü bitirir mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14551,7 +14551,7 @@
   {
    "id": "avel-v27",
    "channel": "avel",
-   "order": 7,
+   "order": 10,
    "title": "Mekik çekmek göbeği eritir mi?",
    "category": "Vücut / Spor",
    "platform": "İkisi",
@@ -14561,7 +14561,7 @@
   {
    "id": "avel-v28",
    "channel": "avel",
-   "order": 20,
+   "order": 28,
    "title": "Mikrodalgada su ısıtmak patlar mı?",
    "category": "Ev",
    "platform": "İkisi",
@@ -14571,7 +14571,7 @@
   {
    "id": "avel-v29",
    "channel": "avel",
-   "order": 10,
+   "order": 17,
    "title": "Aç karnına spor daha çok yağ yakar mı?",
    "category": "Vücut / Spor",
    "platform": "İkisi",
@@ -14581,7 +14581,7 @@
   {
    "id": "avel-v30",
    "channel": "avel",
-   "order": 4,
+   "order": 3,
    "title": "Depo ful olunca araba daha çok yakar mı?",
    "category": "Araba",
    "platform": "IG",
@@ -14591,7 +14591,7 @@
   {
    "id": "avel-v31",
    "channel": "avel",
-   "order": 21,
+   "order": 5,
    "title": "Kartı kapatınca kredi notu yükselir mi?",
    "category": "Para",
    "platform": "IG",
@@ -14601,7 +14601,7 @@
   {
    "id": "avel-v32",
    "channel": "avel",
-   "order": 2,
+   "order": 6,
    "title": "Şapka takmak saç döker mi?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
@@ -14611,7 +14611,7 @@
   {
    "id": "avel-v33",
    "channel": "avel",
-   "order": 22,
+   "order": 29,
    "title": "Kombi kapalıyken pencereyi aralık bırakmak",
    "category": "Ev / Kış",
    "platform": "İkisi",
@@ -14621,7 +14621,7 @@
   {
    "id": "avel-v34",
    "channel": "avel",
-   "order": 23,
+   "order": 9,
    "title": "Asgariyi yatırdım, borç bitti mi?",
    "category": "Para",
    "platform": "IG",
@@ -14631,7 +14631,7 @@
   {
    "id": "avel-v35",
    "channel": "avel",
-   "order": 8,
+   "order": 7,
    "title": "Arabayı soğukta hemen gazlamak motora zarar verir mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14652,7 +14652,7 @@
   {
    "id": "avel-v38",
    "channel": "avel",
-   "order": 24,
+   "order": 30,
    "title": "Kışın klimayı çalıştırmak gereksiz mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14662,7 +14662,7 @@
   {
    "id": "avel-v39",
    "channel": "avel",
-   "order": 25,
+   "order": 20,
    "title": "Kar zincirini her lastiğe takabilir misin?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14672,7 +14672,7 @@
   {
    "id": "avel-v40",
    "channel": "avel",
-   "order": 26,
+   "order": 18,
    "title": "Kışın araba yıkatmak boyaya zarar verir mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14682,7 +14682,7 @@
   {
    "id": "avel-v41",
    "channel": "avel",
-   "order": 27,
+   "order": 14,
    "title": "Benzine katkı koymak yakıtı azaltır mı?",
    "category": "Araba",
    "platform": "IG",
@@ -14692,7 +14692,7 @@
   {
    "id": "avel-v42",
    "channel": "avel",
-   "order": 28,
+   "order": 16,
    "title": "Motor yağını erken değiştirmek motoru korur mu?",
    "category": "Araba",
    "platform": "IG",
@@ -14702,7 +14702,7 @@
   {
    "id": "avel-v43",
    "channel": "avel",
-   "order": 5,
+   "order": 1,
    "title": "Sakal yağı sakal çıkarır mı?",
    "category": "Vücut / Bakım",
    "platform": "IG",
@@ -14723,7 +14723,7 @@
   {
    "id": "avel-v45",
    "channel": "avel",
-   "order": 29,
+   "order": 13,
    "title": "Kredi kartıyla nakit çekmek faizsiz mi?",
    "category": "Para",
    "platform": "IG",
@@ -14733,7 +14733,7 @@
   {
    "id": "avel-v46",
    "channel": "avel",
-   "order": 30,
+   "order": 25,
    "title": "Garanti uzatma paketi almak mantıklı mı?",
    "category": "Para",
    "platform": "IG",
@@ -15335,7 +15335,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 1
+   "order": 2
   },
   {
    "id": "avel-n2-1223",
@@ -15344,7 +15344,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 3
+   "order": 8
   },
   {
    "id": "avel-n3-1223",
@@ -15353,7 +15353,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 6
+   "order": 12
   },
   {
    "id": "avel-n4-1223",
@@ -15362,7 +15362,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 9
+   "order": 4
   },
   {
    "id": "avel-n5-1223",
@@ -15371,7 +15371,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 11
+   "order": 15
   },
   {
    "id": "avel-n6-1223",
@@ -15380,7 +15380,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 14
+   "order": 19
   },
   {
    "id": "avel-n7-1223",
@@ -15389,7 +15389,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 15
+   "order": 22
   },
   {
    "id": "avel-n8-1223",
@@ -15398,7 +15398,7 @@
    "category": "vücut / kişisel bakım",
    "status": "bekliyor",
    "notes": "",
-   "order": 16
+   "order": 24
   }
  ],
  "settings": {
