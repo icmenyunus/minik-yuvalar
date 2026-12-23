@@ -11245,7 +11245,7 @@
    "status": "plan",
    "where": "cloud",
    "date": "2026-12-24",
-   "time": "10:15",
+   "time": "18:15",
    "hookType": "yasak",
    "updated": "2026-12-23T06:16:33",
    "script": "[serious] Oscar balığını asla küçük akvaryuma koyma.\n[worried] Çünkü hızla kocaman olur, darda strese girer.\n[calm] Geri saralım.\n[confident] Yüzmek ister, o yüzden geniş akvaryum kur.\n[serious] Suyu çok kirletir, o yüzden güçlü filtre tak.\n[warm] Sıcak su sever, o yüzden ısıtıcı koy.\n[curious] Kazmayı sever, o yüzden tabana kum ser.\n[gentle] Saklanmak ister, o yüzden sağlam kütük yerleştir.\n[cheerful] Hepçildir, o yüzden ciklet yemi ve karides ver.\n[happy] İşte şimdi mutlu bir Oscar balığı!\n[annoyed] Ama kütüğü itip kumu dağıtıyor!\n[calm] Geri saralım.\n[softly] Bu doğal, kızma; ağır ve sabit süsler seç.\n[warm] Artık evinde keyifle kazıp yüzüyor!\n[excited] Bunu evinde Oscar balığı olan ya da almayı düşünen arkadaşına gönder!",
@@ -11523,8 +11523,8 @@
    "notes": "Kanca: Soğuk odada, kış uykusuna yatıyor\nOrtam: Yatak odası\nPlanlı: 22 Ara akşam",
    "status": "plan",
    "where": "cloud",
-   "date": "2026-12-24",
-   "time": "18:15",
+   "date": "2026-12-25",
+   "time": "10:15",
    "hookType": "ters",
    "updated": "2026-12-23T14:10:57",
    "script": "[curious] Kışın cüce kirpine yazı yaşat.\n[worried] Soğukta kış uykusuna kalkışır, bu tehlikelidir.\n[calm] Geri saralım.\n[confident] Sıcak sever, o yüzden termostatlı ısıtıcı kur.\n[serious] Isı değişebilir, o yüzden termometre koy.\n[gentle] Gündüz uyur, o yüzden kuytu ev ver.\n[cheerful] Gece çok yürür, o yüzden düz zeminli çark koy.\n[warm] Böcek sever, o yüzden kirpi maması ve arada un kurdu ver.\n[happy] İşte şimdi mutlu bir kirpi!\n[worried] Ama yuvayı pencerenin dibine kurdun.\n[serious] Gece camdan gelen soğuk onu üşütebilir.\n[calm] Geri saralım.\n[gentle] Yuvayı camdan uzağa al, geceleri de sıcaklığı kontrol et.\n[warm] Şimdi kirpin sıcacık yuvasında rahat!\n[excited] Bunu evinde cüce kirpi olan ya da almayı düşünen arkadaşına gönder!",
@@ -11551,6 +11551,19 @@
    "release": "v-mk-1223140037-91",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Soğuk oda, cam kenarı\n✅ Termostatlı ısıtıcı ve termometre\n✅ Kuytu ev, düz zeminli çark, kirpi maması\n⚠️ Kirpin soğuk ve halsizse yavaşça ısıt, hemen veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki gece kaçta uyanıyor? Yorumlara yaz 👇\nYarın: Neocaridina karides\n#minikyuvalar #cücekirpi #kirpi #evcilhayvan #kirpibakımı",
    "issue": 55
+  },
+  {
+   "id": "mk-1223172956-92",
+   "channel": "minik",
+   "no": 31,
+   "title": "Fil",
+   "category": "Fil",
+   "topicId": "mkt-fil",
+   "notes": "ABSÜRT DENEME: Fil, teraryum/kafes YOK. Geniş kamera açısı (uzak çekim, fil kadrajın ~yarısı). Yanlış kurulum: fil dar bir apartman salonunda (alçak tavan, koltuk, halı, avize, kapıdan sığmıyo) — komik. Doğru kurulum: geniş doğal alan/çiftlik bahçesi: gölgelik ağaçlar, büyük su havuzu, çamur banyosu alanı, saman/ot yığını, toz banyosu kumu, yumuşak toprak zemin. Beslenme cümlesi: günde ~150 kg ot, saman, dal ve meyve. Mizahi ama bilgiler doğru.",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-24",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -15270,6 +15283,16 @@
    "status": "bekliyor",
    "notes": "İzleyici isteği",
    "requests": 1
+  },
+  {
+   "id": "mkt-fil",
+   "channel": "minik",
+   "order": -1,
+   "title": "Fil",
+   "category": "Fil",
+   "status": "secildi",
+   "notes": "ABSÜRT DENEME: Fil, teraryum/kafes YOK. Geniş kamera açısı (uzak çekim, fil kadrajın ~yarısı). Yanlış kurulum: fil dar bir apartman salonunda (alçak tavan, koltuk, halı, avize, kapıdan sığmıyo) — komik. Doğru kurulum: geniş doğal alan/çiftlik bahçesi: gölgelik ağaçlar, büyük su havuzu, çamur banyosu alanı, saman/ot yığını, toz banyosu kumu, yumuşak toprak zemin. Beslenme cümlesi: günde ~150 kg ot, saman, dal ve meyve. Mizahi ama bilgiler doğru.",
+   "videoId": "mk-1223172956-92"
   }
  ],
  "settings": {

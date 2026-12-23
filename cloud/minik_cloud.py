@@ -29,7 +29,7 @@ def build(v, d, settings, AI):
     scene = v.get("scene") or {}
     prompt = (f"RULES.md'yi ve examples/hamster_scene.py'yi oku, sonra bu bölüm için scene.py yaz.\n"
               f"Hayvan: {v.get('category') or v['title']}\nYanlış kurulum: {scene.get('wrong', '')}\nDoğru kurulum: {scene.get('right', '')}\n"
-              f"Twist: {scene.get('twist', '')}\nOrtam: {scene.get('env', '')}\n\nCümleler (index: metin, başlangıç-bitiş sn):\n" +
+              f"Twist: {scene.get('twist', '')}\nOrtam: {scene.get('env', '')}\n" + (f"Özel not (uy): {v['notes']}\n" if v.get("notes") else "") + "\nCümleler (index: metin, başlangıç-bitiş sn):\n" +
               "\n".join(f"{i}: {s}" for i, s in enumerate(sents)) + "\n\nKelime zamanları timing.json içinde. "
               "Bitince `python check.py` çalıştır, sheet.png ve cover_preview.png'ye bak, sorunları düzelt. En fazla 4 tur.")
     r = subprocess.run(["claude", "-p", prompt, "--allowedTools", "Read,Write,Edit,Bash(python check.py),Bash(python3 check.py)",
