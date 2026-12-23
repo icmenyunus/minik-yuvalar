@@ -11607,12 +11607,12 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "uretiliyor",
+   "status": "hata",
    "where": "cloud",
    "date": "2026-12-24",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-23T18:47:15",
+   "updated": "2026-12-23T18:47:17",
    "script": "[confident] Avel diyo ki: \"Ne kadar yağ sürersem sakalım o kadar gür çıkar.\" [mischievously] Sonra seyrek yanağına şişeyi boca ediyo…\n\n[annoyed] Olum mal mısın? Sakal yağı yeni kıl çıkarmaz, sen paranı parlatıyosun.\n\nBak şimdi, sakalın nerede ne kadar çıkacağını en çok genetiğin ve hormonların belirliyo. [serious] Yağ sürmek bu ayarı değiştirmiyo.\n\n[curious] Peki niye gür gibi geliyo? Yağ kılı yumuşatıp parlatıyo, dağınık teller de düzene giriyo.\n\n[mysterious] Bi de şu var, bazı erkeklerde sakal otuzlu yaşlara kadar dolmaya devam ediyo. [dramatic] Yani o yeni teller yağdan değil, zamandan olabilir.\n\nKural basit: yağı yumuşatmak için sür, sakal çıksın diye değil. Kaşındırırsa bırak, aniden boşluk açılırsa cildiyeye git.\n\n[excited] Seyrek sakalına yağ boca eden avellere at gitsin.",
    "plan": {
     "hook": [
@@ -11804,7 +11804,8 @@
     "yt_hashtags": "#avel #shorts #sakal #sakalyağı #sakalbakımı #erkekbakımı #tıraş",
     "tt_desc": "Sakal yağı sakal çıkarır mı? Yumuşatır, parlatır ama yeni kıl beklemek boşuna.",
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
-   }
+   },
+   "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"6e84e28c65e0d25f58a49706a7d3e4c1\"}}\n"
   }
  ],
  "topics": [
