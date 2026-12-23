@@ -257,6 +257,12 @@ if __name__ == "__main__":
     for vid in jobs:
         try: produce(vid)
         except Exception:
-            traceback.print_exc(); failed += 1
-            release(vid, traceback.format_exc()[-600:])
+            traceback.print_exc(); failed += 1; err = traceback.format_exc()[-600:]
+            if "quota_exceeded" in err:   # [CHANGED] kredi bitti: kalanları boşuna yazdırma, konuları geri ver, bir kez haber ver
+                for x in jobs[jobs.index(vid):]: release(x, err)
+                title = "⚠️ ElevenLabs kredisi bitti, yeni video üretilemiyor"
+                if title not in (C.gh("issue", "list", "--state", "open", "--limit", "100", "--json", "title", "-q", ".[].title") or ""):
+                    C.gh("issue", "create", "-t", title, "-b", f"@{C.OWNER} Hazır videolar saatinde paylaşılır; yeni üretim kredi gelince kendiliğinden sürer.")
+                break
+            release(vid, err)
     sys.exit(1 if failed else 0)
