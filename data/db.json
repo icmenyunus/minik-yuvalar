@@ -11286,7 +11286,229 @@
    "date": "2026-12-24",
    "time": "18:15",
    "hookType": "abi_direkt",
-   "updated": "2026-12-23T14:00:38"
+   "updated": "2026-12-23T14:04:45",
+   "script": "[confident] Abi deterjanı bol koyacaksın. Köpük ne kadar çoksa çamaşır o kadar temiz!\n\n[annoyed] Olum mal mısın? [serious] Fazla deterjan daha temiz yıkamıyo, paranı boşa akıtıyo.\n\nBak şimdi, çamaşır biraz da sürtünerek temizleniyo. [curious] Fazla köpük araya yastık gibi giriyo, sürtünme azalıyo.\n\n[sarcastic] Temiz sandığın tişörtte deterjan kalıntısı kalabiliyo. Bu da kiri tutuyo, hassas cildi kaşındırabiliyo.\n\n[mysterious] Makine de nasibini alıyo. Biriken artık zamanla küf ve kötü koku yapabiliyo.\n\nKural basit: paketteki ölçüye uy, az çamaşıra az koy. [confident] Suyun sertliğine ve kire göre ayarla.\n\n[mischievously] Deterjanı göz kararı boca eden avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ BOL KOY",
+     "TERTEMİZ OLUR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "köpük",
+     "BOL KÖPÜK = TEMİZ?"
+    ],
+    "olum": {
+     "chip": [
+      "KÖPÜK TEMİZLİK DEĞİL",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "paranı",
+      "PARAN DA GİDİYO",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "KÖPÜK YASTIĞI",
+      "chips": [
+       [
+        "sürtünerek",
+        "SÜRTÜNME TEMİZLER",
+        "green",
+        "check"
+       ],
+       [
+        "yastık",
+        "KÖPÜK ARAYA GİRİYO",
+        "red",
+        "x"
+       ],
+       [
+        "azalıyo",
+        "KİR ZOR ÇIKIYO",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "camasir_makinesine_fazla_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "KUMAŞTA KALINTI",
+      "chips": [
+       [
+        "kalıntısı",
+        "DURULANMADAN KALIYO",
+        "red",
+        "x"
+       ],
+       [
+        "kiri",
+        "KİRİ TUTUYO",
+        "amber"
+       ],
+       [
+        "kaşındırabiliyo",
+        "CİLT KAŞINABİLİR",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "camasir_makinesine_fazla_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "MAKİNENİN İÇİ",
+      "chips": [
+       [
+        "artık",
+        "ARTIK BİRİKİYO",
+        "amber"
+       ],
+       [
+        "küf",
+        "KÜF YAPABİLİR",
+        "red",
+        "x"
+       ],
+       [
+        "koku",
+        "KÖTÜ KOKU",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "camasir_makinesine_fazla_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "ölçüye",
+      "1) PAKETTEKİ ÖLÇÜ"
+     ],
+     [
+      "az",
+      "2) AZ ÇAMAŞIRA AZ"
+     ],
+     [
+      "sertliğine",
+      "3) SUYA VE KİRE GÖRE"
+     ]
+    ],
+    "end": [
+     "GÖZ KARARI KOYAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "blue",
+     "l1": "ABİ BOL KOY",
+     "l2": "TERTEMİZ OLUR!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "focus": [
+      0.5,
+      0.4
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "abi",
+      "do": "explain",
+      "dur": 1.4,
+      "face": "smug",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "koyacaksın",
+      "do": "hold",
+      "dur": 1.3,
+      "face": "happy",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "köpük",
+      "do": "thumbs_up",
+      "dur": 2.0,
+      "face": "wink",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 1.8,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "paranı",
+      "do": "oops",
+      "dur": 1.5,
+      "face": "shy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.6,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "az",
+      "do": "no_no",
+      "dur": 1.3,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "suyun",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "deterjanı",
+      "do": "arms_cross",
+      "dur": 2.2,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "camasir_makinesine_fazla_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi deterjanı bol koy, tertemiz olur\" 🧺\nDeterjanı göz kararı koyan ev arkadaşına gönder 👇\n\nÇamaşır makinesine fazla deterjan koymak daha temiz mi yıkar? Hayır. Fazla köpük çamaşırların sürtünmesini azaltabiliyo.\n\nDurulanmayan deterjan kumaşta kalabiliyo, makinede biriken artık da zamanla koku ve küf yapabiliyo.\n\nPaketteki ölçüye bak; çamaşır miktarına, kire ve suyun sertliğine göre ayarla.\n\nSen göz kararı mı koyuyosun, ölçekle mi? Yorumlara yaz 👇",
+    "ig_tags": "#avel #çamaşırmakinesi #deterjan #çamaşır #evbilgileri",
+    "yt_title": "Fazla deterjan çamaşırı daha temiz mi yıkar? 🧺 #shorts",
+    "yt_desc": "Çamaşır makinesine gereğinden fazla deterjan koymak daha iyi temizlik sağlamaz. Aşırı köpük çamaşırların sürtünmesini azaltabilir ve deterjan kumaşta tam durulanmadan kalabilir.\n\nMakinede biriken deterjan artığı zamanla kötü koku ve küfe zemin hazırlayabilir. Doğru miktar için paketteki ölçüye, çamaşır miktarına, kirlilik durumuna ve su sertliğine bakmak gerekir.\n\nTakip et, deterjanı göz kararı koyan arkadaşına gönder.\n\n#avel #çamaşır #deterjan #evbilgileri",
+    "yt_tags": "fazla deterjan,çamaşır makinesi,deterjan miktarı,çamaşır yıkama,makinede koku,deterjan kalıntısı,fazla köpük,ev bilgileri,avel,shorts",
+    "yt_hashtags": "#avel #shorts #çamaşır #deterjan #çamaşırmakinesi #evbilgileri",
+    "tt_desc": "Çamaşır makinesine fazla deterjan daha temiz mi yıkar? Fazla köpük işi bozabiliyo. Paketteki ölçüye bak.",
+    "tt_tags": "#çamaşırmakinesi #deterjan #çamaşır #evbilgileri"
+   }
   },
   {
    "id": "mk-1223140037-91",
