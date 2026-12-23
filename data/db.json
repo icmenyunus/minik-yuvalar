@@ -11526,7 +11526,28 @@
    "date": "2026-12-24",
    "time": "18:15",
    "hookType": "ters",
-   "updated": "2026-12-23T14:06:51"
+   "updated": "2026-12-23T14:07:19",
+   "script": "[curious] Kışın cüce kirpine yazı yaşat.\n[worried] Soğukta kış uykusuna kalkışır, bu tehlikelidir.\n[calm] Geri saralım.\n[confident] Sıcak sever, o yüzden termostatlı ısıtıcı kur.\n[serious] Isı değişebilir, o yüzden termometre koy.\n[gentle] Gündüz uyur, o yüzden kuytu ev ver.\n[cheerful] Gece çok yürür, o yüzden düz zeminli çark koy.\n[warm] Böcek sever, o yüzden kirpi maması ve arada un kurdu ver.\n[happy] İşte şimdi mutlu bir kirpi!\n[worried] Ama yuvayı pencerenin dibine kurdun.\n[serious] Gece camdan gelen soğuk onu üşütebilir.\n[calm] Geri saralım.\n[gentle] Yuvayı camdan uzağa al, geceleri de sıcaklığı kontrol et.\n[warm] Şimdi kirpin sıcacık yuvasında rahat!\n[excited] Bunu evinde cüce kirpi olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Soğuk oda, cam kenarı\n✅ Termostatlı ısıtıcı ve termometre\n✅ Kuytu ev, düz zeminli çark, kirpi maması\n⚠️ Kirpin soğuk ve halsizse yavaşça ısıt, hemen veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki gece kaçta uyanıyor? Yorumlara yaz 👇\nYarın: Neocaridina karides\n#minikyuvalar #cücekirpi #kirpi #evcilhayvan #kirpibakımı",
+    "ytTitle": "Cüce Kirpine Kışın Yaz Yaşat! Nedenini Biliyor musun?",
+    "ytDesc": "Cüce kirpi soğuk odada kış uykusuna kalkışabilir ve bu tehlikelidir.\nTermostatlı ısıtıcı, termometre, kuytu ev ve düz zeminli çarkla doğru yuvayı adım adım kuruyoruz.\nKirpin soğuk ve halsizse yavaşça ısıt ve hemen veterinere danış.\n#minikyuvalar #cücekirpi #kirpibakımı #evcilhayvan #Shorts",
+    "ytTags": "cüce kirpi, cüce kirpi bakımı, kirpi bakımı, kirpi yuvası, kirpi kış uykusu, evcil kirpi, kirpi beslenmesi, kirpi çarkı, evcil hayvan bakımı, minik yuvalar"
+   },
+   "cover": {
+    "hook": [
+     "CÜCE KİRPİN",
+     "UYUYOR MU?!",
+     "HER UYKU MASUM DEĞİL"
+    ],
+    "color": "#5BC8FF"
+   },
+   "scene": {
+    "wrong": "Soğuk yatak odasında, açık pencerenin yanında ısıtıcısız bir kirpi yuvası; ince altlık, boş mama kabı; kirpi top olmuş, hareketsiz. İlk karede kirpinin yakın planı.",
+    "right": "Sırayla: termostatlı seramik ısıtıcı (kirpinin dokunamayacağı yerde), yuva içine termometre, kuytu saklanma evi, düz zeminli koşu çarkı, kapta kirpi maması ve birkaç un kurdu, su kabı.",
+    "twist": "Kurulum tamam görünürken kamera geri çekilir: yuva pencerenin dibinde. Gece olur, camdan soğuk gelir, termometre düşer, kirpi büzülür. Geri sarınca yuva camdan uzak bir köşeye taşınır.",
+    "env": "Akşam ışığında sıcak bir yatak odası: yatak, komodin, perdeli pencere, halı; yuva alçak bir masanın ya da zeminin üzerinde geniş, üstü açık bir alan."
+   }
   }
  ],
  "topics": [
