@@ -11284,7 +11284,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-24",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "abi_direkt",
+   "updated": "2026-12-23T14:00:38"
   },
   {
    "id": "mk-1223140037-91",
