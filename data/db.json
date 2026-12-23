@@ -11612,7 +11612,199 @@
    "date": "2026-12-24",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-23T18:42:24"
+   "updated": "2026-12-23T18:47:15",
+   "script": "[confident] Avel diyo ki: \"Ne kadar yağ sürersem sakalım o kadar gür çıkar.\" [mischievously] Sonra seyrek yanağına şişeyi boca ediyo…\n\n[annoyed] Olum mal mısın? Sakal yağı yeni kıl çıkarmaz, sen paranı parlatıyosun.\n\nBak şimdi, sakalın nerede ne kadar çıkacağını en çok genetiğin ve hormonların belirliyo. [serious] Yağ sürmek bu ayarı değiştirmiyo.\n\n[curious] Peki niye gür gibi geliyo? Yağ kılı yumuşatıp parlatıyo, dağınık teller de düzene giriyo.\n\n[mysterious] Bi de şu var, bazı erkeklerde sakal otuzlu yaşlara kadar dolmaya devam ediyo. [dramatic] Yani o yeni teller yağdan değil, zamandan olabilir.\n\nKural basit: yağı yumuşatmak için sür, sakal çıksın diye değil. Kaşındırırsa bırak, aniden boşluk açılırsa cildiyeye git.\n\n[excited] Seyrek sakalına yağ boca eden avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "NE KADAR YAĞ SÜRERSEM",
+     "O KADAR GÜR ÇIKAR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "yanağına",
+     "ŞİŞE YANAĞA BOCA"
+    ],
+    "olum": {
+     "chip": [
+      "YENİ KIL ÇIKARMAZ",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "paranı",
+      "PARLAYAN SADECE YAĞ",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "SAKALI NE BELİRLİYO?",
+      "chips": [
+       [
+        "genetiğin",
+        "GENETİK",
+        "dark"
+       ],
+       [
+        "hormonların",
+        "HORMONLAR",
+        "dark"
+       ],
+       [
+        "ayarı",
+        "YAĞ AYARI DEĞİŞTİRMEZ",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "sakal_yagi_sakal_cikarir_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "NİYE GÜR GİBİ?",
+      "chips": [
+       [
+        "yumuşatıp",
+        "KILI YUMUŞATIR",
+        "green",
+        "check"
+       ],
+       [
+        "parlatıyo",
+        "PARLAKLIK VERİR",
+        "green",
+        "check"
+       ],
+       [
+        "düzene",
+        "TELLERİ DÜZENE SOKAR",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "sakal_yagi_sakal_cikarir_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "BELKİ DE ZAMAN",
+      "chips": [
+       [
+        "otuzlu",
+        "30'LU YAŞLARA KADAR",
+        "dark"
+       ],
+       [
+        "zamandan",
+        "YAĞ DEĞİL, ZAMAN",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "sakal_yagi_sakal_cikarir_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "yumuşatmak",
+      "1) YAĞ BAKIM İÇİN"
+     ],
+     [
+      "kaşındırırsa",
+      "2) KAŞINDIRIRSA BIRAK"
+     ],
+     [
+      "boşluk",
+      "3) ANİ BOŞLUKTA DOKTOR"
+     ]
+    ],
+    "end": [
+     "YANAĞA YAĞ BOCA EDEN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "orange",
+     "l1": "NE KADAR YAĞ,",
+     "l2": "O KADAR SAKAL!",
+     "face": "shock",
+     "tag": "SEN DE SÜRÜYO MUSUN?",
+     "top": "HERKES BÖYLE SANIYO",
+     "focus": [
+      0.5,
+      0.65
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "explain",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "boca",
+      "do": "show",
+      "dur": 1.4,
+      "face": "happy",
+      "prop": true
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.4,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kaşındırırsa",
+      "do": "scratch_head",
+      "dur": 1.5,
+      "face": "confused",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "cildiyeye",
+      "do": "explain",
+      "dur": 1.4,
+      "face": "idea",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "sakal_yagi_sakal_cikarir_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Ne kadar yağ sürersem sakalım o kadar gür çıkar\" 🧔\nSeyrek sakalına yağ süren arkadaşına gönder 👇\n\nSakal yağı sakal çıkarır mı? Yeni kıl çıkardığını beklemek boşuna. Yağ, kılı yumuşatır ve parlatır; sakal daha derli toplu görünebilir.\n\nSakalın sıklığını en çok genetik ve hormonlar belirler. Aniden boşluk açıldıysa cildiye doktoruna görün.\n\nSen de gürleşsin diye mi sürüyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #sakal #sakalyağı #sakalbakımı #erkekbakımı",
+    "yt_title": "Sakal yağı sakal çıkarır mı? 🧔 #shorts",
+    "yt_desc": "Sakal yağı yeni kıl kökü oluşturmaz. Kılı ve cildi nemlendirmeye yardımcı olur, sakalın daha yumuşak ve düzenli görünmesini sağlayabilir.\n\nSakalın sıklığında genetik ve hormonlar belirleyicidir. Bazı erkeklerde sakal zamanla dolmaya devam edebilir. Ani kıl dökülmesi ya da boşluk olursa cildiye doktoruna başvurmak gerekir.\n\nTakip et, seyrek sakalına yağ süren arkadaşına gönder.\n\n#sakal #sakalbakımı #erkekbakımı",
+    "yt_tags": "sakal yağı, sakal çıkarma, sakal yağı işe yarar mı, seyrek sakal, sakal gürleştirme, sakal bakımı, köse sakal, erkek bakımı, shorts",
+    "yt_hashtags": "#avel #shorts #sakal #sakalyağı #sakalbakımı #erkekbakımı #tıraş",
+    "tt_desc": "Sakal yağı sakal çıkarır mı? Yumuşatır, parlatır ama yeni kıl beklemek boşuna.",
+    "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
+   }
   }
  ],
  "topics": [
