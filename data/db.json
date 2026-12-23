@@ -11239,7 +11239,28 @@
    "date": "2026-12-24",
    "time": "10:15",
    "hookType": "yasak",
-   "updated": "2026-12-23T06:10:50"
+   "updated": "2026-12-23T06:11:15",
+   "script": "[serious] Oscar balığını asla küçük akvaryuma koyma.\n[worried] Çünkü hızla kocaman olur, darda strese girer.\n[calm] Geri saralım.\n[confident] Yüzmek ister, o yüzden geniş akvaryum kur.\n[serious] Suyu çok kirletir, o yüzden güçlü filtre tak.\n[warm] Sıcak su sever, o yüzden ısıtıcı koy.\n[curious] Kazmayı sever, o yüzden tabana kum ser.\n[gentle] Saklanmak ister, o yüzden sağlam kütük yerleştir.\n[cheerful] Hepçildir, o yüzden ciklet yemi ve karides ver.\n[happy] İşte şimdi mutlu bir Oscar balığı!\n[annoyed] Ama kütüğü itip kumu dağıtıyor!\n[calm] Geri saralım.\n[softly] Bu doğal, kızma; ağır ve sabit süsler seç.\n[warm] Artık evinde keyifle kazıp yüzüyor!\n[excited] Bunu evinde Oscar balığı olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Yavru diye küçük akvaryum\n✅ Geniş akvaryum, güçlü filtre, ısıtıcı\n✅ Kum, sağlam kütük, ciklet yemi ve arada karides\n⚠️ Kazıp eşya itmesi doğal, süsleri sabit seç\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki de akvaryumu baştan diziyor mu? Yorumlara yaz 👇\n\nYarın: Cüce kirpi\n\n#minikyuvalar #oscarbalığı #akvaryum #cikletbalığı #evcilhayvan",
+    "ytTitle": "Oscar Balığını Asla Böyle Bir Yere Koyma!",
+    "ytDesc": "Yavruyken küçük görünen Oscar balığı hızla büyür.\nGeniş akvaryum, güçlü filtre, ısıtıcı, kum ve sağlam kütükle yuvasını adım adım kuruyoruz.\nKumu dağıtırsa kızma, bu onun doğal davranışı.\nSağlık sorunlarında veterinere danış.\n#minikyuvalar #oscarbalığı #akvaryum #cikletbalığı #evcilhayvan",
+    "ytTags": "oscar balığı, oscar balığı bakımı, oscar akvaryumu, oscar balığı beslenmesi, ciklet balığı, akvaryum kurulumu, akvaryum balıkları, balık bakımı, evcil hayvan, minik yuvalar"
+   },
+   "cover": {
+    "hook": [
+     "OSCAR BALIĞINI",
+     "KÜÇÜK YERDE Mİ?!",
+     "YAVRU HALİNE SAKIN ALDANMA"
+    ],
+    "color": "#FF9F3D"
+   },
+   "scene": {
+    "wrong": "Komodin üstünde küçücük bir akvaryum, filtresiz ve ısıtıcısız, bulanık su; içinde sıkışmış, dönmekte zorlanan, rengi solmuş Oscar balığı. İlk kare balığın yakın planı.",
+    "right": "Sırayla: sağlam bir stand üstünde geniş ve kapaklı akvaryum, güçlü dış filtre, korumalı ısıtıcı, yumuşak kum taban, saklanmaya uygun büyük ve sağlam kütük, elde ciklet pelet yemi ve küçük bir kapta karides. Sonda her şey boşaltılıp başa dönülür.",
+    "twist": "Oscar kütüğü itip deviriyor, ağzıyla kum taşıyıp her yere dağıtıyor. Düzeltmede ağır ve pürüzsüz taş ile kütük tabana sağlamca oturtulur, kırılabilecek hafif süsler kaldırılır.",
+    "env": "Akşam ışığında sıcak bir çalışma odası; ahşap stand, arkada kitaplık ve pencere."
+   }
   }
  ],
  "topics": [
