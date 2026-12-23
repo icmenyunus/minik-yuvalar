@@ -11024,7 +11024,204 @@
    "date": "2026-12-24",
    "time": "10:15",
    "hookType": "abi_sahne",
-   "updated": "2026-12-23T06:04:01"
+   "updated": "2026-12-23T06:08:22",
+   "script": "Avel aynada sivilcesini iki parmağıyla sıkıyo. [confident] Avel diyo ki: \"Abi sıkıp boşalttın mı iz kalmaz!\"\n\n[annoyed] Olum mal mısın? [serious] Sıkınca aylarca geçmeyen, hatta kalıcı iz bırakabiliyosun.\n\nBak şimdi, sen bastırınca iltihabın bir kısmı derine itilebiliyo. [dramatic] Gözeneğin duvarı yırtılıyo, şişlik büyüyo.\n\n[curious] Beyaz şey çıkınca iş bitti sanıyosun. [serious] Ama hasar içeride kalabiliyo, leke ve çukur oradan çıkıyo.\n\n[whispers] Bi de elindeki mikroplar açılan yaraya girebiliyo. [sarcastic] Tek sivilceydi, oldu sana enfeksiyon.\n\nKural basit: Elini çek, sıkma. [confident] Ilık kompres yap, derin, ağrılı ya da sık çıkıyosa cilt doktoruna git.\n\n[mischievously] Aynada sivilce sıkan avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "ABİ SIKTIM BİTTİ",
+     "İZ KALMAZ!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "parmağıyla",
+     "İKİ PARMAK, TAM GAZ"
+    ],
+    "olum": {
+     "chip": [
+      "SIKMAK İZ BIRAKABİLİR",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "kalıcı",
+      "LEKE YA DA ÇUKUR",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "BASTIRINCA NE OLUYO?",
+      "chips": [
+       [
+        "derine",
+        "İLTİHAP DERİNE GİDEBİLİR",
+        "red",
+        "x"
+       ],
+       [
+        "yırtılıyo",
+        "GÖZENEK DUVARI YIRTILIR",
+        "amber"
+       ],
+       [
+        "şişlik",
+        "ŞİŞLİK BÜYÜR",
+        "red"
+       ]
+      ],
+      "prop": {
+       "name": "sivilceyi_sikmak_iz_bira_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "BİTTİ SANIYOSUN",
+      "chips": [
+       [
+        "beyaz",
+        "BEYAZI ÇIKTI",
+        "dark"
+       ],
+       [
+        "hasar",
+        "HASAR İÇERİDE",
+        "amber"
+       ],
+       [
+        "leke",
+        "LEKE VE ÇUKUR",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "sivilceyi_sikmak_iz_bira_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "ELİNDEKİ MİSAFİRLER",
+      "chips": [
+       [
+        "mikroplar",
+        "ELDE MİKROP VAR",
+        "amber"
+       ],
+       [
+        "yaraya",
+        "AÇIK YARAYA GİREBİLİR",
+        "red"
+       ],
+       [
+        "enfeksiyon",
+        "ENFEKSİYON RİSKİ",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "sivilceyi_sikmak_iz_bira_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "sıkma",
+      "1) ELİNİ ÇEK, SIKMA"
+     ],
+     [
+      "kompres",
+      "2) ILIK KOMPRES YAP"
+     ],
+     [
+      "doktoruna",
+      "3) İNATÇIYSA DOKTORA GİT"
+     ]
+    ],
+    "end": [
+     "SİVİLCE SIKAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "purple",
+     "l1": "ABİ SIKTIM BİTTİ",
+     "l2": "İZ KALMAZ!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE YAPIYO",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    "acts": [
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "kalıcı",
+      "do": "head_shake",
+      "dur": 1.6,
+      "face": "sad",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "elini",
+      "do": "no_no",
+      "dur": 1.4,
+      "face": "nope",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kompres",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "doktoruna",
+      "do": "point_up",
+      "dur": 1.5,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "aynada",
+      "do": "arms_cross",
+      "dur": 2.0,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "bubbles": [],
+    "hook_prop": {
+     "name": "sivilceyi_sikmak_iz_bira_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Abi sıkıp boşalttın mı iz kalmaz\" 🤦\nAynada sivilce sıkan kardeşin varsa o avele at gitsin 👇\n\nSivilce sıkmak iz bırakır mı? Bırakabilir. Bastırınca iltihabın bir kısmı derine itilebilir, şişlik artar; geriye leke ya da çukur kalabilir.\n\nEl sürme, ılık kompres yap. Derin, ağrılı ya da sık çıkan sivilcede cilt doktoruna görün.\n\nSen de sıkıyo musun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #sivilce #sivilceizi #ciltbakımı #erkekbakımı",
+    "yt_title": "Sivilceyi Sıkmak İz Bırakır mı? 🤔 #shorts",
+    "yt_desc": "Sivilceyi sıkmak iltihabın bir kısmını derine itebilir ve gözenek duvarına zarar verebilir. Bu da şişliği artırabilir, leke ya da çukur şeklinde iz kalmasına ve enfeksiyona yol açabilir.\n\nSivilceye el sürmemek ve ılık kompres uygulamak daha güvenli bir yoldur. Derin, ağrılı ya da sık tekrarlayan sivilcelerde bir cilt doktoruna başvurulmalıdır.\n\nTakip et, aynada sivilce sıkan arkadaşına gönder.\n\n#sivilce #ciltbakımı #sivilceizi",
+    "yt_tags": "sivilce sıkmak, sivilce izi, sivilce lekesi, sivilce nasıl geçer, cilt bakımı, erkek cilt bakımı, akne, ılık kompres, avel, shorts",
+    "yt_hashtags": "#avel #shorts #sivilce #sivilceizi #ciltbakımı #akne #erkekbakımı",
+    "tt_desc": "Sivilceyi sıkmak iz bırakır mı? Aynanın karşısında iki parmakla girişmeden önce bunu izle.",
+    "tt_tags": "#sivilce #sivilceizi #ciltbakımı #akne"
+   }
   },
   {
    "id": "mk-1223060400-89",
