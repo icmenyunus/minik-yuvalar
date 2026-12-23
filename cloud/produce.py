@@ -237,6 +237,12 @@ if __name__ == "__main__":
                 traceback.print_exc(); bad += 1
                 C.update(vid_, status="plan" if old_.get("release") else "hata", error=traceback.format_exc()[-300:])   # [FIX] eski video planda kalır
         sys.exit(1 if bad else 0)
+    left, reset = AI.credits(); print("ElevenLabs kalan kredi:", left, "yenilenme:", reset)
+    if left is not None and left < 400:   # [CHANGED] kredi yoksa metin/sahne üretip yarıda kalma; bir kez haber ver
+        title = "⚠️ ElevenLabs kredisi bitti, yeni video üretilemiyor"
+        if title not in (C.gh("issue", "list", "--state", "open", "--limit", "100", "--json", "title", "-q", ".[].title") or ""):
+            C.gh("issue", "create", "-t", title, "-b", f"@{C.OWNER} Kalan kredi: {left}. Yenilenme: {reset or 'bilinmiyor'}. Hazır videolar saatinde paylaşılmaya devam eder.")
+        sys.exit(0)
     db = C.load(); jobs = []
     for ch in ("avel", "minik"):
         if only and ch != only: continue

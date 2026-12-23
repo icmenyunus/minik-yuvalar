@@ -32,5 +32,26 @@ def tts(script, voice_id, cfg, out_path):
     except Exception: pass
     body = {"inputs": [{"text": text, "voice_id": voice_id}], "model_id": cfg.get("model", "eleven_v4"), "language_code": "tr",
             "settings": {"stability": float(cfg.get("stability", 0.7)), "similarity": float(cfg.get("similarity", 0.75))}}
-    open(out_path, "wb").write(eleven("/text-to-dialogue?output_format=mp3_44100_128", body, accept="audio/mpeg"))
+    # [CHANGED] aynı metin + aynı ses ayarı tekrar satın alınmaz: ses "ses-arsivi" release'inde saklanır
+    import hashlib, cloudlib as C
+    name = "ses_" + hashlib.sha1(json.dumps(body, sort_keys=True).encode()).hexdigest()[:16] + ".mp3"
+    folder = os.path.dirname(os.path.abspath(out_path)); cached = os.path.join(folder, name)
+    subprocess.run(["gh", "release", "download", "ses-arsivi", "-p", name, "-D", folder, "--clobber", "-R", C.REPO], capture_output=True)
+    if os.path.exists(cached) and os.path.getsize(cached) > 10000:
+        os.replace(cached, out_path); print("ses arşivden alındı (kredi harcanmadı)"); return out_path
+    data = eleven("/text-to-dialogue?output_format=mp3_44100_128", body, accept="audio/mpeg")
+    open(out_path, "wb").write(data); open(cached, "wb").write(data)
+    subprocess.run(["gh", "release", "create", "ses-arsivi", "-t", "Ses arşivi", "-n", "Üretilmiş sesler (tekrar kredi harcamamak için).", "--prerelease", "-R", C.REPO], capture_output=True)
+    r = subprocess.run(["gh", "release", "upload", "ses-arsivi", cached, "--clobber", "-R", C.REPO], capture_output=True, text=True)
+    print("ses arşive kondu" if r.returncode == 0 else "ses arşive konamadı: " + r.stderr[-200:]); os.remove(cached)
     return out_path
+
+
+def credits():
+    """[CHANGED] (kalan kredi, yenilenme günü "GG.AA" ya da ""); anahtarın okuma izni yoksa (None, "")"""
+    import datetime
+    try:
+        x = json.loads(eleven("/user/subscription")); t = x.get("next_character_count_reset_unix")
+        return x["character_limit"] - x["character_count"], (datetime.datetime.fromtimestamp(t).strftime("%d.%m") if t else "")
+    except Exception as e:
+        print("kredi okunamadı:", str(e)[:160]); return None, ""

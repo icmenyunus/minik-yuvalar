@@ -76,6 +76,10 @@ def schedule():
 
 ok("Araçlar", tools); ok("GitHub (veri + release)", github); ok("Claude (Pro)", claude); ok("ElevenLabs + sesler", eleven)
 ok("Instagram · Minik Yuvalar", ig("minik")); ok("Instagram · Avel Gibi", ig("avel")); ok("Motorlar", engines); ok("Plan", schedule)
+def kredi():
+    import ai; left, reset = ai.credits()
+    return "okunamadı (anahtarda kullanıcı okuma izni yok)" if left is None else f"kalan {left}, yenilenme {reset or '?'}"
+ok("ElevenLabs kredi", kredi)   # [CHANGED]
 bad = [r for r in R if not r[0]]
 with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a") as f:
     f.write("## Stüdyo kontrolü\n\n" + "\n".join(f"- {'✅' if r[0] else '❌'} **{r[1]}** {r[2]}" for r in R) + "\n")
