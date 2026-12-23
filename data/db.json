@@ -15130,7 +15130,7 @@
    "category": "Akhatina salyangozu",
    "status": "bekliyor",
    "notes": "Kanca: Kuru kavanoz, kabuğu çatlıyor\nOrtam: Çocuk odası\nPlanlı: 25 Ara akşam",
-   "requests": 2
+   "requests": 3
   },
   {
    "id": "mkt-20",
@@ -17202,6 +17202,7 @@
    "18086589920348441",
    "18086843960347813",
    "18086938217720649",
+   "18088584368713372",
    "18096215111294344",
    "18096217394208282",
    "18098050451705033",
@@ -17293,6 +17294,7 @@
    "18161053372524150",
    "18171261733531231",
    "18176134711410504",
+   "18178853455457818",
    "18182920708452288",
    "18184620709429717",
    "18185699818437096",
@@ -17782,8 +17784,16 @@
     "text": "Oscar balığı gelsin artık🙌",
     "reply": "Listemizde var! Oscar balığı çok yakında geliyor 🙏🏻 Takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-23 20:05",
+    "ch": "minik",
+    "user": "khavelfan_",
+    "text": "ELMA SALYANGOZUUUU",
+    "reply": "Akhatina salyangozu sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-23 19:05"
+  "checked": "2026-12-23 20:05"
  }
 }
