@@ -11010,6 +11010,32 @@
    "release": "v-mk-1222140121-87",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Küçük akvaryum, tek başına, minik balıklarla\n✅ Çok uzun ve kapaklı akvaryum, güçlü filtre, sürü\n✅ Pul yem ve su piresi, yakın boyda sakin arkadaşlar\nBu video gümüş (bala) köpek balığı için; büyük bir balık olur, almadan önce yerini hazırla.\nKaydet, hayvanı olan arkadaşına gönder.\nSence akvaryumu en az kaç kişi küçük seçiyor? Yorumlara yaz 👇\nYarın: Oscar balığı\n#minikyuvalar #köpekbalığı #akvaryum #balaköpekbalığı #akvaryumbalıkları",
    "issue": 51
+  },
+  {
+   "id": "av-1223060400-88",
+   "channel": "avel",
+   "no": 60,
+   "title": "Sivilceyi sıkmak iz bırakır mı?",
+   "category": "Vücut / Bakım",
+   "topicId": "avel-v20",
+   "notes": "Kime gönderilir: Aynada sivilce sıkan kardeşine",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-24",
+   "time": "10:15"
+  },
+  {
+   "id": "mk-1223060400-89",
+   "channel": "minik",
+   "no": 29,
+   "title": "Oscar balığı",
+   "category": "Oscar balığı",
+   "topicId": "mkt-Oscar_baligi-1797491807",
+   "notes": "yorumlarda istendi",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-24",
+   "time": "10:15"
   }
  ],
  "topics": [
@@ -13895,8 +13921,9 @@
    "title": "Sivilceyi sıkmak iz bırakır mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Aynada sivilce sıkan kardeşine"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Aynada sivilce sıkan kardeşine",
+   "videoId": "av-1223060400-88"
   },
   {
    "id": "avel-v21",
@@ -14503,9 +14530,10 @@
    "order": 2,
    "title": "Oscar balığı",
    "category": "Oscar balığı",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "yorumlarda istendi",
-   "requests": 5
+   "requests": 5,
+   "videoId": "mk-1223060400-89"
   },
   {
    "id": "mkt-Crested_gecko-1797491807",
