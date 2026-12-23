@@ -14493,7 +14493,7 @@
   {
    "id": "avel-v22",
    "channel": "avel",
-   "order": 18,
+   "order": 17,
    "title": "Telefonu yastık altında şarj etmek tehlikeli mi?",
    "category": "Telefon",
    "platform": "İkisi",
@@ -14503,7 +14503,7 @@
   {
    "id": "avel-v23",
    "channel": "avel",
-   "order": 19,
+   "order": 18,
    "title": "Silecek suyuna kışın sadece su koymak sorun mu?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14513,7 +14513,7 @@
   {
    "id": "avel-v24",
    "channel": "avel",
-   "order": 20,
+   "order": 19,
    "title": "Hızlı şarj bataryayı bitirir mi?",
    "category": "Telefon",
    "platform": "İkisi",
@@ -14523,7 +14523,7 @@
   {
    "id": "avel-v25",
    "channel": "avel",
-   "order": 21,
+   "order": 13,
    "title": "Parfümü bileğe sürtmek kokuyu bozar mı?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
@@ -14533,7 +14533,7 @@
   {
    "id": "avel-v26",
    "channel": "avel",
-   "order": 22,
+   "order": 12,
    "title": "Kışın arabada farları açık unutmak aküyü bitirir mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14543,7 +14543,7 @@
   {
    "id": "avel-v27",
    "channel": "avel",
-   "order": 23,
+   "order": 7,
    "title": "Mekik çekmek göbeği eritir mi?",
    "category": "Vücut / Spor",
    "platform": "İkisi",
@@ -14553,7 +14553,7 @@
   {
    "id": "avel-v28",
    "channel": "avel",
-   "order": 24,
+   "order": 20,
    "title": "Mikrodalgada su ısıtmak patlar mı?",
    "category": "Ev",
    "platform": "İkisi",
@@ -14563,7 +14563,7 @@
   {
    "id": "avel-v29",
    "channel": "avel",
-   "order": 25,
+   "order": 10,
    "title": "Aç karnına spor daha çok yağ yakar mı?",
    "category": "Vücut / Spor",
    "platform": "İkisi",
@@ -14573,7 +14573,7 @@
   {
    "id": "avel-v30",
    "channel": "avel",
-   "order": 26,
+   "order": 4,
    "title": "Depo ful olunca araba daha çok yakar mı?",
    "category": "Araba",
    "platform": "IG",
@@ -14583,7 +14583,7 @@
   {
    "id": "avel-v31",
    "channel": "avel",
-   "order": 27,
+   "order": 21,
    "title": "Kartı kapatınca kredi notu yükselir mi?",
    "category": "Para",
    "platform": "IG",
@@ -14593,7 +14593,7 @@
   {
    "id": "avel-v32",
    "channel": "avel",
-   "order": 28,
+   "order": 2,
    "title": "Şapka takmak saç döker mi?",
    "category": "Vücut / Bakım",
    "platform": "İkisi",
@@ -14603,7 +14603,7 @@
   {
    "id": "avel-v33",
    "channel": "avel",
-   "order": 29,
+   "order": 22,
    "title": "Kombi kapalıyken pencereyi aralık bırakmak",
    "category": "Ev / Kış",
    "platform": "İkisi",
@@ -14613,7 +14613,7 @@
   {
    "id": "avel-v34",
    "channel": "avel",
-   "order": 30,
+   "order": 23,
    "title": "Asgariyi yatırdım, borç bitti mi?",
    "category": "Para",
    "platform": "IG",
@@ -14623,7 +14623,7 @@
   {
    "id": "avel-v35",
    "channel": "avel",
-   "order": 31,
+   "order": 8,
    "title": "Arabayı soğukta hemen gazlamak motora zarar verir mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14644,7 +14644,7 @@
   {
    "id": "avel-v38",
    "channel": "avel",
-   "order": 32,
+   "order": 24,
    "title": "Kışın klimayı çalıştırmak gereksiz mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14654,7 +14654,7 @@
   {
    "id": "avel-v39",
    "channel": "avel",
-   "order": 33,
+   "order": 25,
    "title": "Kar zincirini her lastiğe takabilir misin?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14664,7 +14664,7 @@
   {
    "id": "avel-v40",
    "channel": "avel",
-   "order": 34,
+   "order": 26,
    "title": "Kışın araba yıkatmak boyaya zarar verir mi?",
    "category": "Araba / Kış",
    "platform": "IG",
@@ -14674,7 +14674,7 @@
   {
    "id": "avel-v41",
    "channel": "avel",
-   "order": 35,
+   "order": 27,
    "title": "Benzine katkı koymak yakıtı azaltır mı?",
    "category": "Araba",
    "platform": "IG",
@@ -14684,7 +14684,7 @@
   {
    "id": "avel-v42",
    "channel": "avel",
-   "order": 36,
+   "order": 28,
    "title": "Motor yağını erken değiştirmek motoru korur mu?",
    "category": "Araba",
    "platform": "IG",
@@ -14694,7 +14694,7 @@
   {
    "id": "avel-v43",
    "channel": "avel",
-   "order": 37,
+   "order": 5,
    "title": "Sakal yağı sakal çıkarır mı?",
    "category": "Vücut / Bakım",
    "platform": "IG",
@@ -14715,7 +14715,7 @@
   {
    "id": "avel-v45",
    "channel": "avel",
-   "order": 38,
+   "order": 29,
    "title": "Kredi kartıyla nakit çekmek faizsiz mi?",
    "category": "Para",
    "platform": "IG",
@@ -14725,7 +14725,7 @@
   {
    "id": "avel-v46",
    "channel": "avel",
-   "order": 39,
+   "order": 30,
    "title": "Garanti uzatma paketi almak mantıklı mı?",
    "category": "Para",
    "platform": "IG",
@@ -15319,6 +15319,78 @@
    "status": "secildi",
    "notes": "ABSÜRT DENEME: Fil, teraryum/kafes YOK. Geniş kamera açısı (uzak çekim, fil kadrajın ~yarısı). Yanlış kurulum: fil dar bir apartman salonunda (alçak tavan, koltuk, halı, avize, kapıdan sığmıyo) — komik. Doğru kurulum: geniş doğal alan/çiftlik bahçesi: gölgelik ağaçlar, büyük su havuzu, çamur banyosu alanı, saman/ot yığını, toz banyosu kumu, yumuşak toprak zemin. Beslenme cümlesi: günde ~150 kg ot, saman, dal ve meyve. Mizahi ama bilgiler doğru.",
    "videoId": "mk-1223172956-92"
+  },
+  {
+   "id": "avel-n1-1223",
+   "channel": "avel",
+   "title": "Saç beyazını koparınca çoğalır mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 1
+  },
+  {
+   "id": "avel-n2-1223",
+   "channel": "avel",
+   "title": "Islak saçla uyumak hasta eder mi?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 3
+  },
+  {
+   "id": "avel-n3-1223",
+   "channel": "avel",
+   "title": "Parmak çıtlatmak romatizma yapar mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 6
+  },
+  {
+   "id": "avel-n4-1223",
+   "channel": "avel",
+   "title": "Saçı sık kestirmek daha hızlı uzatır mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 9
+  },
+  {
+   "id": "avel-n5-1223",
+   "channel": "avel",
+   "title": "Sıcak suyla yüz yıkamak gözenekleri açar mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 11
+  },
+  {
+   "id": "avel-n6-1223",
+   "channel": "avel",
+   "title": "Gözlük takmak gözü daha çok bozar mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 14
+  },
+  {
+   "id": "avel-n7-1223",
+   "channel": "avel",
+   "title": "Sakızı yutunca 7 yıl midede kalır mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 15
+  },
+  {
+   "id": "avel-n8-1223",
+   "channel": "avel",
+   "title": "Yemekten sonra hemen duş almak zararlı mı?",
+   "category": "vücut / kişisel bakım",
+   "status": "bekliyor",
+   "notes": "",
+   "order": 16
   }
  ],
  "settings": {

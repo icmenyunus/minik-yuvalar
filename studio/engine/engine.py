@@ -47,10 +47,27 @@ def end_card(cv_unused, t, t0, lines, series=None, avel=True, world=None):
         big_text(cv, line, W / 2, 930 + i * 120, size, YEL if i == 1 else WHITE)
     if avel:
         avel_close(cv, real_avel("smug", False, False, ""), 540, 1250, 0.5)
-    # [CHANGED] follow CTA under the end card (pops in 0.6s after the card)
+    follow_btn(cv, pop(t, t0 + 0.6, 0.4))   # [CHANGED] görsel "+ Takip et" (Minik'teki gibi; sesli takip çağrısı yok)
     # [CHANGED] "ARKADAŞINA GÖNDER" chip removed: the voiceover already says "… avellere at gitsin"
     # [CHANGED] "AVEL'İN YANLIŞLARI #n" series badge removed
     return cv
+
+
+def follow_btn(cv, k):
+    """[CHANGED] üstte turuncu '+ Takip et' düğmesi + zil; k: 0→1 açılış (pop)"""
+    if k <= 0.01: return
+    from PIL import ImageDraw
+    f = font(64); tw = f.getlength("Takip et"); bw, bh = int(tw + 190), 120
+    im = Image.new("RGBA", (bw + 120, bh + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((7, 7, bw - 7, bh + 7), 60, fill=(255, 140, 26, 255), outline=(30, 24, 40, 255), width=14)
+    cx, cy = 77, bh // 2 + 7
+    d.ellipse((cx - 34, cy - 34, cx + 34, cy + 34), fill=(255, 255, 255, 255))
+    d.line((cx - 18, cy, cx + 18, cy), fill=(255, 140, 26, 255), width=10); d.line((cx, cy - 18, cx, cy + 18), fill=(255, 140, 26, 255), width=10)
+    d.text((132, cy), "Takip et", font=f, fill=(255, 255, 255, 255), anchor="lm")
+    bx = bw + 60                                                    # zil
+    d.chord((bx - 32, cy - 40, bx + 32, cy + 44), 180, 360, fill=(245, 196, 49, 255)); d.rectangle((bx - 32, cy + 1, bx + 32, cy + 22), fill=(245, 196, 49, 255))
+    d.ellipse((bx - 10, cy + 20, bx + 10, cy + 40), fill=(245, 196, 49, 255))
+    paste(cv, im, W / 2 + 30, 330, scale=k)
 
 
 TRANS_DUR = {"whip": 0.3, "iris": 0.5, "ink": 0.55, "crosszoom": 0.4, "swipe": 0.42}  # [CHANGED] + 3 ported from gl-transitions (MIT)
