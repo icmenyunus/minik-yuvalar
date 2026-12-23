@@ -11272,6 +11272,32 @@
    "release": "v-mk-1223060400-89",
    "caption": "Her gün 2 evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Yavru diye küçük akvaryum\n✅ Geniş akvaryum, güçlü filtre, ısıtıcı\n✅ Kum, sağlam kütük, ciklet yemi ve arada karides\n⚠️ Kazıp eşya itmesi doğal, süsleri sabit seç\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki de akvaryumu baştan diziyor mu? Yorumlara yaz 👇\n\nYarın: Cüce kirpi\n\n#minikyuvalar #oscarbalığı #akvaryum #cikletbalığı #evcilhayvan",
    "issue": 53
+  },
+  {
+   "id": "av-1223140037-90",
+   "channel": "avel",
+   "no": 61,
+   "title": "Çamaşır makinesine fazla deterjan daha temiz mi yıkar?",
+   "category": "Ev",
+   "topicId": "avel-v21",
+   "notes": "Kime gönderilir: Deterjanı göz kararı koyan ev arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-24",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1223140037-91",
+   "channel": "minik",
+   "no": 30,
+   "title": "Cüce kirpi",
+   "category": "Cüce kirpi",
+   "topicId": "mkt-13",
+   "notes": "Kanca: Soğuk odada, kış uykusuna yatıyor\nOrtam: Yatak odası\nPlanlı: 22 Ara akşam",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-24",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -14168,8 +14194,9 @@
    "title": "Çamaşır makinesine fazla deterjan daha temiz mi yıkar?",
    "category": "Ev",
    "platform": "İkisi",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Deterjanı göz kararı koyan ev arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Deterjanı göz kararı koyan ev arkadaşına",
+   "videoId": "av-1223140037-90"
   },
   {
    "id": "avel-v22",
@@ -14534,9 +14561,10 @@
    "order": 3,
    "title": "Cüce kirpi",
    "category": "Cüce kirpi",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "Kanca: Soğuk odada, kış uykusuna yatıyor\nOrtam: Yatak odası\nPlanlı: 22 Ara akşam",
-   "requests": 2
+   "requests": 2,
+   "videoId": "mk-1223140037-91"
   },
   {
    "id": "mkt-14",
