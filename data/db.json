@@ -15130,7 +15130,7 @@
    "category": "Akhatina salyangozu",
    "status": "bekliyor",
    "notes": "Kanca: Kuru kavanoz, kabuğu çatlıyor\nOrtam: Çocuk odası\nPlanlı: 25 Ara akşam",
-   "requests": 4
+   "requests": 5
   },
   {
    "id": "mkt-20",
@@ -17092,6 +17092,7 @@
    "17894933733620593",
    "17896437282686725",
    "17896982655621686",
+   "17902388115411674",
    "17906923209378615",
    "17911997745672385",
    "17912777964334525",
@@ -17796,6 +17797,6 @@
     "new": false
    }
   ],
-  "checked": "2026-12-23 21:05"
+  "checked": "2026-12-23 22:05"
  }
 }
