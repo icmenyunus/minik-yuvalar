@@ -11820,7 +11820,194 @@
    "date": "2026-12-25",
    "time": "10:15",
    "hookType": "inanis",
-   "updated": "2026-12-24T06:01:02"
+   "updated": "2026-12-24T06:05:52",
+   "script": "[confident] Avel diyo ki: “Bir beyaz koparırsan yerine üç beyaz çıkar.” [serious] Cımbız elinde, koparmaya korkuyo…\n\n[annoyed] Olum mal mısın? [sarcastic] Bir tel kopardın diye komşu kökler beyaza dönmüyo.\n\nBak şimdi, her tel kendi kökünden çıkar. [curious] Kopardığın yerden gelen yeni tel de büyük ihtimalle beyaz olur.\n\n[serious] Çoğalmış gibi gelmesinin sebebi zaman. Yaş ilerledikçe öbür kökler de kendiliğinden beyazlıyo.\n\n[mysterious] Asıl sıkıntı başka: sürekli yolarsan deri tahriş olur. [dramatic] Kök zarar görürse oradan bir daha tel çıkmayabilir.\n\nKural basit: koparma, dibinden kes ya da boya. Erken yaşta hızla artıyosa doktora görün.\n\n[mischievously] Beyazı koparınca çoğalır sanan diğer avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "BİR BEYAZ KOPARSAN",
+     "ÜÇ BEYAZ ÇIKAR!"
+    ],
+    "hook_face": "shock",
+    "hook_chip": [
+     "cımbız",
+     "ELİ TİTRİYO"
+    ],
+    "olum": {
+     "chip": [
+      "SAYI ARTMAZ",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "komşu",
+      "KOMŞU KÖK ETKİLENMEZ",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "HER TELİN KÖKÜ AYRI",
+      "chips": [
+       [
+        "kökünden",
+        "BİR KÖK, KENDİ TELİ",
+        "dark"
+       ],
+       [
+        "yeni",
+        "AYNI YERDEN UZAR",
+        "amber"
+       ],
+       [
+        "beyaz",
+        "RENGİ GERİ GELMEZ",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "sac_beyazini_koparinca_c_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "NEDEN ÇOĞALDI SANIYOZ?",
+      "chips": [
+       [
+        "zaman",
+        "ARADA ZAMAN GEÇİYO",
+        "dark"
+       ],
+       [
+        "yaş",
+        "YAŞ İLERLİYO",
+        "amber"
+       ],
+       [
+        "kökler",
+        "DİĞERLERİ DE BEYAZLIYO",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "sac_beyazini_koparinca_c_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "YOLMANIN BEDELİ",
+      "chips": [
+       [
+        "yolarsan",
+        "SÜREKLİ YOLMA",
+        "red",
+        "x"
+       ],
+       [
+        "tahriş",
+        "DERİ KIZARIR",
+        "amber"
+       ],
+       [
+        "zarar",
+        "TEL ÇIKMAYABİLİR",
+        "red"
+       ]
+      ],
+      "prop": {
+       "name": "sac_beyazini_koparinca_c_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "koparma",
+      "1) KOPARMA"
+     ],
+     [
+      "kes",
+      "2) DİBİNDEN KES YA DA BOYA"
+     ],
+     [
+      "erken",
+      "3) HIZLI ARTIŞTA DOKTOR"
+     ]
+    ],
+    "end": [
+     "ÇOĞALIR SANAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "purple",
+     "l1": "BİR BEYAZ KOPAR,",
+     "l2": "ÜÇ BEYAZ ÇIKAR!",
+     "face": "shock",
+     "tag": "SEN DE KOPARIYOSUN",
+     "top": "HERKES BÖYLE SANIYO",
+     "focus": [
+      0.5,
+      0.45
+     ]
+    },
+    "acts": [
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 1.8,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "komşu",
+      "do": "head_shake",
+      "dur": 1.6,
+      "face": "nope",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "koparma",
+      "do": "no_no",
+      "dur": 1.2,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kes",
+      "do": "point_up",
+      "dur": 1.4,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "erken",
+      "do": "explain",
+      "dur": 2.0,
+      "face": "neutral",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "sac_beyazini_koparinca_c_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Bir beyaz koparırsan yerine üç beyaz çıkar\" 🤦\nAynada beyaz avına çıkan arkadaşına gönder 👇\n\nSaç beyazı koparınca çoğalır mı? Hayır. Bir teli koparman yandaki kökleri beyazlatmaz. Aynı kökten gelen yeni tel de büyük ihtimalle yine beyaz olur.\n\nSayı artmış gibi gelmesinin sebebi, zamanla başka tellerin de beyazlaması.\n\nSürekli yolmak deriyi tahriş edip köke zarar verebilir. Gözüne batıyosa dibinden kes ya da boya.\n\nSen de koparıyo muydun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #beyazsaç #saçbakımı #erkekbakımı #doğrubilinenyanlışlar",
+    "yt_title": "Beyaz saçı koparınca çoğalır mı? 🤔 #shorts",
+    "yt_desc": "Beyaz bir teli koparmak çevredeki saçların beyazlamasına yol açmaz. Her tel kendi kökünden çıkar ve aynı kökten gelen yeni tel çoğunlukla yine beyaz olur. Zamanla diğer teller de beyazladığı için sayı artmış gibi görünebilir.\n\nSürekli koparmak deride tahrişe ve kökte hasara yol açabilir. Erken yaşta hızlı beyazlama varsa bir doktora danışmak iyi olur.\n\nTakip et, beyaz saç koparan arkadaşına gönder.\n\n#avel #beyazsaç #saçbakımı #shorts",
+    "yt_tags": "beyaz saç, beyaz saç koparmak, koparınca çoğalır mı, saç beyazlaması, erken beyazlama, saç bakımı, erkek bakımı, doğru bilinen yanlışlar, avel, shorts",
+    "yt_hashtags": "#avel #shorts #beyazsaç #saçbakımı #erkekbakımı #doğrubilinenyanlışlar",
+    "tt_desc": "Beyaz saçı koparınca çoğalır mı? Cımbıza davranmadan önce izle, asıl dikkat etmen gereken şey başka.",
+    "tt_tags": "#beyazsaç #saçbakımı #erkekbakımı #doğrubilinenyanlışlar"
+   }
   }
  ],
  "topics": [
