@@ -218,6 +218,8 @@ def release(vid, err):
     C.sh("git", "pull", "-q", "--rebase", check=False); db = C.load()
     v = next((x for x in db["videos"] if x["id"] == vid), None)
     if v is None: return
+    if "quota_exceeded" in err and v.get("script"):   # [CHANGED] metin hazır: atma, kredi gelince devam eder
+        v.update(status="hata", error=err[-300:]); C.save(db); C.commit(f"{vid}: kredi bekliyor"); return
     t = next((x for x in db["topics"] if x["id"] == v.get("topicId")), None)
     if t: t["status"] = "bekliyor"; t.pop("videoId", None); t["lastError"] = err[-300:]
     db["videos"].remove(v); C.save(db); C.commit(f"{vid}: hata, konu geri alındı")
@@ -249,6 +251,10 @@ if __name__ == "__main__":
         if db["settings"].get("paused", {}).get(ch): continue
         if ch == "minik" and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "minik_cloud.py")): continue
         for when in (slots_ahead(db, ch, 96)[:1] if only else slots_ahead(db, ch)):   # panel button: the next free slot, one video
+            w = next((x for x in db["videos"] if x["channel"] == ch and x.get("status") == "hata" and x.get("script")
+                      and "quota_exceeded" in (x.get("error") or "") and x["id"] not in jobs), None)
+            if w:   # [CHANGED] kredi yüzünden yarım kalan (metni hazır) video önce tamamlanır
+                w.update(date=when.strftime("%Y-%m-%d"), time=when.strftime("%H:%M"), status="uretiliyor"); jobs.append(w["id"]); continue
             t = next_topic(db, ch)
             if not t: print(ch, ": konu kalmadı"); break
             jobs.append(new_video(db, ch, t, when)["id"])
