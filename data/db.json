@@ -15465,7 +15465,7 @@
    "category": "Bıldırcın",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 19
+   "requests": 20
   },
   {
    "id": "mkt-r84614243",
@@ -17223,6 +17223,7 @@
    "18084481577734347",
    "18085095995387929",
    "18085556780379917",
+   "18086212790743811",
    "18086230217380913",
    "18086579420357228",
    "18086589920348441",
@@ -17818,8 +17819,16 @@
     "text": "ELMA SALYANGOZUUUU",
     "reply": "Akhatina salyangozu sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-24 15:05",
+    "ch": "minik",
+    "user": "eray.turkmen.6868",
+    "text": "Bıldırcın",
+    "reply": "Bıldırcın sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
+    "new": false
    }
   ],
-  "checked": "2026-12-24 14:05"
+  "checked": "2026-12-24 15:05"
  }
 }
