@@ -11818,7 +11818,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-25",
-   "time": "10:15"
+   "time": "10:15",
+   "hookType": "inanis",
+   "updated": "2026-12-24T06:01:02"
   }
  ],
  "topics": [
