@@ -11615,7 +11615,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "uretiliyor",
+   "status": "hata",
    "where": "cloud",
    "date": "2026-12-26",
    "time": "18:15",
@@ -11813,7 +11813,7 @@
     "tt_desc": "Sakal yağı sakal çıkarır mı? Yumuşatır, parlatır ama yeni kıl beklemek boşuna.",
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
-   "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"6e84e28c65e0d25f58a49706a7d3e4c1\"}}\n"
+   "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"5b2824573670f038fc8be7d79352212b\"}}\n"
   }
  ],
  "topics": [
