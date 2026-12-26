@@ -11541,12 +11541,12 @@
    "category": "Cüce kirpi",
    "topicId": "mkt-13",
    "notes": "Kanca: Soğuk odada, kış uykusuna yatıyor\nOrtam: Yatak odası\nPlanlı: 22 Ara akşam",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-26",
    "time": "18:15",
    "hookType": "ters",
-   "updated": "2026-12-23T14:10:57",
+   "updated": "2026-12-26T18:15:13",
    "script": "[curious] Kışın cüce kirpine yazı yaşat.\n[worried] Soğukta kış uykusuna kalkışır, bu tehlikelidir.\n[calm] Geri saralım.\n[confident] Sıcak sever, o yüzden termostatlı ısıtıcı kur.\n[serious] Isı değişebilir, o yüzden termometre koy.\n[gentle] Gündüz uyur, o yüzden kuytu ev ver.\n[cheerful] Gece çok yürür, o yüzden düz zeminli çark koy.\n[warm] Böcek sever, o yüzden kirpi maması ve arada un kurdu ver.\n[happy] İşte şimdi mutlu bir kirpi!\n[worried] Ama yuvayı pencerenin dibine kurdun.\n[serious] Gece camdan gelen soğuk onu üşütebilir.\n[calm] Geri saralım.\n[gentle] Yuvayı camdan uzağa al, geceleri de sıcaklığı kontrol et.\n[warm] Şimdi kirpin sıcacık yuvasında rahat!\n[excited] Bunu evinde cüce kirpi olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
     "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Soğuk oda, cam kenarı\n✅ Termostatlı ısıtıcı ve termometre\n✅ Kuytu ev, düz zeminli çark, kirpi maması\n⚠️ Kirpin soğuk ve halsizse yavaşça ısıt, hemen veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki gece kaçta uyanıyor? Yorumlara yaz 👇\nYarın: Neocaridina karides\n#minikyuvalar #cücekirpi #kirpi #evcilhayvan #kirpibakımı",
@@ -11570,7 +11570,11 @@
    },
    "release": "v-mk-1223140037-91",
    "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Soğuk oda, cam kenarı\n✅ Termostatlı ısıtıcı ve termometre\n✅ Kuytu ev, düz zeminli çark, kirpi maması\n⚠️ Kirpin soğuk ve halsizse yavaşça ısıt, hemen veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki gece kaçta uyanıyor? Yorumlara yaz 👇\nYarın: Neocaridina karides\n#minikyuvalar #cücekirpi #kirpi #evcilhayvan #kirpibakımı",
-   "issue": 55
+   "issue": 55,
+   "igId": "18198914134365127",
+   "igUrl": "https://www.instagram.com/reel/DhaoTUNx8dD/",
+   "postedAt": "2026-12-26 18:15",
+   "error": ""
   },
   {
    "id": "mk-1223172956-92",
