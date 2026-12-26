@@ -17459,6 +17459,7 @@
    "18204136111382275",
    "18204778927388141",
    "18205808812381088",
+   "18206148055389591",
    "18223833418357268",
    "18224022805347691",
    "18225259363346229",
@@ -17496,14 +17497,6 @@
    "18665888554047240"
   ],
   "log": [
-   {
-    "at": "2026-12-19 22:19",
-    "ch": "minik",
-    "user": "poyrazzzz_2",
-    "text": "Kertenkele olsun ❤️",
-    "reply": "Harika fikir! Kertenkele listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
-    "new": true
-   },
    {
     "at": "2026-12-19 22:19",
     "ch": "minik",
@@ -17975,8 +17968,16 @@
     "text": "SALYANGOZ",
     "reply": "Listemizde var! Akhatina salyangozu çok yakında geliyor 🙏🏻 Takipte kal!",
     "new": false
+   },
+   {
+    "at": "2026-12-26 15:05",
+    "ch": "minik",
+    "user": "arda_ogn",
+    "text": "Karides yemiyor",
+    "reply": "Kiraz karidesi videomuz zaten yayında 🐾 7 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
    }
   ],
-  "checked": "2026-12-26 14:05"
+  "checked": "2026-12-26 15:05"
  }
 }
