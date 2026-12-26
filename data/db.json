@@ -17212,6 +17212,7 @@
    "17894933733620593",
    "17896437282686725",
    "17896982655621686",
+   "17901677721416851",
    "17902388115411674",
    "17903717208399201",
    "17906923209378615",
@@ -17447,6 +17448,7 @@
    "18159025036552054",
    "18159972721477629",
    "18161053372524150",
+   "18161071858539452",
    "18171261733531231",
    "18176134711410504",
    "18178853455457818",
@@ -17497,14 +17499,6 @@
    "18665888554047240"
   ],
   "log": [
-   {
-    "at": "2026-12-19 22:19",
-    "ch": "minik",
-    "user": "hamza.yakupp",
-    "text": "Lepistesleri çekebilir misin",
-    "reply": "Not aldık! Lepistes videosu listede 🐾 Takipte kal, gelince görürsün!",
-    "new": true
-   },
    {
     "at": "2026-12-19 22:19",
     "ch": "minik",
@@ -17976,8 +17970,16 @@
     "text": "Karides yemiyor",
     "reply": "Kiraz karidesi videomuz zaten yayında 🐾 7 gün önce paylaştık, profilimizde bulabilirsin!",
     "new": false
+   },
+   {
+    "at": "2026-12-26 15:46",
+    "ch": "minik",
+    "user": "alperkgn4531",
+    "text": "Jako papağanı",
+    "reply": "Sultan papağanı videomuz zaten yayında 🐾 12 gün önce paylaştık, profilimizde bulabilirsin!",
+    "new": false
    }
   ],
-  "checked": "2026-12-26 15:05"
+  "checked": "2026-12-26 15:46"
  }
 }
