@@ -11627,7 +11627,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "hata",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-27",
    "time": "18:15",
@@ -11826,6 +11826,45 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"90a3bf38b42d7cd3bd461618c4c84a57\"}}\n"
+  },
+  {
+   "id": "av-1227140119-94",
+   "channel": "avel",
+   "no": 63,
+   "title": "Saç beyazını koparınca çoğalır mı?",
+   "category": "vücut / kişisel bakım",
+   "topicId": "avel-n1-1223",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-28",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1227140119-95",
+   "channel": "minik",
+   "no": 32,
+   "title": "neocaridina karides",
+   "category": "neocaridina karides",
+   "topicId": "mkt-mxu589zg",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-27",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1227140119-96",
+   "channel": "minik",
+   "no": 33,
+   "title": "Sokak kedisi (kış evi)",
+   "category": "Sokak kedisi (kış evi)",
+   "topicId": "mkt-04",
+   "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-28",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15005,8 +15044,9 @@
    "order": 5,
    "title": "Sokak kedisi (kış evi)",
    "category": "Sokak kedisi (kış evi)",
-   "status": "bekliyor",
-   "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah"
+   "status": "secildi",
+   "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah",
+   "videoId": "mk-1227140119-96"
   },
   {
    "id": "mkt-05",
@@ -15413,9 +15453,10 @@
    "order": 4,
    "title": "neocaridina karides",
    "category": "neocaridina karides",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"90a3bf38b42d7cd3bd461618c4c84a57\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"90a3bf38b42d7cd3bd461618c4c84a57\"}}\n",
+   "videoId": "mk-1227140119-95"
   },
   {
    "id": "mkt-mxu59g1q",
@@ -15563,10 +15604,11 @@
    "channel": "avel",
    "title": "Saç beyazını koparınca çoğalır mı?",
    "category": "vücut / kişisel bakım",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
    "order": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"b026ba3e608726cf0320c8de0e72af96\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"b026ba3e608726cf0320c8de0e72af96\"}}\n",
+   "videoId": "av-1227140119-94"
   },
   {
    "id": "avel-n4-1223",
