@@ -11826,19 +11826,6 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n"
-  },
-  {
-   "id": "mk-1227140119-96",
-   "channel": "minik",
-   "no": 33,
-   "title": "Sokak kedisi (kış evi)",
-   "category": "Sokak kedisi (kış evi)",
-   "topicId": "mkt-04",
-   "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-28",
-   "time": "18:15"
   }
  ],
  "topics": [
@@ -15018,9 +15005,9 @@
    "order": 5,
    "title": "Sokak kedisi (kış evi)",
    "category": "Sokak kedisi (kış evi)",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah",
-   "videoId": "mk-1227140119-96"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n"
   },
   {
    "id": "mkt-05",
