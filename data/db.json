@@ -11627,9 +11627,9 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "hata",
+   "status": "uretiliyor",
    "where": "cloud",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "time": "18:15",
    "hookType": "inanis",
    "updated": "2026-12-23T18:47:17",
@@ -11826,6 +11826,19 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n"
+  },
+  {
+   "id": "mk-1227201815-94",
+   "channel": "minik",
+   "no": 32,
+   "title": "neocaridina karides",
+   "category": "neocaridina karides",
+   "topicId": "mkt-mxu589zg",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-28",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15414,9 +15427,10 @@
    "order": 4,
    "title": "neocaridina karides",
    "category": "neocaridina karides",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n",
+   "videoId": "mk-1227201815-94"
   },
   {
    "id": "mkt-mxu59g1q",
