@@ -11828,19 +11828,6 @@
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"483bef4fe3ac15aee4876ac8dab178b9\"}}\n"
   },
   {
-   "id": "av-1228140145-94",
-   "channel": "avel",
-   "no": 63,
-   "title": "Saç beyazını koparınca çoğalır mı?",
-   "category": "vücut / kişisel bakım",
-   "topicId": "avel-n1-1223",
-   "notes": "",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-29",
-   "time": "18:15"
-  },
-  {
    "id": "mk-1228140145-95",
    "channel": "minik",
    "no": 32,
@@ -15605,11 +15592,10 @@
    "channel": "avel",
    "title": "Saç beyazını koparınca çoğalır mı?",
    "category": "vücut / kişisel bakım",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "",
    "order": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n",
-   "videoId": "av-1228140145-94"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"483bef4fe3ac15aee4876ac8dab178b9\"}}\n"
   },
   {
    "id": "avel-n4-1223",
