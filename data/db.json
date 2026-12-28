@@ -11826,19 +11826,6 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"757bc7efa02f0ab92d43c013ddce9903\"}}\n"
-  },
-  {
-   "id": "mk-1228053929-94",
-   "channel": "minik",
-   "no": 32,
-   "title": "neocaridina karides",
-   "category": "neocaridina karides",
-   "topicId": "mkt-mxu589zg",
-   "notes": "",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-28",
-   "time": "18:15"
   }
  ],
  "topics": [
@@ -15427,10 +15414,9 @@
    "order": 4,
    "title": "neocaridina karides",
    "category": "neocaridina karides",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"fb23d10cbf8026d5c021e2780c5eed18\"}}\n",
-   "videoId": "mk-1228053929-94"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"757bc7efa02f0ab92d43c013ddce9903\"}}\n"
   },
   {
    "id": "mkt-mxu59g1q",
