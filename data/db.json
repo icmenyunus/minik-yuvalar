@@ -11627,7 +11627,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "hata",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-28",
    "time": "18:15",
@@ -11826,6 +11826,45 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"757bc7efa02f0ab92d43c013ddce9903\"}}\n"
+  },
+  {
+   "id": "av-1228140145-94",
+   "channel": "avel",
+   "no": 63,
+   "title": "Saç beyazını koparınca çoğalır mı?",
+   "category": "vücut / kişisel bakım",
+   "topicId": "avel-n1-1223",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-29",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1228140145-95",
+   "channel": "minik",
+   "no": 32,
+   "title": "neocaridina karides",
+   "category": "neocaridina karides",
+   "topicId": "mkt-mxu589zg",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-28",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1228140145-96",
+   "channel": "minik",
+   "no": 33,
+   "title": "Sokak kedisi (kış evi)",
+   "category": "Sokak kedisi (kış evi)",
+   "topicId": "mkt-04",
+   "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-29",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15005,9 +15044,10 @@
    "order": 5,
    "title": "Sokak kedisi (kış evi)",
    "category": "Sokak kedisi (kış evi)",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "Kanca: Kartonu ıslanıyor, içine battaniye konmuş\nOrtam: Apartman önü\nPlanlı: 18 Ara sabah",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n",
+   "videoId": "mk-1228140145-96"
   },
   {
    "id": "mkt-05",
@@ -15414,9 +15454,10 @@
    "order": 4,
    "title": "neocaridina karides",
    "category": "neocaridina karides",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"757bc7efa02f0ab92d43c013ddce9903\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"757bc7efa02f0ab92d43c013ddce9903\"}}\n",
+   "videoId": "mk-1228140145-95"
   },
   {
    "id": "mkt-mxu59g1q",
@@ -15564,10 +15605,11 @@
    "channel": "avel",
    "title": "Saç beyazını koparınca çoğalır mı?",
    "category": "vücut / kişisel bakım",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
    "order": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"9b74e66eedddb5d8cde59285e97ee47b\"}}\n",
+   "videoId": "av-1228140145-94"
   },
   {
    "id": "avel-n4-1223",
