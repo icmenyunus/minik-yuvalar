@@ -14993,7 +14993,7 @@
   {
    "id": "mkt-03",
    "channel": "minik",
-   "order": 4,
+   "order": 5,
    "title": "Çinçilla",
    "category": "Çinçilla",
    "status": "bekliyor",
@@ -15002,7 +15002,7 @@
   {
    "id": "mkt-04",
    "channel": "minik",
-   "order": 2,
+   "order": 3,
    "title": "Sokak kedisi (kış evi)",
    "category": "Sokak kedisi (kış evi)",
    "status": "bekliyor",
@@ -15060,7 +15060,7 @@
   {
    "id": "mkt-10",
    "channel": "minik",
-   "order": 5,
+   "order": 0,
    "title": "Kara kaplumbağası",
    "category": "Kara kaplumbağası",
    "status": "bekliyor",
@@ -15267,7 +15267,7 @@
   {
    "id": "mkt-32",
    "channel": "minik",
-   "order": 3,
+   "order": 4,
    "title": "Akvaryum karidesi",
    "category": "Akvaryum karidesi",
    "status": "bekliyor",
@@ -15342,7 +15342,7 @@
   {
    "id": "mkt-Tetra_baligi-1797491807",
    "channel": "minik",
-   "order": 0,
+   "order": 1,
    "title": "Tetra balığı",
    "category": "Tetra balığı",
    "status": "bekliyor",
@@ -15411,7 +15411,7 @@
   {
    "id": "mkt-mxu589zg",
    "channel": "minik",
-   "order": 1,
+   "order": 2,
    "title": "neocaridina karides",
    "category": "neocaridina karides",
    "status": "bekliyor",
