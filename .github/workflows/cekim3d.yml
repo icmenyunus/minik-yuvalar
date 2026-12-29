@@ -1,0 +1,28 @@
+name: cekim3d
+run-name: "3D çekim · ${{ inputs.sahne }}"
+# [CHANGED] 3D kareler 8 makinede yan yana çizilir, sonra altyazı + sesle birleştirilir. Çıktı "video" adlı dosyadır; hiçbir şey paylaşmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      sahne: { description: 'studio altındaki 3D klasörü', default: 'minik3d' }
+permissions: { contents: read }
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    defaults: { run: { working-directory: 'studio/${{ inputs.sahne }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q numpy scipy scikit-image pillow cairocffi playwright
+          npm install --silent three@0.170.0 && ln -sfn ../node_modules/three www/three
+          python model.py && python ev.py
+      - name: çek
+        env: { PARCA: '${{ matrix.p }}/8' }
+        run: python render3d.py full
+      - uses: actions/upload-artifact@v4
+        with: { name: 'kare-${{ matrix.p }}', path: 'studio/${{ inputs.sahne }}/full', retention-days: 2, compression-level: 0 }

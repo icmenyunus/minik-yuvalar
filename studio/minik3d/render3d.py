@@ -5,6 +5,8 @@ from ev import T
 from playwright.sync_api import sync_playwright
 W,H=720,1280; out=sys.argv[1]; os.makedirs(out,exist_ok=True); N=int(T.TOTAL*30)
 todo=[round(float(x)*30) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(N)
+# [CHANGED] PARCA=i/n: kareler n işe bölünür (bulutta yan yana çizilir)
+if os.environ.get('PARCA'): i,n=map(int,os.environ['PARCA'].split('/')); todo=list(todo)[N*i//n:N*(i+1)//n]
 serve(8820 if len(sys.argv)>2 else 8821); port=8820 if len(sys.argv)>2 else 8821
 with sync_playwright() as p:
     b=None; k=0; a=time.time()

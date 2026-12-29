@@ -5,7 +5,7 @@ from PIL import Image,ImageFilter
 W,H=1080,1920; D=sys.argv[1]
 LB=[('soil','soil','Kalın toprak','#C98A4B'),('food','food','Karahindiba','#FFD23F'),('water','water','Sığ su','#5BC8FF'),('flat','flat','Yassı taş','#D9C7A8')]
 SI=dict(lamp=3,uvb=4,soil=5,food=6,water=7,flat=11)
-YM=[max(json.load(open(f'{D}/{f:05d}.json'))['box'][3] for f in range(int(a*30)+1,min(int(b*30),int(T.TOTAL*30))))*H for a,b in map(T.span,range(T.n))] if sys.argv[2:3]==['out/kara-kaplumbagasi-3d.mp4'] else [0]*T.n
+YM=[max(json.load(open(f'{D}/{f:05d}.json'))['box'][3] for f in range(int(a*30)+1,min(int(b*30),int(T.TOTAL*30))))*H for a,b in map(T.span,range(T.n))] if sys.argv[2:3]!=['stills'] else [0]*T.n
 MK=Image.new('L',(W,H),0); [MK.paste(min(255,max(0,(y-1500)*2)),(0,y,W,y+1)) for y in range(1500,H)]
 def base(f):
     im=Image.open(f'{D}/{f:05d}.jpg').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,60,2))
