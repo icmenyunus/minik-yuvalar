@@ -11,7 +11,7 @@ def base(f):
     im=Image.open(f'{D}/{f:05d}.jpg').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,60,2))
     if T.at(T.source_time(f/30)[0])>1: im=Image.composite(im.filter(ImageFilter.GaussianBlur(4)),im,MK)   # [FIX] ön zemin hafif bulanık: ince ahşap çizgileri titremez
     r,g,b=im.split()
-    return cairo.ImageSurface.create_for_data(bytearray(Image.merge('RGBA',(b,g,r,Image.new('L',im.size,255))).tobytes()),cairo.FORMAT_RGB24,W,H)
+    s=cairo.ImageSurface(cairo.FORMAT_RGB24,W,H); s.get_data()[:]=Image.merge('RGBA',(b,g,r,Image.new('L',im.size,255))).tobytes(); s.mark_dirty(); return s   # [FIX] ödünç bellek çökmeye yol açıyordu
 def frame(f):
     t=f/30; ts,rew,k=T.source_time(t); s=base(f); c=cairo.Context(s); r=json.load(open(f'{D}/{f:05d}.json')); x=r['box']; box=(x[0]*W,x[1]*H,x[2]*W,x[3]*H)
     for e,an,txt,col in LB:
