@@ -105,7 +105,7 @@ export async function build(W,H,EV){
     root.position.y-=.17*r;P.tail.rotation.y=.25*Math.sin((o.lt||ph||0)*2);
     const bl=o.t!==undefined&&((o.t+.6)%2.7)<.16?1:0;lid(Math.max(o.lid||.10,bl));frost.value=o.fr||0};
   // ---------- kamera ----------
-  const look=(p,l,f=30,off=.07)=>{cam.fov=f;cam.position.set(...p);cam.lookAt(...l);cam.setViewOffset(W,H,0,H*off,W,H);cam.updateProjectionMatrix()};
+  const look=(p,l,f=30,off=.07)=>{cam.fov=f;cam.position.set(...p);cam.lookAt(...l);cam.setViewOffset(W,H,0,H*(off+(window.OFF||0)),W,H);cam.updateProjectionMatrix()};
   const mix3=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
   const G={L:st.gr.uniforms};const grade=(l,g,s,c,v)=>{G.L.uLift.value.set(...l);G.L.uGain.value.set(...g);G.L.uSat.value=s;G.L.uCon.value=c;G.L.uVig.value=v};
   const show=(o,k)=>{o.visible=k>.001;o.scale.setScalar(Math.max(.001,k))};
@@ -133,7 +133,7 @@ export async function build(W,H,EV){
       setP(dust,j=>{const q=DU[j];return[q[0]+.3*Math.sin(t*.35+q[3]),q[1]+.25*Math.sin(t*.5+q[3]*2),q[2]+.3*Math.cos(t*.3+q[3])]});
       const br=.012*Math.sin(t*2.2);
       if(i===3){pose({x:lerp(-.2,.15,sm(0,1.5,u))-.9*sm(E.lamp-a+.5,b-a,u),z:.2,yaw:-.55,walk:1*(u>E.lamp-a+.5?.8:.35),ph:u*5,hp:.02+.22*on,hy:.45*on,lid:lerp(.55,.12,on),t,dy:br});const q=ease((t-E.lamp+.15)/.6);look(mix3([3.0,2.3,7.4],[1.6,4.0,13.2],q),mix3([.25,.75,.1],[-.9,2.0,-.5],q),lerp(31,33,q),lerp(.06,.03,q))}
-      else if(i===4){pose({x:.4,z:.25,yaw:-.25+.12*u*.3,walk:.5,ph:u*4,hp:.18*uo,lid:.1,t,dy:br});const q=ease((t-E.uvb+.15)/.6);look(mix3([-2.0,2.5,7.6],[-.6,4.0,13.4],q),mix3([.4,.8,0],[.75,2.0,-.6],q),lerp(31,33,q),lerp(.06,.03,q))}
+      else if(i===4){pose({x:.4,z:.25,yaw:-.25+.12*u*.3,walk:.5,ph:u*4,hp:.18*uo,lid:.1,t,dy:br});const q=ease((t-E.uvb+.15)/.6);look(mix3([-1.5,2.6,8.9],[-.6,4.0,13.4],q),mix3([.72,.85,0],[.75,2.0,-.6],q),lerp(31,33,q),lerp(.06,.03,q))}
       else if(i===5){const d=sm(E.soil+.8,E.soil+1.1,t);pose({x:.0,y:G0,z:0,yaw:0,dig:d?(t-E.soil):0,pitch:-.10*d,hp:-.10*d+.05*Math.sin(t*11)*d,lid:.12,t,dy:br+.012*Math.sin(t*22)*d});
         if(d>0){dig.visible=true;const tt=t-E.soil-.85;for(let j=0;j<130;j++){const q=DG[j],life=.75,c=((tt/life+q[0])%1)*life,ok=tt/life+q[0]>=1;tmp.position.set(1.0-q[2]*c*1.1*(j%3?1:-.7),.12+q[3]*c-3.4*c*c,q[1]*.45*(1+c*2)+.0);tmp.rotation.set(c*9,c*7*q[4],0);tmp.scale.setScalar(ok&&tmp.position.y>.05?.5+q[4]*1.2:.001);tmp.updateMatrix();dig.setMatrixAt(j,tmp.matrix)}dig.instanceMatrix.needsUpdate=true}
         const q=ease((t-E.soil-.75)/.55);look(mix3([1.6,5.4,12.6],[4.6,2.0,6.0],q),mix3([.0,1.0,0],[.45,.55,0],q),32,lerp(.03,.07,q))}
