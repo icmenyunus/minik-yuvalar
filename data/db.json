@@ -11826,6 +11826,33 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"566d1995db0857b427b4a986c98ce3b6\"}}\n"
+  },
+  {
+   "id": "mk-3d-kara-kaplumbagasi",
+   "channel": "minik",
+   "no": 32,
+   "title": "Kara kaplumbağası",
+   "category": "Kara kaplumbağası",
+   "topicId": "mkt-10",
+   "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
+   "status": "hata",
+   "where": "3d",
+   "error": "3D deneme hazırlanıyor (onay bekleyecek)",
+   "date": "",
+   "time": "",
+   "hookType": "yasak",
+   "script": "[serious] Kara kaplumbağanı kışın asla balkonda bırakma.\n[worried] Soğukta hareketi yavaşlar, yemeyi keser ve hastalanabilir.\n[calm] Geri saralım.\n[confident] Isınmadan canlanamaz. O yüzden bir köşeye ısı lambası kur.\n[curious] Kabuğu ışıkla güçlenir. O yüzden yanına güneş ışığı veren özel lamba koy.\n[cheerful] Toprağı kazmaya bayılır. O yüzden zemine kalın bir toprak ser.\n[warm] Ot yer. O yüzden her gün karahindiba ve taze yeşillik ver.\n[gentle] Susuz kalmamalı. O yüzden sığ bir su kabı koy.\n[happy] İşte şimdi mutlu bir kara kaplumbağası!\n[worried] Ama o da ne! Dik taşa tırmandı ve sırtüstü devrildi.\n[calm] Geri saralım.\n[warm] Ters dönünce tek başına kalkamayabilir. O yüzden dik taşı kaldır, yassı taş koy.\n[softly] Şimdi lambasının altında huzurla ısınıyor.\n[excited] Bunu evinde kara kaplumbağası olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Kışın soğuk balkon\n✅ Isı lambası ve UVB lambası\n✅ Kazabileceği kalın toprak\n✅ Karahindiba, taze yeşillik ve sığ su kabı\n⚠️ Dik taş koyma: ters dönerse tek başına kalkamayabilir.\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki kışı nerede geçiriyor? Yorumlara yaz 👇\n#minikyuvalar #karakaplumbağası #kaplumbağa #evcilhayvan #kaplumbağabakımı"
+   },
+   "cover": {
+    "hook": [
+     "KAPLUMBAĞANI",
+     "BALKONDA MI?!",
+     "KIŞIN BİR ŞEY OLUYOR"
+    ],
+    "color": "#5BC8FF"
+   }
   }
  ],
  "topics": [
@@ -15063,9 +15090,10 @@
    "order": 0,
    "title": "Kara kaplumbağası",
    "category": "Kara kaplumbağası",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"566d1995db0857b427b4a986c98ce3b6\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"566d1995db0857b427b4a986c98ce3b6\"}}\n",
+   "videoId": "mk-3d-kara-kaplumbagasi"
   },
   {
    "id": "mkt-11",
