@@ -35,5 +35,5 @@ if __name__=='__main__':
         E=[(v,'pop') for v in ev.values()]+[(ev['water']+.3,'splash'),(T.s(8),'chime'),(T.s(9)+1.95,'thump'),(T.s(9)+2.05,'bad'),(T.dur-2.6,'pop')]
         m2d.mix('ses.mp3',T,E,'mix.wav')
         p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','30','-i','-','-i','mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',sys.argv[2]],stdin=subprocess.PIPE)
-        for f in range(int(T.TOTAL*30)): p.stdin.write(bytes(frame(f).get_data()))
+        for f in range(int(T.TOTAL*30)): s=frame(f); p.stdin.write(bytes(s.get_data()))   # [FIX] yüzey okunana kadar yaşasın
         p.stdin.close(); print('ffmpeg',p.wait())
