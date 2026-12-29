@@ -1,0 +1,9 @@
+<!doctype html><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script><script type="module">
+import {THREE,loadTortoise,makeStage,envFrom} from './stage.js';
+const W=720,H=900,s=new THREE.Scene(),c=new THREE.PerspectiveCamera(32,W/H,.1,60);const st=makeStage(W,H,s,c);
+s.background=new THREE.Color(.55,.5,.44);
+s.environment=envFrom(st.r,q=>{const b=(x,y,z,w,h,d,col,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k),side:2}));m.position.set(x,y,z);q.add(m)};b(0,0,0,20,10,20,0xb8a48c,.55);b(-9,2,0,.2,5,7,0xfff2dc,9);b(0,-4.9,0,20,.1,20,0x6b4a30,.5);b(3,4.9,2,4,.1,4,0xffffff,3)});
+const g=await loadTortoise();s.add(g);const f=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial({color:0x7a5c40,roughness:.8}));f.rotation.x=-Math.PI/2;f.position.y=-.445;f.receiveShadow=true;s.add(f);
+const d=new THREE.DirectionalLight(0xffe6c4,3.2);d.position.set(-4,5,3.5);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-3,right:3,top:3,bottom:-3});d.shadow.bias=-.0004;d.shadow.normalBias=.012;s.add(d);
+window.shot=(a,y,r,fx=0,fy=.25)=>{c.position.set(Math.cos(a)*r+fx,y,Math.sin(a)*r);c.lookAt(fx,fy,0);const t=performance.now();st.c.render();const gl=st.r.getContext();const p=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);return[performance.now()-t,st.r.domElement.toDataURL('image/jpeg',.92)]};window.ready=1;
+</script>
