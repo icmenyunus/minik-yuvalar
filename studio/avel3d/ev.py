@@ -1,6 +1,6 @@
 import json,os,sys
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(D,'..','minik2d')); import m2d
-j=json.load(open(D+'/timing.json')); T=m2d.Timeline([tuple(w) for w in j['words']],j['sentences'],j['duration'])
+j=json.load(open(D+'/timing.json')); T=m2d.Timeline([(w[0],w[1],w[2].strip('"“”')) for w in j['words']],j['sentences'],j['duration'])
 def lips():
     import subprocess,numpy as np
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',D+'/ses.mp3','-ac','1','-ar','12000','-f','s16le','-'],capture_output=True).stdout,np.int16)/32768.
