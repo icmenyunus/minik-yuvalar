@@ -11627,7 +11627,7 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "hata",
+   "status": "uretiliyor",
    "where": "cloud",
    "date": "2026-12-29",
    "time": "18:15",
@@ -11826,6 +11826,45 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"39edd2eacbe9f85c2caa3449d3615f0a\"}}\n"
+  },
+  {
+   "id": "av-1229140120-94",
+   "channel": "avel",
+   "no": 63,
+   "title": "Saç beyazını koparınca çoğalır mı?",
+   "category": "vücut / kişisel bakım",
+   "topicId": "avel-n1-1223",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-30",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1229140120-95",
+   "channel": "minik",
+   "no": 32,
+   "title": "Kara kaplumbağası",
+   "category": "Kara kaplumbağası",
+   "topicId": "mkt-10",
+   "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-29",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1229140120-96",
+   "channel": "minik",
+   "no": 33,
+   "title": "Tetra balığı",
+   "category": "Tetra balığı",
+   "topicId": "mkt-Tetra_baligi-1797491807",
+   "notes": "yorumlarda istendi",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-30",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15063,8 +15102,9 @@
    "order": 0,
    "title": "Kara kaplumbağası",
    "category": "Kara kaplumbağası",
-   "status": "bekliyor",
-   "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah"
+   "status": "secildi",
+   "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
+   "videoId": "mk-1229140120-95"
   },
   {
    "id": "mkt-11",
@@ -15345,9 +15385,10 @@
    "order": 1,
    "title": "Tetra balığı",
    "category": "Tetra balığı",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "yorumlarda istendi",
-   "requests": 2
+   "requests": 2,
+   "videoId": "mk-1229140120-96"
   },
   {
    "id": "mkt-Uromastyx-1797491807",
@@ -15564,10 +15605,11 @@
    "channel": "avel",
    "title": "Saç beyazını koparınca çoğalır mı?",
    "category": "vücut / kişisel bakım",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
    "order": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"483bef4fe3ac15aee4876ac8dab178b9\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"483bef4fe3ac15aee4876ac8dab178b9\"}}\n",
+   "videoId": "av-1229140120-94"
   },
   {
    "id": "avel-n4-1223",
