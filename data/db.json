@@ -11826,19 +11826,6 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"566d1995db0857b427b4a986c98ce3b6\"}}\n"
-  },
-  {
-   "id": "mk-1229212635-94",
-   "channel": "minik",
-   "no": 32,
-   "title": "Kara kaplumbağası",
-   "category": "Kara kaplumbağası",
-   "topicId": "mkt-10",
-   "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-30",
-   "time": "18:15"
   }
  ],
  "topics": [
@@ -15076,10 +15063,9 @@
    "order": 0,
    "title": "Kara kaplumbağası",
    "category": "Kara kaplumbağası",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n",
-   "videoId": "mk-1229212635-94"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"566d1995db0857b427b4a986c98ce3b6\"}}\n"
   },
   {
    "id": "mkt-11",
