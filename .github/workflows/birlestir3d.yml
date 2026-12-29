@@ -1,0 +1,30 @@
+name: birlestir3d
+run-name: "3D birleştir · ${{ inputs.sahne }}"
+# [CHANGED] cekim3d'nin karelerini altyazı + sesle video yapar, "onizleme" dalına koyar (her seferinde üstüne yazar). Hiçbir şey paylaşmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      sahne: { description: 'studio altındaki 3D klasörü', required: true }
+      cekim: { description: 'cekim3d çalışma numarası', required: true }
+permissions: { contents: write, actions: read }
+concurrency: { group: birlestir3d }
+jobs:
+  birlestir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { path: 'studio/${{ inputs.sahne }}/full', merge-multiple: true, run-id: '${{ inputs.cekim }}', github-token: '${{ github.token }}' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy pillow cairocffi
+          mkdir -p ~/.fonts && cp studio/minik2d/fonts/*.ttf ~/.fonts/ && fc-cache -f > /dev/null
+          cd studio/${{ inputs.sahne }} && ls full/*.json | wc -l && python compose.py full /tmp/video.mp4
+      - run: |
+          rm -rf /tmp/o && mkdir /tmp/o && cd /tmp/o && git init -q -b onizleme && cp /tmp/video.mp4 "${{ inputs.sahne }}.mp4" && ls -la
+          git add . && git -c user.name=minik-bot -c user.email=bot@users.noreply.github.com commit -qm "önizleme ${{ inputs.sahne }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" onizleme
