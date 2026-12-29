@@ -11835,9 +11835,9 @@
    "category": "Kara kaplumbağası",
    "topicId": "mkt-10",
    "notes": "Kanca: Kışın balkonda unutuldu\nOrtam: Balkon / bahçe\nPlanlı: 21 Ara sabah",
-   "status": "hata",
-   "where": "3d",
-   "error": "3D deneme hazırlanıyor (onay bekleyecek)",
+   "status": "plan",
+   "where": "cloud",
+   "error": "",
    "date": "2026-12-30",
    "time": "10:15",
    "hookType": "yasak",
@@ -11852,7 +11852,9 @@
      "KIŞIN BİR ŞEY OLUYOR"
     ],
     "color": "#5BC8FF"
-   }
+   },
+   "release": "repo:mac/mk-3d-kara-kaplumbagasi",
+   "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Kışın soğuk balkon\n✅ Isı lambası ve UVB lambası\n✅ Kazabileceği kalın toprak\n✅ Karahindiba, taze yeşillik ve sığ su kabı\n⚠️ Dik taş koyma: ters dönerse tek başına kalkamayabilir.\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki kışı nerede geçiriyor? Yorumlara yaz 👇\n#minikyuvalar #karakaplumbağası #kaplumbağa #evcilhayvan #kaplumbağabakımı"
   }
  ],
  "topics": [
