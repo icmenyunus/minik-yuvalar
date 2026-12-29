@@ -5,7 +5,6 @@ from PIL import Image,ImageFilter
 W,H=1080,1920; D=sys.argv[1]
 LB=[(8.40,10.0,'YENİ KIL ÇIKARMAZ','#FF6B5E',0),(10.60,11.55,'PARLAYAN PARAN','#FFC83A',0),(14.81,15.46,'GENETİK','#FF9A3C',0),(15.48,16.75,'HORMONLAR','#5BC8FF',0),(17.49,18.84,'AYAR DEĞİŞMİYO','#FF6B5E',0),
     (21.27,21.92,'YUMUŞATIR','#8BE36A',0),(21.93,22.66,'PARLATIR','#FFC83A',0),(23.51,24.5,'DÜZENE SOKAR','#8BE36A',0),(42.32,44.6,'AVELLERE AT GİTSİN','#FFFFFF',0)]
-YM=[max(json.load(open(f'{D}/{f:05d}.json'))['box'][3] for f in range(int(a*30)+1,min(int(b*30),int(T.TOTAL*30))))*H for a,b in map(T.span,range(T.n))] if sys.argv[2:3]!=['stills'] else [0]*T.n
 MK=Image.new('L',(W,H),0); [MK.paste(min(255,max(0,(y-1500)*2)),(0,y,W,y+1)) for y in range(1500,H)]
 def base(f):
     im=Image.open(f'{D}/{f:05d}.jpg').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,60,2))
