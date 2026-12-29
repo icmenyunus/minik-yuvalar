@@ -11826,19 +11826,6 @@
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
    "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n"
-  },
-  {
-   "id": "mk-1229140120-96",
-   "channel": "minik",
-   "no": 33,
-   "title": "Tetra balığı",
-   "category": "Tetra balığı",
-   "topicId": "mkt-Tetra_baligi-1797491807",
-   "notes": "yorumlarda istendi",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-30",
-   "time": "18:15"
   }
  ],
  "topics": [
@@ -15359,10 +15346,10 @@
    "order": 1,
    "title": "Tetra balığı",
    "category": "Tetra balığı",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "yorumlarda istendi",
    "requests": 2,
-   "videoId": "mk-1229140120-96"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n"
   },
   {
    "id": "mkt-Uromastyx-1797491807",
