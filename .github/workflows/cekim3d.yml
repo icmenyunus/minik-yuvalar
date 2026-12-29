@@ -1,6 +1,6 @@
 name: cekim3d
 run-name: "3D çekim · ${{ inputs.sahne }}"
-# [CHANGED] 3D kareler 8 makinede yan yana çizilir, sonra altyazı + sesle birleştirilir. Çıktı "video" adlı dosyadır; hiçbir şey paylaşmaz.
+# [CHANGED] 3D kareler 16 makinede yan yana çizilir, sonra altyazı + sesle birleştirilir. Çıktı "video" adlı dosyadır; hiçbir şey paylaşmaz.
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +10,7 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
     defaults: { run: { working-directory: 'studio/${{ inputs.sahne }}' } }
     steps:
       - uses: actions/checkout@v4
@@ -18,11 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
+          mkdir -p ~/.fonts && cp ../minik2d/fonts/*.ttf ~/.fonts/ && fc-cache -f > /dev/null; which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
           pip install -q numpy scipy scikit-image pillow cairocffi playwright
           npm install --silent three@0.170.0 && ln -sfn ../node_modules/three www/three
           python model.py && python ev.py
       - name: çek
-        env: { PARCA: '${{ matrix.p }}/8' }
+        env: { PARCA: '${{ matrix.p }}/16' }
         run: python render3d.py full
       - uses: actions/upload-artifact@v4
         with: { name: 'kare-${{ matrix.p }}', path: 'studio/${{ inputs.sahne }}/full', retention-days: 2, compression-level: 0 }

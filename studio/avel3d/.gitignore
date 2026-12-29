@@ -1,0 +1,10 @@
+node_modules/
+www/three
+www/*.bin
+www/avel.json
+www/ev.json
+out/
+full/
+q*/
+__pycache__/
+mix.wav

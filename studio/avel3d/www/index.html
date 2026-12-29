@@ -1,0 +1,5 @@
+<!doctype html><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script><script type="module">
+import {build} from './scene.js';
+const q=new URLSearchParams(location.search),EV=await(await fetch('ev.json')).json();
+try{const S=await build(+q.get('w'),+q.get('h'),EV);window.shot=t=>{const b=S.draw(t);return[b,S.canvas.toDataURL('image/jpeg',.95)]};window.ready=1}catch(e){console.error('ERR '+e.stack);window.ready=1}
+</script>

@@ -1,0 +1,9 @@
+<!doctype html><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script><script type="module">
+import {THREE,makeStage,envFrom} from './stage.js';import {loadAvel} from './avel.js';
+const W=540,H=960,s=new THREE.Scene(),c=new THREE.PerspectiveCamera(28,W/H,.1,60),st=makeStage(W,H,s,c);s.background=new THREE.Color(.45,.52,.58);
+s.environment=envFrom(st.r,q=>{const b=(x,y,z,w,h,d,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(...k),side:2}));m.position.set(x,y,z);q.add(m)};b(0,3,0,24,14,24,[.5,.52,.55]);b(-7,6,6,4,5,.2,[7,6.6,6]);b(8,5,3,.2,5,5,[2,2.4,3])});s.environmentIntensity=.7;
+const L=new THREE.DirectionalLight(0xfff0dd,2.4);L.position.set(-4,8,7);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-4,right:4,top:6,bottom:-2});L.shadow.normalBias=.02;s.add(L);
+const f=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x8a9aa4,roughness:.6}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
+try{const a=await loadAvel();s.add(a);window.A=a.userData;
+window.shot=(fn,p,l,fov=28)=>{(new Function('A',fn))(A);c.fov=fov;c.position.set(...p);c.lookAt(...l);c.updateProjectionMatrix();st.c.render();return st.r.domElement.toDataURL('image/jpeg',.93)}}catch(e){console.error('ERR '+e.stack)}
+window.ready=1</script>
