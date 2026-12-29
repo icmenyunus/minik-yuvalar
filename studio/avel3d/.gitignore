@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 www/three
 www/*.bin
 www/avel.json
