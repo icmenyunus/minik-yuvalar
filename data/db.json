@@ -12374,12 +12374,12 @@
    "category": "Jako papağanı",
    "topicId": "mkt-28",
    "notes": "Kanca: Tüylerini yoluyor, kafes boş\nOrtam: Salon\nYedek konu",
-   "status": "uretiliyor",
+   "status": "plan",
    "where": "cloud",
    "date": "2027-01-01",
    "time": "18:15",
    "hookType": "sorun",
-   "updated": "2026-12-30T19:35:20",
+   "updated": "2026-12-30T19:35:23",
    "script": "[worried] Papağanını boş kafese koydun ve artık tüylerini yoluyor.\n[serious] Çünkü zeki hayvan sıkılınca strese girebilir.\n[calm] Geri saralım.\n[curious] Jakolar kemirmeyi sever, o yüzden tahta oyuncak as.\n[cheerful] Yemek aramayı sever, o yüzden ödülü kâğıda sar.\n[confident] Çeşitli beslenmeli, o yüzden pelet, havuç, biber ver.\n[warm] Tırmanmaya bayılır, o yüzden geniş kafese dallar koy.\n[gentle] Yalnızlığı sevmez, o yüzden kafesi salona al.\n[happy] İşte şimdi mutlu bir jako!\n[annoyed] Ama sen çıkınca çığlığı basıyor!\n[serious] Hemen koşarsan, bağırınca geldiğini öğrenir.\n[calm] Geri saralım.\n[gentle] Sakince seslen, susunca yanına dönüp onu öv.\n[softly] Şimdi dalında huzurla oyuncağını kemiriyor.\n[excited] Bunu evinde jako papağanı olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
     "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Boş kafes, yapacak hiçbir şey yok\n✅ Kemirmelik oyuncak, yiyecek arama oyunu, dallar, pelet ve taze sebze\n🩺 Tüy yolmanın sağlıkla ilgili nedenleri de olabilir, veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSen odadan çıkınca seninki ne yapıyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan",
@@ -12402,7 +12402,8 @@
     "env": "Gündüz ışığı alan sıcak bir salon: koltuk, kitaplık, halı, saksı bitkisi ve açık bir oda kapısı."
    },
    "release": "v-mk-1230191807-98",
-   "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Boş kafes, yapacak hiçbir şey yok\n✅ Kemirmelik oyuncak, yiyecek arama oyunu, dallar, pelet ve taze sebze\n🩺 Tüy yolmanın sağlıkla ilgili nedenleri de olabilir, veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSen odadan çıkınca seninki ne yapıyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan"
+   "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Boş kafes, yapacak hiçbir şey yok\n✅ Kemirmelik oyuncak, yiyecek arama oyunu, dallar, pelet ve taze sebze\n🩺 Tüy yolmanın sağlıkla ilgili nedenleri de olabilir, veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSen odadan çıkınca seninki ne yapıyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan",
+   "issue": 63
   }
  ],
  "topics": [
