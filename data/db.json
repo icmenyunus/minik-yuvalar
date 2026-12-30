@@ -11627,12 +11627,12 @@
    "category": "Vücut / Bakım",
    "topicId": "avel-v43",
    "notes": "Kime gönderilir: Seyrek sakalına yağ süren arkadaşına. Seri: tıraş.",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2026-12-30",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-30T02:03:12",
+   "updated": "2026-12-30T18:15:13",
    "script": "[confident] Avel diyo ki: \"Ne kadar yağ sürersem sakalım o kadar gür çıkar.\" [mischievously] Sonra seyrek yanağına şişeyi boca ediyo…\n\n[annoyed] Olum mal mısın? Sakal yağı yeni kıl çıkarmaz, sen paranı parlatıyosun.\n\nBak şimdi, sakalın nerede ne kadar çıkacağını en çok genetiğin ve hormonların belirliyo. [serious] Yağ sürmek bu ayarı değiştirmiyo.\n\n[curious] Peki niye gür gibi geliyo? Yağ kılı yumuşatıp parlatıyo, dağınık teller de düzene giriyo.\n\n[mysterious] Bi de şu var, bazı erkeklerde sakal otuzlu yaşlara kadar dolmaya devam ediyo. [dramatic] Yani o yeni teller yağdan değil, zamandan olabilir.\n\nKural basit: yağı yumuşatmak için sür, sakal çıksın diye değil. Kaşındırırsa bırak, aniden boşluk açılırsa cildiyeye git.\n\n[excited] Seyrek sakalına yağ boca eden avellere at gitsin.",
    "plan": {
     "hook": [
@@ -11825,10 +11825,13 @@
     "tt_desc": "Sakal yağı sakal çıkarır mı? Yumuşatır, parlatır ama yeni kıl beklemek boşuna.",
     "tt_tags": "#sakal #sakalyağı #sakalbakımı #erkekbakımı"
    },
-   "error": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"566d1995db0857b427b4a986c98ce3b6\"}}\n",
+   "error": "",
    "release": "v-av-1223184138-93",
    "caption": "\"Ne kadar yağ sürersem sakalım o kadar gür çıkar\" 🧔\nSeyrek sakalına yağ süren arkadaşına gönder 👇\n\nSakal yağı sakal çıkarır mı? Yeni kıl çıkardığını beklemek boşuna. Yağ, kılı yumuşatır ve parlatır; sakal daha derli toplu görünebilir.\n\nSakalın sıklığını en çok genetik ve hormonlar belirler. Aniden boşluk açıldıysa cildiye doktoruna görün.\n\nSen de gürleşsin diye mi sürüyodun? Yorumlara yaz 👇\n\n#avel #sakal #sakalyağı #sakalbakımı #erkekbakımı",
-   "issue": 59
+   "issue": 59,
+   "igId": "17899391358433604",
+   "igUrl": "https://www.instagram.com/reel/Dhk7jGCh0C_/",
+   "postedAt": "2026-12-30 18:15"
   },
   {
    "id": "mk-3d-kara-kaplumbagasi",
