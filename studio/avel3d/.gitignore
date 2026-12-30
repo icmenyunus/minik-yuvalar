@@ -8,3 +8,8 @@ full/
 q*/
 __pycache__/
 mix.wav
+www/scene.js
+/ses.mp3
+/timing.json
+/overlay.json
+r[0-9]*/

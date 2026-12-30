@@ -1,0 +1,41 @@
+name: avel3d
+run-name: "Avel 3D · ${{ inputs.bolum }}"
+# [CHANGED] Avel 3D bölümü: 16 makinede çekim → altyazı + ses → kapak. Sonuç "onizleme" dalına gider, hiçbir şey paylaşmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      bolum: { description: 'studio/avel3d/bolum altındaki klasör', required: true }
+permissions: { contents: write }
+defaults: { run: { working-directory: studio/avel3d } }
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: bash kur.sh "${{ inputs.bolum }}"
+      - run: python render3d.py full
+        env: { PARCA: '${{ matrix.p }}/16' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'kare-${{ matrix.p }}', path: studio/avel3d/full, retention-days: 2, compression-level: 0 }
+  birlestir:
+    needs: cek
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { path: studio/avel3d/full, merge-multiple: true }
+      - run: bash kur.sh "${{ inputs.bolum }}"
+      - run: mkdir -p /tmp/o && python compose.py full /tmp/o/video.mp4 && python cover.py /tmp/o/kapak.png && ls -la /tmp/o
+      - run: |
+          cd /tmp/o && git init -q -b "onizleme-${{ inputs.bolum }}" && git add video.mp4 kapak.png
+          git -c user.name=minik-bot -c user.email=bot@users.noreply.github.com commit -qm "önizleme ${{ inputs.bolum }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "onizleme-${{ inputs.bolum }}"
