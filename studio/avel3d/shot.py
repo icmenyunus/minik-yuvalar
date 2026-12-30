@@ -6,7 +6,14 @@ def serve(port):
     h=functools.partial(Q,directory=os.path.join(os.path.dirname(os.path.abspath(__file__)),'www')); s=http.server.ThreadingHTTPServer(('127.0.0.1',port),h); threading.Thread(target=s.serve_forever,daemon=True).start()
 def page(p,url,w,h):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox','--disable-background-networking','--js-flags=--max-old-space-size=3000']); g=b.new_page(viewport=dict(width=w,height=h))
-    g.on('console',lambda m: print('JS',m.text[:600]) if m.type in('error',) or 'ERR' in m.text else None); g.on('pageerror',lambda e:print('PE',e)); g.goto(url); g.wait_for_function('window.ready',timeout=180000); return b,g
+    g.on('console',lambda m: print('JS',m.text[:600]) if m.type in('error',) or 'ERR' in m.text else None); err=[]; g.on('pageerror',lambda e:(print('PE',e),err.append(str(e)))); g.on('console',lambda m: err.append(m.text) if m.text.startswith('ERR') else None); g.goto(url)
+    for _ in range(180):   # [FIX] hatalı sahnede 3 dk bekleme, hemen söyle
+        if err: b.close(); raise SystemExit('SAHNE HATASI: '+err[0][:900])
+        if g.evaluate('!!window.ready'): break
+        g.wait_for_timeout(1000)
+    g.wait_for_timeout(100)
+    if err or not g.evaluate('!!window.shot'): b.close(); raise SystemExit('SAHNE HATASI: '+(err or ['build() bitmedi'])[0][:900])
+    return b,g
 if __name__=='__main__':
     serve(8811)
     with sync_playwright() as p:

@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       bolum: { description: 'studio/avel3d/bolum altındaki klasör', required: true }
+  workflow_call:
+    inputs:
+      bolum: { type: string, required: true }
 permissions: { contents: write }
 defaults: { run: { working-directory: studio/avel3d } }
 jobs:
@@ -14,7 +17,7 @@ jobs:
     strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: studio }
+        with: { sparse-checkout: studio, ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: bash kur.sh "${{ inputs.bolum }}"
@@ -28,7 +31,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: studio }
+        with: { sparse-checkout: studio, ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
