@@ -12323,11 +12323,12 @@
     "tt_desc": "Depo ful olunca araba daha çok yakar mı? Ağırlığın etkisi sandığından küçük, asıl farkı sürüş şekli ve lastik yapıyo.",
     "tt_tags": "#yakıttasarrufu #benzin #araba #arababakımı"
    },
-   "release": "v-av-1230191807-96",
+   "release": "repo:mac/av-1230191807-96",
    "caption": "\"Depoyu ne kadar doldurursam araba o kadar çok yakar.\" ⛽\nHep yüz liralık alan arkadaşına gönder 👇\n\nDepo ful olunca araba daha çok yakar mı? Ağırlık arttığı için biraz artar, ama fark çoğu zaman hissedilmeyecek kadar küçük.\n\nElli litre benzin kabaca kırk kilo eder. Tüketimi asıl sert gaz, ani fren ve inik lastik yükseltir.\n\nSürekli dipte gezmek de depo içindeki yakıt pompasını yorabilir.\n\nSen de hep yüzlük mü alıyosun? Yorumlara yaz 👇\n\n#avel #yakıttasarrufu #benzin #arababakımı #sürücü",
    "issue": 61,
-   "ucboyut": "olmadi",
-   "ucboyutNot": "n bacağı mavi kot, ayağı beyaz ayakkabı. Diğer karelerde siyah pantolon ve kırmızı ayakkabı giydiği için devamlılık hatası var ve ayak başkasınınmış gibi duruyor.\n6: Pompa, arabadaki Avel'in yüzünün bir kısmını kapatıyor. Karakter küçük kaldığı için ikinci kez pompaya gelenin o olduğu zor seçiliyor."
+   "ucboyut": "tamam",
+   "ucboyutNot": "",
+   "release2d": "v-av-1230191807-96"
   },
   {
    "id": "mk-1230191807-97",
