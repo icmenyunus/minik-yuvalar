@@ -12099,7 +12099,7 @@
    "date": "2027-01-01",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-30T19:25:06",
+   "updated": "2026-12-30T20:03:38",
    "script": "[confident] Avel diyo ki: \"Depoyu ne kadar doldurursam araba o kadar çok yakar.\" [mischievously] Pompaya yanaşıyo, yine yüz liralık alıyo.\n\n[annoyed] Olum mal mısın? Ağırlıktan kaçıcam diye benzinlikten çıkamıyosun, vaktin gidiyo.\n\n[serious] Bak şimdi, elli litre benzin kabaca kırk kilo eder. [curious] Tüketime etkisi genelde yüzde bir civarı ya da daha az.\n\n[sighs] Yani dolu depo biraz yaktırıyo ama sen fark etmezsin bile. [sarcastic] Asıl farkı sert gaz, ani fren ve inik lastik yapıyo.\n\n[dramatic] Üstelik çoğu arabada yakıt pompası deponun içinde, yakıtla serinliyo. Sürekli dipte gezersen pompa yorulabiliyo.\n\nKural basit: Işığı bekleme, çeyreğin altına pek inme. [confident] Gaza da yumuşak bas.\n\n[laughs] Hep yüz liralık alan avellere at gitsin.",
    "plan": {
     "hook": [
@@ -12325,7 +12325,9 @@
    },
    "release": "v-av-1230191807-96",
    "caption": "\"Depoyu ne kadar doldurursam araba o kadar çok yakar.\" ⛽\nHep yüz liralık alan arkadaşına gönder 👇\n\nDepo ful olunca araba daha çok yakar mı? Ağırlık arttığı için biraz artar, ama fark çoğu zaman hissedilmeyecek kadar küçük.\n\nElli litre benzin kabaca kırk kilo eder. Tüketimi asıl sert gaz, ani fren ve inik lastik yükseltir.\n\nSürekli dipte gezmek de depo içindeki yakıt pompasını yorabilir.\n\nSen de hep yüzlük mü alıyosun? Yorumlara yaz 👇\n\n#avel #yakıttasarrufu #benzin #arababakımı #sürücü",
-   "issue": 61
+   "issue": 61,
+   "ucboyut": "olmadi",
+   "ucboyutNot": "n bacağı mavi kot, ayağı beyaz ayakkabı. Diğer karelerde siyah pantolon ve kırmızı ayakkabı giydiği için devamlılık hatası var ve ayak başkasınınmış gibi duruyor.\n6: Pompa, arabadaki Avel'in yüzünün bir kısmını kapatıyor. Karakter küçük kaldığı için ikinci kez pompaya gelenin o olduğu zor seçiliyor."
   },
   {
    "id": "mk-1230191807-97",
