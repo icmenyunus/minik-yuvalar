@@ -12377,7 +12377,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2027-01-01",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "sorun",
+   "updated": "2026-12-30T19:30:11"
   }
  ],
  "topics": [
