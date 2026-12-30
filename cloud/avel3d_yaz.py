@@ -40,10 +40,14 @@ def check(ad, total):
 def judge(v):
     t = claude(f"""kontrol.jpg dosyasını Read ile aç: "{v['title']}" videosunun baştan sona 24 karesi (soldan sağa, satır başı 6). Metin:
 {re.sub(r'\[[^\]]*\]', '', v['script'])}
-Sıkı bir yönetmen gibi bak. ENGEL sayılanlar: nesne içinden geçen el/eşya, yüzü tamamen kapatan eşya, kadraj dışında kalan asıl olay, ne olduğu anlaşılmayan sahne, metinle çelişen görüntü, altyazı/etiketin okunmaması, dokusuz boş kutu gibi duran set.
-SADECE JSON yaz: {{"ok": true|false, "sorun": ["kare no: sorun", ...]}}""", 6, "Read", 900)
-    try: return json.loads(t[t.index("{"):t.rindex("}") + 1])
-    except Exception: return {"ok": False, "sorun": ["değerlendirme okunamadı"]}
+Yönetmen gibi bak. İki tür sorun var:
+AĞIR (yayına engel): yüzü tamamen kapatan ya da kafanın/gövdenin içinden geçen eşya; asıl olayın hiç görünmediği ya da anlaşılmadığı sahne; metinle açıkça çelişen görüntü; okunmayan altyazı; boş/bozuk kare; marka/logo/gerçek kişi.
+HAFİF (engel değil, sadece not): kadraj/etiket ince ayarı, kısmi örtüşme, ufak devamlılık ya da renk farkı, daha iyisi olabilirdi türü zevk notları.
+SADECE JSON yaz: {{"sorun": [{{"kare": 3, "agir": true|false, "not": "..."}}, ...]}}""", 6, "Read", 900)
+    try:   # [CHANGED] sadece ağır sorun yayını durdurur; hafifler not olarak düzeltme turuna gider
+        q = json.loads(t[t.index("{"):t.rindex("}") + 1]).get("sorun") or []
+        return {"agir": sum(1 for x in q if x.get("agir") is not False), "sorun": [f"kare {x.get('kare')}: {x.get('not')}" + ("" if x.get("agir") is False else " (AĞIR)") for x in q]}
+    except Exception: return {"agir": 1, "sorun": ["değerlendirme okunamadı"]}
 
 def yaz(vid):
     db = C.load(); v = next(x for x in db["videos"] if x["id"] == vid) if vid else pick(db)
@@ -66,15 +70,15 @@ Kelime zamanları (saniye:kelime), toplam {total:.1f} sn:
 Kapak yazıları: {json.dumps([cov.get('l1'), cov.get('l2'), cov.get('top')], ensure_ascii=False)}
 Kontrol: `bash kontrol.sh {ad} t1,t2,...` (tek seferde en çok 24 zaman) → kontrol.jpg'yi Read ile aç ve bak. Her planı en az bir karede gör. Kadraj, içinden geçme, havada durma, okunmayan yazı, anlaşılmayan olay varsa düzelt, tekrar bak. En az 3, en çok 8 kontrol turu. Son turda ilk 2 saniyeyi de kontrol et. Bitince dur."""
     ok = False; note = ""
-    for tur in range(2):
-        claude(base if tur == 0 else base + f"\n\nDOSYALAR ZATEN YAZILDI; baştan yazma. Kontrolde şu sorunlar çıktı, sadece bunları düzelt ve kontrol et:\n{note}", 90 if tur == 0 else 50)
+    for tur in range(3):
+        claude(base if tur == 0 else base + f"\n\nDOSYALAR ZATEN YAZILDI; baştan yazma. Kontrolde şu sorunlar çıktı, sadece bunları düzelt ve kontrol et (yenisini bozma):\n{note}", 90 if tur == 0 else 50)
         if not all(os.path.exists(os.path.join(d, f)) for f in ("scene.js", "overlay.json")): note = "scene.js / overlay.json yazılmamış"; continue
         try: good, log = check(ad, total)
         except Exception as e: good, log = False, str(e)[-500:]
         if not good: note = log; print("kontrol:", log); continue
         q = judge(v); print("değerlendirme:", q)
-        if q.get("ok") is True: ok = True; break
-        note = "\n".join(map(str, q.get("sorun") or []))
+        note = "\n".join(q["sorun"])
+        if q["agir"] == 0 and (tur > 0 or not note): ok = True; break   # ilk turda hafif notlar da bir kez düzeltilir
     C.sh("git", "checkout", "-q", "--", "studio/avel3d/www", "studio/avel3d/model.py", "studio/avel3d/KIT.md", "studio/avel3d/compose.py", check=False)   # ortak dosyalar korunur
     if vid is None: C.update(v["id"], ucboyut="cekiliyor" if ok else "olmadi", ucboyutNot="" if ok else note[-300:])
     C.sh("git", "add", os.path.join("studio", "avel3d", "bolum", ad), cwd=C.ROOT); C.sh("git", "commit", "-qm", f"3D bölüm: {ad}" + ("" if ok else " (kontrolden geçmedi)"), check=False)

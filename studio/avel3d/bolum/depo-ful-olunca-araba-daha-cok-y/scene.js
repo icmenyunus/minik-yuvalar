@@ -129,7 +129,7 @@ export async function build(W,H,EV){
   const PD=studio([.10,.09,.11],[.07,.07,.08]);const foot=new THREE.Group(),pedal=new THREE.Group();let pN,leg;
   {const S=PD,rub=Ph({color:C(.05,.05,.06),roughness:.7});
     pedal.add(rbox(1.3,.18,2.2,.08,metal(.6,.35),[0,0,1.1]),inst(new THREE.BoxGeometry(1.1,.08,.13),rub,7,(o,i)=>o.position.set(0,.12,.35+i*.28)));pedal.position.set(0,.6,-.6);S.add(pedal);S.add(cyl(.12,.12,1.6,metal(.4),[0,.55,-.65]).rotateZ(Math.PI/2));
-    const jean=Ph({color:C(.05,.08,.16),roughness:.9,normalMap:ntex(256,256,(u,v)=>noise(u*90,v*30),2)}),shoe=paint(.85,.85,.82,.45),sole=paint(.55,.25,.08,.7);
+    const jean=Ph({color:C(.016,.017,.022),roughness:.9,normalMap:ntex(256,256,(u,v)=>noise(u*90,v*30),2)}),shoe=paint(.46,.030,.035,.45),sole=paint(.72,.70,.66,.6);
     const sh=new THREE.Group();sh.add(rbox(1.05,.2,2.3,.09,sole,[0,.1,0]));const up=mesh(new THREE.CapsuleGeometry(.52,1.15,10,24),shoe,[0,.55,-.05]);up.rotation.x=Math.PI/2;up.scale.z=.82;sh.add(up,cyl(.48,.52,.6,shoe,[0,.85,.55]));for(let i=0;i<4;i++){const l=mesh(new THREE.CapsuleGeometry(.04,.5,4,8),rub,[0,1.0,-.55+i*.24]);l.rotation.z=Math.PI/2;sh.add(l)}
     sh.position.set(0,.12,.85);foot.add(sh);foot.position.copy(pedal.position);leg=mesh(new THREE.BufferGeometry(),jean);S.add(foot,leg);
     // araç içi yandan kesit: paspas, ön panel, direksiyon, karşı kapı, cam direği, koltuk, kapüşonlu gövde
@@ -164,8 +164,8 @@ export async function build(W,H,EV){
       tut({hr:.03*Math.sin(u*30)*Math.exp(-u*4)});A.face('neutral','shock',clamp(z),1,0,[0,-.05],0);look(mx([.45,4.0,12],[.6,3.75,7.0],z),mx([.6,3.2,1.7],[.6,3.55,1.7],z),31,.03)
     }else if(t<11.35){use(BZ);grade([.004,.004,.008],[1.03,1.0,.97],1.12,1.06,.28,1);nozzle.visible=hose.visible=false;bsign.visible=false;gelis.visible=true;const u=t-8.85,T=.86,n=Math.min(2,Math.floor(u/T)),q=clamp(u/T-n);
       // gelir, azıcık alır, gider; tekrar
-      const x=q<.3?lerp(-7,0,1-Math.pow(1-q/.3,2)):q<.78||n>1?0:lerp(0,7,Math.pow((q-.78)/.22,2));ST.position.x=x;ST.userData.set(x+n*7);gelis.userData.set(n+2);lcd.userData.set(q<.34?0:Math.min(100,Math.floor((q-.34)/.26*100)));
-      inCar(ST,x,-1,{t,bob:br,yaw:.6,hy:-.25,hr:.05*Math.sin(t*9)});A.face('smug',n>1?'sad':'happy',.6,t,0,[.5,0]);look(mx([.8,5.6,28.5],[-.4,5.3,27.5],ease(u/2.5)),[0,3.0,-.3],34,.03)
+      const x=-2.3+(q<.3?lerp(-7,0,1-Math.pow(1-q/.3,2)):q<.78||n>1?0:lerp(0,9,Math.pow((q-.78)/.22,2)));ST.position.x=x;ST.userData.set(x+n*7);gelis.userData.set(n+2);lcd.userData.set(q<.34?0:Math.min(100,Math.floor((q-.34)/.26*100)));
+      inCar(ST,x,-1,{t,bob:br,yaw:.6,hy:-.25,hr:.05*Math.sin(t*9)});A.face('smug',n>1?'sad':'happy',.6,t,0,[.5,0]);look(mx([.4,5.2,24.5],[-.8,4.9,23.0],ease(u/2.5)),[-.7,3.0,-.3],34,.03)
     }else if(t<12.45){use(BZ);grade([.008,.004,0],[1.05,.99,.95],1.08,1.08,.34,1);nozzle.visible=hose.visible=false;clock.visible=true;const u=t-11.35;hM.rotation.z=-u*14;hH.rotation.z=-1-u*3.2;
       A.pose({x:-.75,z:1.9,t,bob:br,hy:.3,hp:-.08,L:kol,R:kol});A.face('sad','think',.2,t,0,[.7,.45]);look(mx([-.4,4.1,13.4],[0,4.1,12.2],ease(u/1.1)),[.15,3.6,1.6],31,.04)
     }else if(t<15.95){use(KA,t<13.35?1:0);grade([.0,.006,.012],[1.03,1.0,.98],1.12,1.07,.34,1);const u=t-12.45,fill=sm(13.35,15.05,t),kg=40*fill;
@@ -187,7 +187,7 @@ export async function build(W,H,EV){
       inCar(RD,0,0,{t,bob:br,yaw:.65,hy:-.3,hp:-.22*gaz+.26*fr,hr:.03*sw});A.face(gaz>.3?'angry':fr>.3?'shock':'neutral','neutral',0,t,0,[.3,0]);
       if(t<26.0)look(mx([2.4,4.6,22],[1.0,4.4,21],ease((t-23.65)/2.3)),[0,3.3,0],34,.03);
       else{const v=t-26.0;RD.userData.body.rotation.z=-.028*sm(0,.3,v);who=0;av.visible=false;look(mx([5.4,2.6,12.5],[4.4,1.8,8.4],ease(v/1.0)),mx([1.8,1.6,.8],[2.7,.9,1.4],ease(v/1.0)),32,.03)}
-    }else if(t<34.6){use(DP,0);who=0;grade([.0,.005,.014],[1.02,1.0,1.02],1.12,1.08,.36,1);const u=t-27.55,dry=sm(31.9,32.9,t),lv=lerp(2.2,.16,dry),hot=sm(32.7,33.5,t),sh=hot*.025;
+    }else if(t<34.6){use(DP,0);who=0;grade([.0,.005,.014],[1.02,1.0,1.02],1.12,1.08,.36,1);const u=t-27.55,dry=sm(31.55,32.3,t),lv=lerp(2.2,.16,dry),hot=sm(32.7,33.5,t),sh=hot*.025;
       dF.scale.y=lv;dSurf.position.y=1.13+lv+.02*Math.sin(t*5)*(1-dry);pmp.position.set(sh*Math.sin(t*47),1.28+sh*.5*Math.sin(t*53),.1);rot.rotation.z=-(t<32.7?t*9:32.7*9+(t-32.7)*4);
       pM.color.setRGB(lerp(.72,1,hot),lerp(.74,.12,hot),lerp(.78,.05,hot));pM.emissive.setRGB(.7*hot*(.8+.2*Math.sin(t*14)),.03*hot,0);
       const cl=sm(30.55,30.9,t)*(1-dry);cool.visible=cl>.02;cool.children.forEach((c,i)=>{const q=(t*.8+i/3)%1;c.position.set(0,1.45+q*1.7,.1);c.scale.setScalar(cl*(1.05+.12*Math.sin(q*Math.PI)))});

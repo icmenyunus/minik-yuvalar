@@ -21,9 +21,10 @@ M (Standard), Ph (Physical, clearcoat/sheen). Düz renk plastik kutu bırakma: `
 ## overlay.json
 `{"labels":[[baş,son,"BÜYÜK HARF 2–3 KELİME","#renk",0]],"sfx":[[saniye,"pop|thump|splash|tick|bad|chime"]],"kapak":{"satir":["ÜST SATIR","VURGU SATIRI!","KÜÇÜK ÜST BİLGİ"],"renk":"#5BC8FF","t":2.3,"kaydir":-0.2}}`
 - 5–8 etiket, yalnız ilgili kelime söylenirken, söylenen altyazının aynısı olmasın. Etiket ekranda üstte (y %17) çıkar, altyazı y %74'te: BU İKİ BANT BOŞ KALSIN (yüz ağzı ve asıl olay %22–%70 arasında).
-- kapak: t = konuyu en iyi anlatan, Avel'in yüzünün göründüğü kare; kaydir eksi değer kadrajı aşağı iter, kafa yazıların altında (ekranın %38'inden aşağıda) kalsın. Kırmızı ok/daire/soru işareti yok.
+- kapak: t = konuyu en iyi anlatan, Avel'in yüzünün göründüğü kare; kaydir eksi değer kadrajı aşağı iter, kafa yazıların altında (ekranın %38'inden aşağıda) kalsın. Kırmızı ok/daire/soru işareti yok. "SEN DE YAPIYOSUN" yazısı YASAK.
 
 ## Sahne kuralları
+- Avel'in kıyafeti sabit: koyu yeşil kapüşonlu, siyah pantolon C(.016,.017,.022), kırmızı ayakkabı C(.46,.03,.035), krem taban. Ayrı el/bacak/ayak çizersen aynı renkleri kullan.
 - 12–16 plan; 2–4 saniyede bir kamera açısı değişir. Kanca (1. paragraf) yanlışı YAPARKEN gösterir, ilk karede konu nesnesi görünür. "Olum mal mısın?" anında Avel'in yüzüne hızlı yaklaşma (shock).
 - Bilgi paragraflarının her biri kendi canlı sahnesini alır: olayın İÇİNİ göster (kesit, büyütme, mekanizma, zaman geçişi). Anlatılan kelime söylendiği anda olay olur (timing.json kelime saniyeleri).
 - Olay sözle aynı şeyi göstersin; yanlış bilgi veren görüntü olmaz. Gerçek marka/logo/kişi yok. Son sahne `final()` + `army`, konu eşyası Avel'in elinde.

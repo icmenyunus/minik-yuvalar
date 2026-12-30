@@ -1,40 +1,158 @@
 {
 "labels": [
-[5.35, 7.3, "DEPO YİNE YARIM", "#FFC83A", 0],
-[9.0, 11.3, "BİTMEYEN POMPA TURU", "#FF6B5E", 0],
-[14.9, 15.95, "BİR ÇOCUK KADAR", "#5BC8FF", 0],
-[18.0, 19.5, "DEVEDE KULAK", "#8BE36A", 0],
-[24.0, 25.95, "ASIL SUÇLULAR BUNLAR", "#FF6B5E", 0],
-[26.15, 27.45, "SESSİZ YAKIT HIRSIZI", "#FF6B5E", 0],
-[33.0, 34.5, "POMPA ISINIYOR", "#FF6B5E", 0],
-[36.75, 38.25, "SINIR: ÇEYREK DEPO", "#8BE36A", 0]
+[
+5.35,
+7.3,
+"DEPO YİNE YARIM",
+"#FFC83A",
+0
+],
+[
+9.0,
+11.3,
+"BİTMEYEN POMPA TURU",
+"#FF6B5E",
+0
+],
+[
+14.9,
+15.95,
+"BİR ÇOCUK KADAR",
+"#5BC8FF",
+0
+],
+[
+18.0,
+19.5,
+"DEVEDE KULAK",
+"#8BE36A",
+0
+],
+[
+24.0,
+25.95,
+"ASIL SUÇLULAR BUNLAR",
+"#FF6B5E",
+0
+],
+[
+26.15,
+27.45,
+"SESSİZ YAKIT HIRSIZI",
+"#FF6B5E",
+0
+],
+[
+33.0,
+34.5,
+"POMPA ISINIYOR",
+"#FF6B5E",
+0
+],
+[
+36.75,
+38.25,
+"SINIR: ÇEYREK DEPO",
+"#8BE36A",
+0
+]
 ],
 "sfx": [
-[3.5, "thump"],
-[5.95, "tick"],
-[6.05, "chime"],
-[7.75, "thump"],
-[9.7, "pop"],
-[10.55, "pop"],
-[11.5, "tick"],
-[11.8, "tick"],
-[12.1, "tick"],
-[13.4, "splash"],
-[14.9, "chime"],
-[17.6, "pop"],
-[24.75, "thump"],
-[25.4, "bad"],
-[26.25, "bad"],
-[30.65, "chime"],
-[32.0, "tick"],
-[33.0, "bad"],
-[35.7, "tick"],
-[36.0, "tick"],
-[36.75, "chime"],
-[40.8, "thump"]
+[
+3.5,
+"thump"
+],
+[
+5.95,
+"tick"
+],
+[
+6.05,
+"chime"
+],
+[
+7.75,
+"thump"
+],
+[
+9.7,
+"pop"
+],
+[
+10.55,
+"pop"
+],
+[
+11.5,
+"tick"
+],
+[
+11.8,
+"tick"
+],
+[
+12.1,
+"tick"
+],
+[
+13.4,
+"splash"
+],
+[
+14.9,
+"chime"
+],
+[
+17.6,
+"pop"
+],
+[
+24.75,
+"thump"
+],
+[
+25.4,
+"bad"
+],
+[
+26.25,
+"bad"
+],
+[
+30.65,
+"chime"
+],
+[
+32.0,
+"tick"
+],
+[
+33.0,
+"bad"
+],
+[
+35.7,
+"tick"
+],
+[
+36.0,
+"tick"
+],
+[
+36.75,
+"chime"
+],
+[
+40.8,
+"thump"
+]
 ],
 "kapak": {
-"satir": ["DEPOYU FULLERSEM", "ARABA ÇOK YAKAR!", "SEN DE YAPIYOSUN"],
+"satir": [
+"DEPOYU FULLERSEM",
+"ARABA ÇOK YAKAR!",
+"HER POMPADA AYNI LAF"
+],
 "renk": "#5BC8FF",
 "t": 2.3,
 "kaydir": -0.16
