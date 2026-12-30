@@ -12081,42 +12081,6 @@
    "release": "v-av-1230140145-95",
    "caption": "\"Bir beyazı koparırsan yerine üç tane çıkar\" 🤔\nİlk beyazını görüp paniğe kapılan arkadaşına gönder 👇\n\nBeyaz saç koparınca çoğalır mı? Hayır. Bir teli koparmak yandaki kökleri beyazlatmaz. Zamanla yaş ve genetik yüzünden başka teller de beyazlayabilir.\n\nYolmak ise o köke zarar verebilir. Rahatsız ediyosa dipten kes ya da boya.\n\nSen de böyle mi biliyodun? Yorumlara yaz 👇\n\n#avel #beyazsaç #saçbakımı #erkekbakım #doğrubilinenyanlışlar",
    "issue": 60
-  },
-  {
-   "id": "mk-1230140145-96",
-   "channel": "minik",
-   "no": 33,
-   "title": "Tetra balığı",
-   "category": "Tetra balığı",
-   "topicId": "mkt-Tetra_baligi-1797491807",
-   "notes": "yorumlarda istendi",
-   "status": "uretiliyor",
-   "where": "cloud",
-   "date": "2026-12-31",
-   "time": "18:15",
-   "hookType": "sir",
-   "updated": "2026-12-30T14:05:19",
-   "script": "[curious] Akvaryumdaki tek tetran neden hep köşede saklanıyor?\n[worried] Çünkü sürüsüz kendini güvende hissetmez.\n[calm] Geri saralım.\n[confident] Sürüyle rahatlar, o yüzden en az altı tetra besle.\n[serious] Yeni su risklidir, o yüzden akvaryumu önceden olgunlaştır.\n[warm] Sıcak su severler, o yüzden ısıtıcı tak.\n[gentle] Gizlenmeyi severler, o yüzden bitki ve kök koy.\n[cheerful] Hepçildirler, o yüzden pul yem ve su piresi ver.\n[happy] İşte şimdi mutlu bir tetra balığı!\n[worried] Ama gece bakınca renkleri solmuş!\n[annoyed] Hasta sanıp ilaç atmaya kalktın.\n[calm] Geri saralım.\n[softly] Renkleri uykuda solabilir, o yüzden sabahı bekle.\n[warm] Sabah sürü yine ışıl ışıl!\n[excited] Bunu evinde tetra balığı olan ya da almayı düşünen arkadaşına gönder!",
-   "post": {
-    "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Tek başına tetra, boş akvaryum\n✅ En az altı tetralık sürü, olgunlaşmış su, ısıtıcı, yumuşak filtre, bitki ve kök\n🌙 Gece renk solması normal olabilir; gündüz de sürüyorsa veterinere danış.\n\nKaydet, hayvanı olan arkadaşına gönder.\nSenin akvaryumunda kaç tetra yüzüyor? Yorumlara yaz 👇\n\nYarın: Jako papağanı\n\n#minikyuvalar #tetrabalığı #neontetra #akvaryum #balıkbakımı",
-    "ytTitle": "Tetran Neden Hep Köşede Saklanıyor?",
-    "ytDesc": "Tek başına kalan tetra neden saklanır?\nSürü, olgunlaşmış su, ısıtıcı, bitki ve doğru yemle tetra yuvasını adım adım kuruyoruz.\nGece solan renklerin sırrı da videoda.\nRenk solması gündüz de sürüyorsa veterinere danış.\n#minikyuvalar #tetrabalığı #neontetra #akvaryum #Shorts",
-    "ytTags": "tetra balığı, neon tetra, tetra bakımı, tetra akvaryumu, sürü balığı, akvaryum kurulumu, balık bakımı, tropikal balık, tetra yemi, minik yuvalar"
-   },
-   "cover": {
-    "hook": [
-     "TETRA BALIĞIN",
-     "NEDEN KÖŞEDE?!",
-     "EKSİK OLAN YEM DEĞİL"
-    ],
-    "color": "#27C4F5"
-   },
-   "scene": {
-    "wrong": "Çalışma masasında küçük, çıplak bir akvaryum: bitkisiz, ısıtıcısız, parlak ışık altında. Tek bir tetra köşeye sinmiş. İlk kare tetranın yakın planı.",
-    "right": "Sırayla: en az altı tetralık sürü (cümleyle birlikte belirir), olgunlaşmış su ve filtre (yumuşak akış), ısıtıcı ve termometre, arka tarafa canlı bitkiler ve kök, kapak, elde pul yem kabı ve su piresi. Not: görselde balıklar ancak su hazır olduktan sonra akvaryuma girmiş gibi gösterilsin.",
-    "twist": "Gece karanlık odada ışık bir anda açılır; tetraların renkleri solgun görünür. El ilaç şişesine uzanır. Geri sarınca şişe kalkar, ışık kapanır, sabah renkler yeniden parlar.",
-    "env": "Sıcak ışıklı bir çalışma odası: ahşap masa, kitaplık, pencereden gündüzden geceye ve sabaha geçiş. Video sonunda akvaryum ve eşyalar boşaltılır, sahne başa döner."
-   }
   }
  ],
  "topics": [
@@ -15638,11 +15602,10 @@
    "order": 1,
    "title": "Tetra balığı",
    "category": "Tetra balığı",
-   "status": "secildi",
+   "status": "bekliyor",
    "notes": "yorumlarda istendi",
    "requests": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n",
-   "videoId": "mk-1230140145-96"
+   "lastError": "airo.cairo_status(self._pointer))\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/cairocffi/__init__.py\", line 100, in _check_status\n    raise exception(message, status)\ncairocffi.CairoError: cairo returned CAIRO_STATUS_INVALID_MATRIX: b'invalid matrix (not invertible)'\n"
   },
   {
    "id": "mkt-Uromastyx-1797491807",
