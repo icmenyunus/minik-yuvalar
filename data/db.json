@@ -11862,6 +11862,32 @@
    "igUrl": "https://www.instagram.com/reel/DhkEjqQifKb/",
    "postedAt": "2026-12-30 10:15",
    "updated": "2026-12-30T10:15:14"
+  },
+  {
+   "id": "av-1230140145-95",
+   "channel": "avel",
+   "no": 63,
+   "title": "Saç beyazını koparınca çoğalır mı?",
+   "category": "vücut / kişisel bakım",
+   "topicId": "avel-n1-1223",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-31",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1230140145-96",
+   "channel": "minik",
+   "no": 33,
+   "title": "Tetra balığı",
+   "category": "Tetra balığı",
+   "topicId": "mkt-Tetra_baligi-1797491807",
+   "notes": "yorumlarda istendi",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-31",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15383,10 +15409,11 @@
    "order": 1,
    "title": "Tetra balığı",
    "category": "Tetra balığı",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "yorumlarda istendi",
    "requests": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n",
+   "videoId": "mk-1230140145-96"
   },
   {
    "id": "mkt-Uromastyx-1797491807",
@@ -15603,10 +15630,11 @@
    "channel": "avel",
    "title": "Saç beyazını koparınca çoğalır mı?",
    "category": "vücut / kişisel bakım",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
    "order": 2,
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"dfc5156dde30a1c8f1b56fa0687cc9ae\"}}\n",
+   "videoId": "av-1230140145-95"
   },
   {
    "id": "avel-n4-1223",
