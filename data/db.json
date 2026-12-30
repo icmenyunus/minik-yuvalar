@@ -15663,7 +15663,7 @@
     "18:15"
    ]
   },
-  "bufferHours": 30,
+  "bufferHours": 48,
   "reviewMinutes": 120,
   "paused": {
    "minik": false,

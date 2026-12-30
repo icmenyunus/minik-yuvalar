@@ -3,8 +3,8 @@ run-name: "üret · ${{ github.event_name == 'schedule' && 'otomatik (iki kanal,
 # Mac'siz üretim: metin (Claude) → ses (ElevenLabs) → video → kapak → GitHub release → telefona bildirim
 on:
   schedule:
-    - cron: '0 23 * * *'   # 02:00 İstanbul
-    - cron: '0 11 * * *'   # 14:00 İstanbul
+    - cron: '0 23 * * *'   # [CHANGED] 02:00 İstanbul: asıl üretim (bufferHours 48: ertesi akşamı da hazırlar)
+    - cron: '0 11 * * *'   # 14:00 İstanbul: yedek, sadece gece boş kalan saati doldurur
   workflow_dispatch:
     inputs:
       video:
