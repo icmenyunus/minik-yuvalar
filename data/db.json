@@ -12085,6 +12085,45 @@
    "caption": "\"Bir beyazı koparırsan yerine üç tane çıkar\" 🤔\nİlk beyazını görüp paniğe kapılan arkadaşına gönder 👇\n\nBeyaz saç koparınca çoğalır mı? Hayır. Bir teli koparmak yandaki kökleri beyazlatmaz. Zamanla yaş ve genetik yüzünden başka teller de beyazlayabilir.\n\nYolmak ise o köke zarar verebilir. Rahatsız ediyosa dipten kes ya da boya.\n\nSen de böyle mi biliyodun? Yorumlara yaz 👇\n\n#avel #beyazsaç #saçbakımı #erkekbakım #doğrubilinenyanlışlar",
    "issue": 60,
    "release2d": "v-av-1230140145-95"
+  },
+  {
+   "id": "av-1230191807-96",
+   "channel": "avel",
+   "no": 64,
+   "title": "Depo ful olunca araba daha çok yakar mı?",
+   "category": "Araba",
+   "topicId": "avel-v30",
+   "notes": "Kime gönderilir: Hep 100 liralık yakıt alan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2027-01-01",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1230191807-97",
+   "channel": "minik",
+   "no": 33,
+   "title": "Tetra balığı",
+   "category": "Tetra balığı",
+   "topicId": "mkt-Tetra_baligi-1797491807",
+   "notes": "yorumlarda istendi",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2026-12-31",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1230191807-98",
+   "channel": "minik",
+   "no": 34,
+   "title": "Jako papağanı",
+   "category": "Jako papağanı",
+   "topicId": "mkt-28",
+   "notes": "Kanca: Tüylerini yoluyor, kafes boş\nOrtam: Salon\nYedek konu",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2027-01-01",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15072,8 +15111,9 @@
    "title": "Depo ful olunca araba daha çok yakar mı?",
    "category": "Araba",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Hep 100 liralık yakıt alan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Hep 100 liralık yakıt alan arkadaşına",
+   "videoId": "av-1230191807-96"
   },
   {
    "id": "avel-v31",
@@ -15493,8 +15533,9 @@
    "order": 2,
    "title": "Jako papağanı",
    "category": "Jako papağanı",
-   "status": "bekliyor",
-   "notes": "Kanca: Tüylerini yoluyor, kafes boş\nOrtam: Salon\nYedek konu"
+   "status": "secildi",
+   "notes": "Kanca: Tüylerini yoluyor, kafes boş\nOrtam: Salon\nYedek konu",
+   "videoId": "mk-1230191807-98"
   },
   {
    "id": "mkt-29",
@@ -15606,10 +15647,11 @@
    "order": 1,
    "title": "Tetra balığı",
    "category": "Tetra balığı",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "yorumlarda istendi",
    "requests": 2,
-   "lastError": "airo.cairo_status(self._pointer))\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/cairocffi/__init__.py\", line 100, in _check_status\n    raise exception(message, status)\ncairocffi.CairoError: cairo returned CAIRO_STATUS_INVALID_MATRIX: b'invalid matrix (not invertible)'\n"
+   "lastError": "airo.cairo_status(self._pointer))\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/cairocffi/__init__.py\", line 100, in _check_status\n    raise exception(message, status)\ncairocffi.CairoError: cairo returned CAIRO_STATUS_INVALID_MATRIX: b'invalid matrix (not invertible)'\n",
+   "videoId": "mk-1230191807-97"
   },
   {
    "id": "mkt-Uromastyx-1797491807",
