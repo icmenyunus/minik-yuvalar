@@ -12379,7 +12379,28 @@
    "date": "2027-01-01",
    "time": "18:15",
    "hookType": "sorun",
-   "updated": "2026-12-30T19:30:11"
+   "updated": "2026-12-30T19:30:37",
+   "script": "[worried] Papağanını boş kafese koydun ve artık tüylerini yoluyor.\n[serious] Çünkü zeki hayvan sıkılınca strese girebilir.\n[calm] Geri saralım.\n[curious] Jakolar kemirmeyi sever, o yüzden tahta oyuncak as.\n[cheerful] Yemek aramayı sever, o yüzden ödülü kâğıda sar.\n[confident] Çeşitli beslenmeli, o yüzden pelet, havuç, biber ver.\n[warm] Tırmanmaya bayılır, o yüzden geniş kafese dallar koy.\n[gentle] Yalnızlığı sevmez, o yüzden kafesi salona al.\n[happy] İşte şimdi mutlu bir jako!\n[annoyed] Ama sen çıkınca çığlığı basıyor!\n[serious] Hemen koşarsan, bağırınca geldiğini öğrenir.\n[calm] Geri saralım.\n[gentle] Sakince seslen, susunca yanına dönüp onu öv.\n[softly] Şimdi dalında huzurla oyuncağını kemiriyor.\n[excited] Bunu evinde jako papağanı olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Boş kafes, yapacak hiçbir şey yok\n✅ Kemirmelik oyuncak, yiyecek arama oyunu, dallar, pelet ve taze sebze\n🩺 Tüy yolmanın sağlıkla ilgili nedenleri de olabilir, veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSen odadan çıkınca seninki ne yapıyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan",
+    "ytTitle": "Jako Papağanı Tüylerini Neden Yoluyor?",
+    "ytDesc": "Boş bir kafes, zeki bir jako papağanı için çok sıkıcı olabilir.\nOyuncak, yiyecek arama, dallar ve çeşitli beslenmeyle yuvayı baştan kuruyoruz.\nTüy yolma sağlık sorunundan da kaynaklanabilir, veterinere danış.\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan",
+    "ytTags": "jako papağanı, jako bakımı, papağan bakımı, tüy yolma, papağan tüylerini yoluyor, papağan oyuncağı, jako beslenmesi, papağan kafesi, evcil hayvan bakımı, minik yuvalar"
+   },
+   "cover": {
+    "hook": [
+     "JAKO PAPAĞANI",
+     "TÜY MÜ YOLUYOR?!",
+     "SEBEBİ GÖZÜNÜN ÖNÜNDE OLABİLİR"
+    ],
+    "color": "#FF7A59"
+   },
+   "scene": {
+    "wrong": "Salonun uzak, loş köşesinde dar bir kafes. İçinde tek düz tünek ve yem kabı var, oyuncak yok. Jako tüylerini yoluyor, kafes tabanında dökülmüş tüyler duruyor. İlk kare jakonun yakın planı.",
+    "right": "Sırayla: asılı tahta kemirme oyuncakları; kâğıda sarılmış ödül (yiyecek arama oyunu); kapta pelet, havuç ve biber; geniş kafes ve farklı kalınlıkta doğal dallar; kafesin salonda aileyi görebileceği, cereyansız bir köşeye taşınması. Sonda tüm eşyalar kaldırılıp boş sahneye dönülür ve video başa bağlanır.",
+    "twist": "Sahibi odadan çıkınca jako kanat çırpıp çığlık atıyor, sahibi koşarak geri dönüyor. Geri sarınca sahibi kapı arkasından sakince sesleniyor, jako susunca yanına dönüp onu övüyor.",
+    "env": "Gündüz ışığı alan sıcak bir salon: koltuk, kitaplık, halı, saksı bitkisi ve açık bir oda kapısı."
+   }
   }
  ],
  "topics": [
