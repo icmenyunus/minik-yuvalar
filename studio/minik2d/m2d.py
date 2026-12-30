@@ -10,6 +10,12 @@ labels from scene.LABELS(T) [(t0, t1, text, world_x, world_y, '#hex')], sound, e
 import math, os, re, json, random, subprocess
 import cairocffi as cairo
 
+# [FIX] boyu tam 0 olan çizim (ör. pop animasyonunun ilk karesi) cairo'yu çökertiyordu
+_scale = cairo.Context.scale
+def _safe_scale(self, sx, sy=None):
+    sy = sx if sy is None else sy
+    return _scale(self, sx if abs(sx) > 1e-4 else 1e-4, sy if abs(sy) > 1e-4 else 1e-4)
+if _scale.__name__ != "_safe_scale": cairo.Context.scale = _safe_scale
 W, H, FPS = 1080, 1920, 30
 OUT = (0.08, 0.08, 0.1)
 LW = 6
