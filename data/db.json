@@ -12340,7 +12340,28 @@
    "date": "2026-12-31",
    "time": "18:15",
    "hookType": "sir",
-   "updated": "2026-12-30T19:25:08"
+   "updated": "2026-12-30T19:25:37",
+   "script": "[curious] Tetra balığın neden hep köşede saklanıyor?\n[worried] Sürü balığı çıplak fanusta güvende hissetmez.\n[calm] Geri saralım.\n[confident] Sürüyle yüzer, o yüzden en az altı tetra al.\n[serious] Temiz su ister, o yüzden filtreyi haftalarca balıksız çalıştır.\n[warm] Sıcağı sever, o yüzden ısıtıcı ekle.\n[gentle] Gölge arar, o yüzden canlı bitki koy.\n[cheerful] Hepçildir, o yüzden pul yem ve su piresi ver.\n[excited] İşte şimdi mutlu bir tetra balığı!\n[worried] Ama gece renkleri soluyor.\n[annoyed] Hasta sanıp ışığı açıyorsun.\n[calm] Geri saralım.\n[gentle] Uykuda solması normal; gündüz sürerse suyu kontrol et.\n[whispers] Şimdi sürü, bitkilerin arasında huzurla dinleniyor.\n[warm] Bunu evinde tetra balığı olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Çıplak fanusta tek başına tetra\n✅ En az altı tetralık sürü, filtre ve ısıtıcı\n✅ Canlı bitkiler, pul yem ve su piresi\n🌙 Gece renklerin solması normal, gündüz de sürerse suyu kontrol et.\n\nKaydet, hayvanı olan arkadaşına gönder.\nSenin akvaryumunda kaç tetra yüzüyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n\n#minikyuvalar #tetrabalığı #neontetra #akvaryum #akvaryumbalığı",
+    "ytTitle": "Tetra Balığın Neden Hep Köşede Saklanıyor?",
+    "ytDesc": "Tetra balığı çıplak bir fanusta neden saklanır? Geri sarıp doğru yuvayı kuruyoruz.\nSürü, filtre, ısıtıcı, canlı bitki ve uygun yem.\nBir de gece solan renklerin sırrı var.\nYarın: Cennet papağanı\n#Shorts #minikyuvalar #tetrabalığı #neontetra #akvaryum",
+    "ytTags": "tetra balığı, neon tetra, tetra bakımı, akvaryum kurulumu, akvaryum balığı, sürü balığı, tetra balığı yemi, balık bakımı, minik yuvalar, evcil hayvan"
+   },
+   "cover": {
+    "hook": [
+     "TETRA BALIĞIN",
+     "SAKLANIYOR MU?!",
+     "SEBEBİ SANDIĞIN GİBİ DEĞİL"
+    ],
+    "color": "#2EC5FF"
+   },
+   "scene": {
+    "wrong": "Aydınlık masada küçük, çıplak, yuvarlak cam fanus. İçinde tek bir neon tetra köşeye sinmiş. Filtre, ısıtıcı ve bitki yok. İlk kare tetranın yakın planı.",
+    "right": "Sırayla: uzun dikdörtgen akvaryum ve koyu kum; en az altı neon tetralık sürü (balıklar filtre süreci tamamlandıktan sonra eklenir); yumuşak akışlı filtre; ısıtıcı ve termometre; canlı bitkiler ve kök parçası; kapak; elde küçük kapta pul yem ve dondurulmuş su piresi.",
+    "twist": "Gece oda kararınca tetraların renkleri soluyor. Sahibi hasta sanıp aniden ışığı açıyor, sürü irkiliyor. Geri sarınca ışık kapalı kalır, sürü bitkilerin arasında sakince dinlenir.",
+    "env": "Ahşap raflı, sıcak ışıklı bir çalışma odası. Akvaryum, pencereden doğrudan güneş almayan alçak bir dolabın üstünde. Final karede akvaryum ve eşyalar kalkar, dolap boş kalır."
+   }
   },
   {
    "id": "mk-1230191807-98",
