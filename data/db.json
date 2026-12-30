@@ -12099,7 +12099,230 @@
    "date": "2027-01-01",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-30T19:18:09"
+   "updated": "2026-12-30T19:22:53",
+   "script": "[confident] Avel diyo ki: \"Depoyu ne kadar doldurursam araba o kadar çok yakar.\" [mischievously] Pompaya yanaşıyo, yine yüz liralık alıyo.\n\n[annoyed] Olum mal mısın? Ağırlıktan kaçıcam diye benzinlikten çıkamıyosun, vaktin gidiyo.\n\n[serious] Bak şimdi, elli litre benzin kabaca kırk kilo eder. [curious] Tüketime etkisi genelde yüzde bir civarı ya da daha az.\n\n[sighs] Yani dolu depo biraz yaktırıyo ama sen fark etmezsin bile. [sarcastic] Asıl farkı sert gaz, ani fren ve inik lastik yapıyo.\n\n[dramatic] Üstelik çoğu arabada yakıt pompası deponun içinde, yakıtla serinliyo. Sürekli dipte gezersen pompa yorulabiliyo.\n\nKural basit: Işığı bekleme, çeyreğin altına pek inme. [confident] Gaza da yumuşak bas.\n\n[laughs] Hep yüz liralık alan avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "DEPOYU FULLERSEM",
+     "ARABA ÇOK YAKAR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "yüz",
+     "YİNE YÜZ LİRALIK"
+    ],
+    "olum": {
+     "chip": [
+      "BENZİNLİK NÖBETİ",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "vaktin",
+      "VAKTİN GİDİYO",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "DOLU DEPO NE KADAR?",
+      "big": [
+       "kırk",
+       "YAKLAŞIK 40 KİLO"
+      ],
+      "chips": [
+       [
+        "elli",
+        "50 LİTRE BENZİN",
+        "dark"
+       ],
+       [
+        "yüzde",
+        "ETKİSİ: %1 CİVARI",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "depo_ful_olunca_araba_da_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "ASIL YAKTIRAN NE?",
+      "chips": [
+       [
+        "sert",
+        "SERT GAZ",
+        "red",
+        "x"
+       ],
+       [
+        "fren",
+        "ANİ FREN",
+        "red",
+        "x"
+       ],
+       [
+        "lastik",
+        "İNİK LASTİK",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "depo_ful_olunca_araba_da_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "DİPTE GEZME",
+      "chips": [
+       [
+        "pompası",
+        "POMPA DEPONUN İÇİNDE",
+        "dark"
+       ],
+       [
+        "dipte",
+        "POMPA YORULABİLİR",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "depo_ful_olunca_araba_da_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "ışığı",
+      "1) IŞIĞI BEKLEME"
+     ],
+     [
+      "çeyreğin",
+      "2) ÇEYREĞİN ALTINA İNME"
+     ],
+     [
+      "gaza",
+      "3) GAZA YUMUŞAK BAS"
+     ]
+    ],
+    "end": [
+     "YÜZ LİRALIK ALAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "orange",
+     "l1": "DEPOYU FULLERSEM",
+     "l2": "ARABA ÇOK YAKAR!",
+     "face": "shock",
+     "tag": "YÜZLÜK ALAN BAKSIN",
+     "top": "SEN DE YAPIYOSUN",
+     "focus": [
+      0.7,
+      0.45
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "explain",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "doldurursam",
+      "do": "point_right",
+      "dur": 1.6,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "pompaya",
+      "do": "walk",
+      "dur": 1.2,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "alıyo",
+      "do": "show",
+      "dur": 1.4,
+      "face": "wink",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "benzinlikten",
+      "do": "oops",
+      "dur": 2.0,
+      "face": "shy",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.6,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "çeyreğin",
+      "do": "explain",
+      "dur": 1.6,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "gaza",
+      "do": "thumbs_up",
+      "dur": 1.4,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "arms_cross",
+      "dur": 1.8,
+      "face": "smug",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "depo_ful_olunca_araba_da_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Depoyu ne kadar doldurursam araba o kadar çok yakar.\" ⛽\nHep yüz liralık alan arkadaşına gönder 👇\n\nDepo ful olunca araba daha çok yakar mı? Ağırlık arttığı için biraz artar, ama fark çoğu zaman hissedilmeyecek kadar küçük.\n\nElli litre benzin kabaca kırk kilo eder. Tüketimi asıl sert gaz, ani fren ve inik lastik yükseltir.\n\nSürekli dipte gezmek de depo içindeki yakıt pompasını yorabilir.\n\nSen de hep yüzlük mü alıyosun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #yakıttasarrufu #benzin #arababakımı #sürücü",
+    "yt_title": "Depo Ful Olunca Araba Daha Çok Yakar mı? ⛽ #shorts",
+    "yt_desc": "Dolu depo arabaya ağırlık ekler ve tüketimi bir miktar artırabilir. Elli litre benzin kabaca kırk kilogramdır; bunun etkisi genellikle yüzde bir civarında ya da daha azdır.\n\nSert hızlanma, ani fren ve düşük lastik basıncı tüketimde daha belirgin fark yaratabilir. Depoyu sürekli dipte kullanmak ise depo içindeki yakıt pompasını yorabilir.\n\nTakip et, hep yüz liralık yakıt alan arkadaşına gönder.\n\n#avel #yakıt #araba #shorts",
+    "yt_tags": "depo ful yakıt tüketimi, dolu depo çok yakar mı, yakıt tasarrufu, benzin tasarrufu, yakıt pompası, lastik basıncı, araba bakımı, sürüş tüyoları, shorts",
+    "yt_hashtags": "#avel #shorts #araba #yakıt #benzin #tasarruf",
+    "tt_desc": "Depo ful olunca araba daha çok yakar mı? Ağırlığın etkisi sandığından küçük, asıl farkı sürüş şekli ve lastik yapıyo.",
+    "tt_tags": "#yakıttasarrufu #benzin #araba #arababakımı"
+   }
   },
   {
    "id": "mk-1230191807-97",
