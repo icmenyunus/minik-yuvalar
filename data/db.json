@@ -12097,7 +12097,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2027-01-01",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "inanis",
+   "updated": "2026-12-30T19:18:09"
   },
   {
    "id": "mk-1230191807-97",
