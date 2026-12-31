@@ -5,3 +5,12 @@ www/tortoise.json
 www/ev.json
 out/
 full/
+node_modules
+www/scene.js
+/ses.mp3
+/timing.json
+/overlay.json
+kontrol.jpg
+__pycache__/
+mix.wav
+r[0-9]*/

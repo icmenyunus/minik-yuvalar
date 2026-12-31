@@ -1,18 +1,20 @@
 name: avel3d
-run-name: "Avel 3D · ${{ inputs.bolum }}"
+run-name: "3D · ${{ inputs.motor }} · ${{ inputs.bolum }}"
 # [CHANGED] Avel 3D bölümü: 16 makinede çekim → altyazı + ses → kapak. Sonuç "onizleme" dalına gider, hiçbir şey paylaşmaz.
 on:
   workflow_dispatch:
     inputs:
-      bolum: { description: 'studio/avel3d/bolum altındaki klasör', required: true }
+      bolum: { description: 'studio/<motor>/bolum altındaki klasör', required: true }
+      motor: { description: 'avel3d ya da minik3d', default: 'avel3d' }
   workflow_call:
     inputs:
       bolum: { type: string, required: true }
+      motor: { type: string, default: 'avel3d' }
 permissions: { contents: write }
-defaults: { run: { working-directory: studio/avel3d } }
 jobs:
   cek:
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 'studio/${{ inputs.motor }}' } }
     timeout-minutes: 60
     strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
     steps:
@@ -26,10 +28,11 @@ jobs:
           for i in 1 2 3; do timeout -k 10 900 python render3d.py full && exit 0; echo "çekim takıldı, tekrar"; done; exit 1
         env: { PARCA: '${{ matrix.p }}/16' }
       - uses: actions/upload-artifact@v4
-        with: { name: 'kare-${{ matrix.p }}', path: studio/avel3d/full, retention-days: 2, compression-level: 0 }
+        with: { name: 'kare-${{ matrix.p }}', path: 'studio/${{ inputs.motor }}/full', retention-days: 2, compression-level: 0 }
   birlestir:
     needs: cek
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 'studio/${{ inputs.motor }}' } }
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
-        with: { path: studio/avel3d/full, merge-multiple: true }
+        with: { path: 'studio/${{ inputs.motor }}/full', merge-multiple: true }
       - run: |   # [FIX] indirme donarsa bekleme, yeniden dene
           for i in 1 2 3; do timeout -k 10 240 bash kur.sh "${{ inputs.bolum }}" && exit 0; echo "kurulum takıldı, tekrar"; done; exit 1
       - run: mkdir -p /tmp/o && python compose.py full /tmp/o/video.mp4 && python cover.py /tmp/o/kapak.png && ls -la /tmp/o
