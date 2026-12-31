@@ -12406,10 +12406,11 @@
     "twist": "Sahibi odadan çıkınca jako kanat çırpıp çığlık atıyor, sahibi koşarak geri dönüyor. Geri sarınca sahibi kapı arkasından sakince sesleniyor, jako susunca yanına dönüp onu övüyor.",
     "env": "Gündüz ışığı alan sıcak bir salon: koltuk, kitaplık, halı, saksı bitkisi ve açık bir oda kapısı."
    },
-   "release": "v-mk-1230191807-98",
+   "release": "repo:mac/mk-1230191807-98",
    "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Boş kafes, yapacak hiçbir şey yok\n✅ Kemirmelik oyuncak, yiyecek arama oyunu, dallar, pelet ve taze sebze\n🩺 Tüy yolmanın sağlıkla ilgili nedenleri de olabilir, veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSen odadan çıkınca seninki ne yapıyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan",
    "issue": 63,
-   "ucboyut": "cekiliyor"
+   "ucboyut": "tamam",
+   "release2d": "v-mk-1230191807-98"
   },
   {
    "id": "av-1231130930-99",
