@@ -12424,7 +12424,209 @@
    "date": "2027-01-02",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-31T13:09:31"
+   "updated": "2026-12-31T13:14:18",
+   "script": "[confident] Avel diyo ki: \"Saçımı ne kadar sık kestirirsem o kadar hızlı uzar.\" Uzasın diye iki haftada bir berbere koşuyo…\n\n[annoyed] Olum mal mısın? Makas uçta, saçı uzatan kök derinin altında, haberi bile olmuyo.\n\nBak şimdi, saç kökten uzuyo, ayda ortalama bir santim. [serious] Hızını genetik, yaş ve sağlık etkiliyo.\n\n[curious] Peki niye öyle sanılıyo? [confident] Yıpranmış uçlar gidince saç daha dolgun ve canlı duruyo.\n\n[dramatic] Çatallanan uçlar kırılıp boyundan götürebiliyo. [mysterious] Arada uç aldırmak uzunluğu korumana yardım ediyo.\n\nKural basit: uzatıyosan yıprandıkça uç aldır. [serious] Saçını yıpratma, çok dökülüyosa doktora görün.\n\n[excited] Uzasın diye berbere koşan avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "SIK KESTİRİRSEM",
+     "SAÇIM HIZLI UZAR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "berbere",
+     "İKİ HAFTADA BİR!"
+    ],
+    "olum": {
+     "chip": [
+      "MAKAS KÖKE DEĞMİYO",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "kök",
+      "UZATAN KÖK",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "SAÇ NEREDEN UZUYO?",
+      "big": [
+       "santim",
+       "AYDA ~1 SANTİM"
+      ],
+      "chips": [
+       [
+        "kökten",
+        "UZAMA KÖKTE",
+        "green",
+        "check"
+       ],
+       [
+        "genetik",
+        "GENETİK, YAŞ, SAĞLIK",
+        "dark"
+       ]
+      ],
+      "prop": {
+       "name": "saci_sik_kestirmek_daha_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "NİYE ÖYLE SANILIYO?",
+      "chips": [
+       [
+        "yıpranmış",
+        "YIPRANMIŞ UÇ GİDİYO",
+        "amber"
+       ],
+       [
+        "dolgun",
+        "DAHA DOLGUN GÖRÜNÜYO",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "saci_sik_kestirmek_daha_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "ÇATAL UÇ",
+      "chips": [
+       [
+        "kırılıp",
+        "KIRILMA BOYDAN ÇALIYO",
+        "red",
+        "x"
+       ],
+       [
+        "aldırmak",
+        "UÇ ALMAK BOYU KORUR",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "saci_sik_kestirmek_daha_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "uzatıyosan",
+      "1) YIPRANDIKÇA UÇ ALDIR"
+     ],
+     [
+      "yıpratma",
+      "2) SAÇINI HOR KULLANMA"
+     ],
+     [
+      "dökülüyosa",
+      "3) ÇOK DÖKÜLME: DOKTOR"
+     ]
+    ],
+    "end": [
+     "BERBERE KOŞAN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "purple",
+     "l1": "SIK KESTİRİRSEM",
+     "l2": "SAÇIM HIZLI UZAR!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "HERKES BÖYLE DİYO",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "explain",
+      "dur": 2.4,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "berbere",
+      "do": "run",
+      "dur": 1.5,
+      "face": "happy",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 1.8,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "haberi",
+      "do": "oops",
+      "dur": 1.4,
+      "face": "shock",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 2.0,
+      "face": "idea",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "yıpratma",
+      "do": "no_no",
+      "dur": 1.4,
+      "face": "nope",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "doktora",
+      "do": "explain",
+      "dur": 1.3,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 7,
+      "at": "avellere",
+      "do": "arms_cross",
+      "dur": 1.8,
+      "face": "wink",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "saci_sik_kestirmek_daha_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Saçımı ne kadar sık kestirirsem o kadar hızlı uzar\" ✂️\nUzatacağım diye berberden çıkmayan arkadaşına gönder 👇\n\nSık kestirmek saçı daha hızlı uzatır mı? Uzatmaz. Saç kökten uzar, makas ise sadece uca dokunur.\n\nÇatallanan ve yıpranan uçlar kırılmaya yol açabilir. Arada uç aldırmak uzama hızını artırmaz ama uzunluğu korumaya yardımcı olabilir.\n\nSen de böyle mi biliyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #saçbakımı #saçuzatma #berber #doğrubilinenyanlışlar",
+    "yt_title": "Saçı Sık Kestirmek Daha Hızlı Uzatır mı? ✂️ #shorts",
+    "yt_desc": "Saçı kestirmek uzama hızını değiştirmez. Uzama derinin altındaki kökte gerçekleşir ve ayda ortalama bir santim civarındadır. Genetik, yaş ve sağlık durumu bu hızı etkileyebilir.\n\nYıpranmış uçları aldırmak kırılmayı azaltmaya ve saçın daha dolgun görünmesine yardımcı olabilir. Ani veya yoğun saç dökülmesinde bir doktora başvurmak gerekir.\n\nTakip et, saçını uzatmaya çalışan arkadaşına gönder.\n\n#avel #saçbakımı #saçuzatma #shorts",
+    "yt_tags": "saç uzatma, saç kestirmek saçı uzatır mı, saç bakımı, saç nasıl uzar, kırık uçlar, erkek saç bakımı, berber, doğru bilinen yanlışlar, shorts",
+    "yt_hashtags": "#avel #shorts #saçbakımı #saçuzatma #berber #erkekbakımı",
+    "tt_desc": "Saçı sık kestirmek daha hızlı uzatır mı? Makas uca dokunuyo, saç ise kökten uzuyo.",
+    "tt_tags": "#saçuzatma #saçbakımı #berber #erkekbakımı"
+   }
   },
   {
    "id": "mk-1231130930-100",
