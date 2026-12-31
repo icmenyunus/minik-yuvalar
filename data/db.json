@@ -12644,7 +12644,28 @@
    "date": "2027-01-02",
    "time": "18:15",
    "hookType": "ters",
-   "updated": "2026-12-31T13:15:47"
+   "updated": "2026-12-31T13:16:19",
+   "script": "[curious] Tek cennet papağanına ikinci bir kafes al.\n[worried] Sürüye alışkındır, tek kalınca bağırabilir.\n[calm] Geri saralım.\n[serious] Yenisi hasta olabilir, o yüzden veterinere göster.\n[gentle] Kavga edebilirler, o yüzden kafesleri yan yana koy.\n[confident] Uçmayı severler, o yüzden anlaşınca geniş kafese al.\n[cheerful] Kemirmeyi severler, o yüzden doğal dallar as.\n[warm] Tohum yetmez, o yüzden pelet ve biber ver.\n[cheerful] Yıkanmayı severler, o yüzden sığ su koy.\n[excited] İşte şimdi mutlu bir cennet papağanı!\n[worried] Ama yumuşak uyku yuvası yumurtlamayı tetikleyebilir.\n[calm] Geri saralım.\n[gentle] Yuvayı çıkar, yüksek bir tünek yeter.\n[whispers] Şimdi iki arkadaş huzurla uyuyor.\n[warm] Bunu evinde cennet papağanı olan ya da almayı düşünen arkadaşına gönder!",
+   "post": {
+    "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Tek başına, ilgisiz bir hayat ve yumuşak uyku yuvası\n✅ Kontrollü tanıştırılan bir arkadaş ve geniş kafes\n✅ Doğal dallar, pelet yem, taze sebze, sığ banyo kabı\nHer çift anlaşmaz; tanıştırırken acele etme ve gözlemle.\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki tek mi, arkadaşı var mı? Yorumlara yaz 👇\nYarın: Neocaridina karides\n\n#minikyuvalar #cennetpapağanı #sevdapapağanı #papağanbakımı #evcilhayvan",
+    "ytTitle": "Tek Cennet Papağanına Neden İkinci Kafes Gerekir? 🦜",
+    "ytDesc": "Cennet papağanı tek başına kalınca neler yaşayabilir?\nYeni arkadaşla güvenli tanıştırma, geniş kafes, doğal dallar ve beslenme.\nYumuşak uyku yuvasındaki gizli riske dikkat.\nSağlık ve davranış sorunlarında veterinere danış.\n#minikyuvalar #cennetpapağanı #sevdapapağanı #papağanbakımı #Shorts",
+    "ytTags": "cennet papağanı, cennet papağanı bakımı, sevda papağanı, papağan bakımı, papağan kafesi, cennet papağanı beslenmesi, cennet papağanı yuvası, tek cennet papağanı, evcil hayvan bakımı, minik yuvalar"
+   },
+   "cover": {
+    "hook": [
+     "PAPAĞANIN",
+     "YALNIZ MI?!",
+     "İLK ADIM ŞAŞIRTACAK"
+    ],
+    "color": "#5CC96B"
+   },
+   "scene": {
+    "wrong": "Salonda küçük, dar bir kafeste tek başına bağıran cennet papağanı (ilk karede yakın plan). Kafeste bir ayna, tek tip düz plastik tünek ve yalnızca tohum dolu bir kap var.",
+    "right": "Sırayla: veteriner kontrolü için taşıma kutusu; yan yana duran iki ayrı kafes; anlaşma sonrası enine uzun, geniş bir kafes; farklı kalınlıkta doğal dallar ve kemirme oyuncakları; kapta pelet yem ve doğranmış biber; sığ banyo kabı. Kafesin üst köşesine yumuşak kumaş bir uyku yuvası da asılır.",
+    "twist": "Cennet papağanlarından biri yumuşak uyku yuvasına girip kağıt şeritleri taşır ve girişte diğerine gagasını açarak yuvayı savunur. Geri sarınca yuva çıkarılır, yerine yüksek bir tünek kalır ve ikisi yan yana uyur.",
+    "env": "Aydınlık bir salon: koltuk, kitaplık, saksı bitkisi ve perdeli pencere. Kafes sağlam bir sehpada, doğrudan güneş ve cereyandan uzakta, göz hizasına yakın durur."
+   }
   }
  ],
  "topics": [
