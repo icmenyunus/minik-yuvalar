@@ -3,7 +3,6 @@ run-name: "Minik 3D otomatik · ${{ inputs.video || 'sıradaki video' }}"
 # [CHANGED] Gece üretimi (uret) bitince sıradaki Minik videosunun 3D sürümünü yazar, çeker, 2D'nin yerine koyar.
 # Herhangi bir adım olmazsa 2D sürüm yayında kalır. Elle başlatıp video id verilirse deneme olur: sıraya konmaz, "onizleme-<bolum>" dalına gider.
 on:
-  workflow_run: { workflows: [uret], types: [completed] }
   workflow_dispatch:
     inputs:
       video: { description: 'Deneme için video id (boş = sıradaki, sıraya konur)', required: false }

@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency: { group: "uret-${{ inputs.video || 'otomatik' }}", cancel-in-progress: false }   # [CHANGED] farklı videolar paralel üretilir, sıradaki iptal olmaz
 jobs:
   uret:
@@ -41,3 +42,7 @@ jobs:
         run: |   # [FIX] git kimliği: rebase (ör. yeni prop commit'i) kimlik olmadan duruyo, iş yarıda kalıyodu
           git config user.name minik-bot; git config user.email bot@users.noreply.github.com
           python cloud/produce.py ${{ inputs.video }} ${{ inputs.kanal && inputs.kanal != 'ikisi' && format('--kanal={0}', inputs.kanal) || '' }}
+      - name: 3D adımını başlat   # [FIX] bekçinin başlattığı üretim workflow_run tetiklemiyordu; 3D artık buradan başlar
+        if: ${{ !cancelled() }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: for w in avel3d-oto minik3d-oto; do gh workflow run $w.yml --ref main -R ${{ github.repository }}; done
