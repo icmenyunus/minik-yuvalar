@@ -12422,7 +12422,9 @@
    "status": "uretiliyor",
    "where": "cloud",
    "date": "2027-01-02",
-   "time": "18:15"
+   "time": "18:15",
+   "hookType": "inanis",
+   "updated": "2026-12-31T13:09:31"
   },
   {
    "id": "mk-1231130930-100",
