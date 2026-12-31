@@ -12365,9 +12365,11 @@
     "twist": "Gece oda kararınca tetraların renkleri soluyor. Sahibi hasta sanıp aniden ışığı açıyor, sürü irkiliyor. Geri sarınca ışık kapalı kalır, sürü bitkilerin arasında sakince dinlenir.",
     "env": "Ahşap raflı, sıcak ışıklı bir çalışma odası. Akvaryum, pencereden doğrudan güneş almayan alçak bir dolabın üstünde. Final karede akvaryum ve eşyalar kalkar, dolap boş kalır."
    },
-   "release": "v-mk-1230191807-97",
+   "release": "repo:mac/mk-1230191807-97",
    "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Çıplak fanusta tek başına tetra\n✅ En az altı tetralık sürü, filtre ve ısıtıcı\n✅ Canlı bitkiler, pul yem ve su piresi\n🌙 Gece renklerin solması normal, gündüz de sürerse suyu kontrol et.\n\nKaydet, hayvanı olan arkadaşına gönder.\nSenin akvaryumunda kaç tetra yüzüyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n\n#minikyuvalar #tetrabalığı #neontetra #akvaryum #akvaryumbalığı",
-   "issue": 62
+   "issue": 62,
+   "release2d": "v-mk-1230191807-97",
+   "ucboyut": "tamam"
   },
   {
    "id": "mk-1230191807-98",
