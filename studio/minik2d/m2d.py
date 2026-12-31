@@ -125,7 +125,7 @@ class Timeline:
 def to_screen(cam, x, y):
     cx, cy, z = cam; return (x - cx) * z + W / 2, (y - cy) * z + H / 2
 
-def caption(c, T, t, avoid=None):
+def caption(c, T, t, avoid=None):   # [FIX] uzun kelime çifti ekrana sığacak kadar küçülür
     i = T.at(t); ws = T.sent[i]['words']
     if i in T.rewinds: return
     groups, g = [], []
@@ -141,7 +141,7 @@ def caption(c, T, t, avoid=None):
     y = 1420
     if avoid and avoid[1] < y + 40 and avoid[3] > y - 90: y = 330      # [rule] captions never cover the animal
     text = ' '.join(x[2] for x in cur).replace('İ', 'i').replace('I', 'ı').lower().strip('.,!?:;')   # [FIX] Turkish lower-case
-    font(c, 76); ext = c.text_extents(text); p = clamp((t - cur[0][0] + 0.05) / 0.16)
+    font(c, 76); font(c, 76 * min(1, 920 / max(1, c.text_extents(text)[2]))); ext = c.text_extents(text); p = clamp((t - cur[0][0] + 0.05) / 0.16)
     c.save(); c.translate(W / 2, y); s = lerp(0.82, 1, back_out(p)); c.scale(s, s); x = -ext[2] / 2 - ext[0]
     c.move_to(x + 4, 6); c.text_path(text); c.set_source_rgba(0, 0, 0, 0.4); c.fill()
     c.move_to(x, 0); c.text_path(text); c.set_source_rgb(*OUT); c.set_line_width(14); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve()

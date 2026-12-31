@@ -94,9 +94,9 @@ Kontrol: `bash kontrol.sh {ad} t1,t2,...` (tek seferde en çok 24 zaman) → kon
         q = judge(v); print("değerlendirme:", q)
         note = "\n".join(q["sorun"])
         if q["agir"] == 0 and (tur > 0 or not note): ok = True; break   # ilk turda hafif notlar da bir kez düzeltilir
-    C.sh("git", "checkout", "-q", "--", f"studio/{MOTOR}/www", f"studio/{MOTOR}/KIT.md", f"studio/{MOTOR}/compose.py", f"studio/{MOTOR}/kontrol.sh", check=False)   # ortak dosyalar korunur
+    C.sh("git", "add", os.path.join("studio", MOTOR, "bolum", ad), cwd=C.ROOT); C.sh("git", "checkout", "-q", "--", ".", cwd=C.ROOT)   # [FIX] bölüm dışındaki her değişiklik (npm'in package.json'u dahil) geri alınır; yoksa git pull takılıyordu
+    C.sh("git", "commit", "-qm", f"3D bölüm: {ad}" + ("" if ok else " (kontrolden geçmedi)"), check=False)
     if vid is None: C.update(v["id"], ucboyut="cekiliyor" if ok else "olmadi", ucboyutNot="" if ok else note[-300:])
-    C.sh("git", "add", os.path.join("studio", MOTOR, "bolum", ad), cwd=C.ROOT); C.sh("git", "commit", "-qm", f"3D bölüm: {ad}" + ("" if ok else " (kontrolden geçmedi)"), check=False)
     for _ in range(4):
         C.sh("git", "pull", "-q", "--rebase", check=False)
         if C.sh("git", "push", "-q", check=False).returncode == 0: break
