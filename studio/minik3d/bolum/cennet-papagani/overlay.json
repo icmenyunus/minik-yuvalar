@@ -1,0 +1,13 @@
+{
+"labels":[
+[7.9,9.2,"ÖNCE SAĞLIK","#5BC8FF",0],
+[10.8,12.2,"AYRI AMA YAKIN","#FFC83A",0],
+[14.4,15.6,"ENİNE UZUN","#8BE36A",0],
+[17.5,18.5,"KEMİRİLECEK DAL","#FF9A3C",0],
+[20.1,21.3,"RENKLİ TABAK","#8BE36A",0],
+[28.0,29.5,"YUVA = YUMURTA","#FF6B5E",0],
+[32.1,33.0,"YUVASIZ KAFES","#8BE36A",0]
+],
+"sfx":[[0.15,"bad"],[4.4,"bad"],[8.1,"pop"],[11.0,"thump"],[14.4,"thump"],[17.5,"pop"],[18.0,"tick"],[18.65,"pop"],[18.85,"pop"],[23.0,"splash"],[23.4,"splash"],[25.0,"chime"],[26.95,"pop"],[28.45,"bad"],[31.6,"thump"],[32.2,"pop"],[33.4,"chime"]],
+"kapak":{"satir":["PAPAĞANIN","YALNIZ MI?!","İLK ADIM ŞAŞIRTACAK"],"renk":"#5CC96B","t":1.7,"kaydir":-0.13}
+}
