@@ -12,7 +12,7 @@ concurrency: { group: avel3d-oto, cancel-in-progress: false }
 jobs:
   yaz:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 330
     outputs: { bolum: '${{ steps.y.outputs.bolum }}', video: '${{ steps.y.outputs.video }}' }
     steps:
       - uses: actions/checkout@v4

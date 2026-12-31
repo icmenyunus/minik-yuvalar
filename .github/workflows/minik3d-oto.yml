@@ -1,0 +1,56 @@
+name: minik3d-oto
+run-name: "Minik 3D otomatik · ${{ inputs.video || 'sıradaki video' }}"
+# [CHANGED] Gece üretimi (uret) bitince sıradaki Minik videosunun 3D sürümünü yazar, çeker, 2D'nin yerine koyar.
+# Herhangi bir adım olmazsa 2D sürüm yayında kalır. Elle başlatıp video id verilirse deneme olur: sıraya konmaz, "onizleme-<bolum>" dalına gider.
+on:
+  workflow_run: { workflows: [uret], types: [completed] }
+  workflow_dispatch:
+    inputs:
+      video: { description: 'Deneme için video id (boş = sıradaki, sıraya konur)', required: false }
+permissions: { contents: write, issues: write }
+concurrency: { group: minik3d-oto, cancel-in-progress: false }
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    outputs: { bolum: '${{ steps.y.outputs.bolum }}', video: '${{ steps.y.outputs.video }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          npm install -g --silent @anthropic-ai/claude-code; pip install -q certifi
+          cd studio/minik3d && for i in 1 2 3; do timeout -k 10 240 bash kur.sh jako && exit 0; done; exit 1
+      - id: y
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEO: ${{ inputs.video }}
+          KANAL: minik
+        run: |
+          git config user.name minik-bot; git config user.email bot@users.noreply.github.com
+          python cloud/avel3d_yaz.py yaz "$VIDEO"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: kontrol, path: studio/minik3d/kontrol.jpg, retention-days: 7, if-no-files-found: ignore }
+  cek:
+    needs: yaz
+    if: needs.yaz.outputs.bolum != ''
+    uses: ./.github/workflows/avel3d.yml
+    with: { bolum: '${{ needs.yaz.outputs.bolum }}', motor: minik3d }
+  sirala:
+    needs: [yaz, cek]
+    if: needs.yaz.outputs.bolum != '' && !inputs.video
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - env: { KANAL: minik, GH_TOKEN: '${{ github.token }}', B: '${{ needs.yaz.outputs.bolum }}', V: '${{ needs.yaz.outputs.video }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          git config user.name minik-bot; git config user.email bot@users.noreply.github.com
+          git fetch -q origin "onizleme-$B" && mkdir -p /tmp/o && git show "FETCH_HEAD:video.mp4" > /tmp/o/video.mp4 && git show "FETCH_HEAD:kapak.png" > /tmp/o/kapak.png
+          python3 cloud/avel3d_yaz.py sirala "$V" /tmp/o
