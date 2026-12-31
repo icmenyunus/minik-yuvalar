@@ -12425,7 +12425,7 @@
    "date": "2027-01-02",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-31T13:15:46",
+   "updated": "2026-12-31T15:03:20",
    "script": "[confident] Avel diyo ki: \"Saçımı ne kadar sık kestirirsem o kadar hızlı uzar.\" Uzasın diye iki haftada bir berbere koşuyo…\n\n[annoyed] Olum mal mısın? Makas uçta, saçı uzatan kök derinin altında, haberi bile olmuyo.\n\nBak şimdi, saç kökten uzuyo, ayda ortalama bir santim. [serious] Hızını genetik, yaş ve sağlık etkiliyo.\n\n[curious] Peki niye öyle sanılıyo? [confident] Yıpranmış uçlar gidince saç daha dolgun ve canlı duruyo.\n\n[dramatic] Çatallanan uçlar kırılıp boyundan götürebiliyo. [mysterious] Arada uç aldırmak uzunluğu korumana yardım ediyo.\n\nKural basit: uzatıyosan yıprandıkça uç aldır. [serious] Saçını yıpratma, çok dökülüyosa doktora görün.\n\n[excited] Uzasın diye berbere koşan avellere at gitsin.",
    "plan": {
     "hook": [
@@ -12630,7 +12630,9 @@
    },
    "release": "v-av-1231130930-99",
    "caption": "\"Saçımı ne kadar sık kestirirsem o kadar hızlı uzar\" ✂️\nUzatacağım diye berberden çıkmayan arkadaşına gönder 👇\n\nSık kestirmek saçı daha hızlı uzatır mı? Uzatmaz. Saç kökten uzar, makas ise sadece uca dokunur.\n\nÇatallanan ve yıpranan uçlar kırılmaya yol açabilir. Arada uç aldırmak uzama hızını artırmaz ama uzunluğu korumaya yardımcı olabilir.\n\nSen de böyle mi biliyodun? Yorumlara yaz 👇\n\n#avel #saçbakımı #saçuzatma #berber #doğrubilinenyanlışlar",
-   "issue": 64
+   "issue": 64,
+   "ucboyut": "cekiliyor",
+   "ucboyutNot": ""
   },
   {
    "id": "mk-1231130930-100",
