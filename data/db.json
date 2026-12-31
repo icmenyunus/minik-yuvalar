@@ -12645,7 +12645,7 @@
    "date": "2027-01-02",
    "time": "18:15",
    "hookType": "ters",
-   "updated": "2026-12-31T13:42:38",
+   "updated": "2026-12-31T13:55:20",
    "script": "[curious] Tek cennet papağanına ikinci bir kafes al.\n[worried] Sürüye alışkındır, tek kalınca bağırabilir.\n[calm] Geri saralım.\n[serious] Yenisi hasta olabilir, o yüzden veterinere göster.\n[gentle] Kavga edebilirler, o yüzden kafesleri yan yana koy.\n[confident] Uçmayı severler, o yüzden anlaşınca geniş kafese al.\n[cheerful] Kemirmeyi severler, o yüzden doğal dallar as.\n[warm] Tohum yetmez, o yüzden pelet ve biber ver.\n[cheerful] Yıkanmayı severler, o yüzden sığ su koy.\n[excited] İşte şimdi mutlu bir cennet papağanı!\n[worried] Ama yumuşak uyku yuvası yumurtlamayı tetikleyebilir.\n[calm] Geri saralım.\n[gentle] Yuvayı çıkar, yüksek bir tünek yeter.\n[whispers] Şimdi iki arkadaş huzurla uyuyor.\n[warm] Bunu evinde cennet papağanı olan ya da almayı düşünen arkadaşına gönder!",
    "post": {
     "ig": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Tek başına, ilgisiz bir hayat ve yumuşak uyku yuvası\n✅ Kontrollü tanıştırılan bir arkadaş ve geniş kafes\n✅ Doğal dallar, pelet yem, taze sebze, sığ banyo kabı\nHer çift anlaşmaz; tanıştırırken acele etme ve gözlemle.\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki tek mi, arkadaşı var mı? Yorumlara yaz 👇\nYarın: Neocaridina karides\n\n#minikyuvalar #cennetpapağanı #sevdapapağanı #papağanbakımı #evcilhayvan",
@@ -12667,11 +12667,12 @@
     "twist": "Cennet papağanlarından biri yumuşak uyku yuvasına girip kağıt şeritleri taşır ve girişte diğerine gagasını açarak yuvayı savunur. Geri sarınca yuva çıkarılır, yerine yüksek bir tünek kalır ve ikisi yan yana uyur.",
     "env": "Aydınlık bir salon: koltuk, kitaplık, saksı bitkisi ve perdeli pencere. Kafes sağlam bir sehpada, doğrudan güneş ve cereyandan uzakta, göz hizasına yakın durur."
    },
-   "release": "v-mk-1231130930-100",
+   "release": "v3d-mk-1231130930-100",
    "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n\n❌ Tek başına, ilgisiz bir hayat ve yumuşak uyku yuvası\n✅ Kontrollü tanıştırılan bir arkadaş ve geniş kafes\n✅ Doğal dallar, pelet yem, taze sebze, sığ banyo kabı\nHer çift anlaşmaz; tanıştırırken acele etme ve gözlemle.\n\nKaydet, hayvanı olan arkadaşına gönder.\nSeninki tek mi, arkadaşı var mı? Yorumlara yaz 👇\nYarın: Neocaridina karides\n\n#minikyuvalar #cennetpapağanı #sevdapapağanı #papağanbakımı #evcilhayvan",
    "issue": 65,
-   "ucboyut": "cekiliyor",
-   "ucboyutNot": ""
+   "ucboyut": "tamam",
+   "ucboyutNot": "",
+   "release2d": "v-mk-1231130930-100"
   }
  ],
  "topics": [
