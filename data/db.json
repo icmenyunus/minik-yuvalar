@@ -12410,6 +12410,32 @@
    "caption": "Her gün yeni bir evcil hayvan, doğru yuvasıyla. Takip et.\n❌ Boş kafes, yapacak hiçbir şey yok\n✅ Kemirmelik oyuncak, yiyecek arama oyunu, dallar, pelet ve taze sebze\n🩺 Tüy yolmanın sağlıkla ilgili nedenleri de olabilir, veterinere danış.\nKaydet, hayvanı olan arkadaşına gönder.\nSen odadan çıkınca seninki ne yapıyor? Yorumlara yaz 👇\nYarın: Cennet papağanı\n#minikyuvalar #jakopapağanı #papağan #papağanbakımı #evcilhayvan",
    "issue": 63,
    "ucboyut": "cekiliyor"
+  },
+  {
+   "id": "av-1231130930-99",
+   "channel": "avel",
+   "no": 65,
+   "title": "Saçı sık kestirmek daha hızlı uzatır mı?",
+   "category": "vücut / kişisel bakım",
+   "topicId": "avel-n4-1223",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2027-01-02",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-1231130930-100",
+   "channel": "minik",
+   "no": 35,
+   "title": "Cennet papağanı",
+   "category": "Cennet papağanı",
+   "topicId": "mkt-31",
+   "notes": "Kanca: Tek başına alınmış\nOrtam: Salon\nYedek konu",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2027-01-02",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15849,8 +15875,9 @@
    "order": 3,
    "title": "Cennet papağanı",
    "category": "Cennet papağanı",
-   "status": "bekliyor",
-   "notes": "Kanca: Tek başına alınmış\nOrtam: Salon\nYedek konu"
+   "status": "secildi",
+   "notes": "Kanca: Tek başına alınmış\nOrtam: Salon\nYedek konu",
+   "videoId": "mk-1231130930-100"
   },
   {
    "id": "mkt-32",
@@ -16165,9 +16192,10 @@
    "channel": "avel",
    "title": "Saçı sık kestirmek daha hızlı uzatır mı?",
    "category": "vücut / kişisel bakım",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "order": 4
+   "order": 4,
+   "videoId": "av-1231130930-99"
   },
   {
    "id": "avel-n5-1223",
