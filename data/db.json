@@ -12706,7 +12706,7 @@
    "date": "2027-01-03",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2027-01-01T21:46:05",
+   "updated": "2027-01-01T21:48:14",
    "script": "[confident] Avel diyo ki: \"Kartı kapatırsam kredi notum yükselir.\" [mischievously] Makası alıyo, kartı ortadan kesiyo…\n\n[annoyed] Olum mal mısın? Kapatmak notu uçurmaz, düşürebilir bile. Sonra kredi isterken canın yanabilir.\n\n[serious] Bak şimdi, kartı kapatınca toplam limitin azalıyo. Başka kartta borcun varsa limitin daha dolu görünüyo.\n\n[curious] Kartı kesince borç da silinmiyo. [sighs] Kalan taksitleri yine ödüyosun.\n\n[mysterious] Eski kartın, yıllardır nasıl ödediğini gösteriyo. [dramatic] Notta en ağır basan da ödeme alışkanlığın.\n\nKural basit: Borcunu zamanında öde. Limitini dibine kadar doldurma. [serious] Aidat yakıyosa önce bankadan aidatsız kart iste.\n\n[chuckles] Kartını iptal etmeye hazırlanan diğer avellere at gitsin.",
    "plan": {
     "hook": [
@@ -12909,7 +12909,9 @@
     "tt_desc": "Kredi kartını kapatınca kredi notu yükselir mi? Her zaman değil, düşebilir bile. Makası almadan önce limitine ve borcuna bak.",
     "tt_tags": "#kredinotu #kredikartı #findeks #para",
     "notes": "Kaynaklar: [HangiKredi, kredi notu neden düşer](https://www.hangikredi.com/bilgi-merkezi/kredi-notu-neden-duser/), [Sözcü, kullanmadığı kartı kapatanlar](https://www.sozcu.com.tr/kullanmadigi-kredi-kartini-kapatanlar-yandi-p280487), [Hesapkurdu, kredi notu nasıl hesaplanır](https://www.hesapkurdu.com/kredi-notu/rehber/kredi-notu-nasil-hesaplanir)"
-   }
+   },
+   "release": "v-av-0101214122-101",
+   "caption": "\"Kartı kapatırsam kredi notum yükselir\" 💳✂️\nKartını iptal etmeye hazırlanan arkadaşına gönder 👇\n\nKredi kartını kapatınca kredi notu yükselir mi? Kendiliğinden yükselmesini bekleme, bazı durumlarda düşebilir.\n\nToplam limitin azalır. Başka borcun varsa limit kullanım oranın yükselir. Kalan borç ve taksitler de silinmez.\n\nEtkisi herkesin durumuna göre değişir. Kapatmadan önce borcuna ve limitine bak.\n\nSen de böyle mi biliyodun? Yorumlara yaz 👇\n\n#avel #kredinotu #kredikartı #findeks #paratüyoları"
   },
   {
    "id": "mk-0101214122-102",
