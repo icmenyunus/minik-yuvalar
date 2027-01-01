@@ -12706,7 +12706,210 @@
    "date": "2027-01-03",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2027-01-01T21:41:24"
+   "updated": "2027-01-01T21:46:05",
+   "script": "[confident] Avel diyo ki: \"Kartı kapatırsam kredi notum yükselir.\" [mischievously] Makası alıyo, kartı ortadan kesiyo…\n\n[annoyed] Olum mal mısın? Kapatmak notu uçurmaz, düşürebilir bile. Sonra kredi isterken canın yanabilir.\n\n[serious] Bak şimdi, kartı kapatınca toplam limitin azalıyo. Başka kartta borcun varsa limitin daha dolu görünüyo.\n\n[curious] Kartı kesince borç da silinmiyo. [sighs] Kalan taksitleri yine ödüyosun.\n\n[mysterious] Eski kartın, yıllardır nasıl ödediğini gösteriyo. [dramatic] Notta en ağır basan da ödeme alışkanlığın.\n\nKural basit: Borcunu zamanında öde. Limitini dibine kadar doldurma. [serious] Aidat yakıyosa önce bankadan aidatsız kart iste.\n\n[chuckles] Kartını iptal etmeye hazırlanan diğer avellere at gitsin.",
+   "plan": {
+    "hook": [
+     "KARTI KAPATIRSAM",
+     "NOTUM YÜKSELİR!"
+    ],
+    "hook_face": "smug",
+    "hook_chip": [
+     "makas",
+     "MAKAS HAZIR"
+    ],
+    "olum": {
+     "chip": [
+      "NOT DÜŞEBİLİR",
+      "red",
+      "x"
+     ],
+     "bottom": [
+      "kredi",
+      "KREDİ İSTERKEN DİKKAT",
+      "amber"
+     ]
+    },
+    "facts": [
+     {
+      "label": "LİMİT KÜÇÜLÜYO",
+      "chips": [
+       [
+        "kapatınca",
+        "KART GİTTİ",
+        "dark"
+       ],
+       [
+        "limitin",
+        "TOPLAM LİMİT AZALDI",
+        "amber"
+       ],
+       [
+        "dolu",
+        "DOLULUK ARTTI",
+        "red",
+        "x"
+       ]
+      ],
+      "prop": {
+       "name": "karti_kapatinca_kredi_no_s1",
+       "args": {}
+      }
+     },
+     {
+      "label": "BORÇ DURUYO",
+      "chips": [
+       [
+        "borç",
+        "BORÇ SİLİNMEZ",
+        "red",
+        "x"
+       ],
+       [
+        "taksit",
+        "TAKSİTLER DEVAM",
+        "amber"
+       ]
+      ],
+      "prop": {
+       "name": "karti_kapatinca_kredi_no_s2",
+       "args": {}
+      }
+     },
+     {
+      "label": "ÖDEME GEÇMİŞİ",
+      "chips": [
+       [
+        "eski",
+        "ESKİ KART = GEÇMİŞ",
+        "dark"
+       ],
+       [
+        "ödeme",
+        "EN AĞIR BASAN: ÖDEME",
+        "green",
+        "check"
+       ]
+      ],
+      "prop": {
+       "name": "karti_kapatinca_kredi_no_s3",
+       "args": {}
+      }
+     }
+    ],
+    "rule": [
+     [
+      "zamanında",
+      "1) ZAMANINDA ÖDE"
+     ],
+     [
+      "limitini",
+      "2) LİMİTİ DOLDURMA"
+     ],
+     [
+      "aidat",
+      "3) AİDATSIZ KART SOR"
+     ]
+    ],
+    "end": [
+     "KARTINI KESEN",
+     "AVELLERE",
+     "AT GİTSİN"
+    ],
+    "cover": {
+     "theme": "purple",
+     "l1": "KARTI KAPATIRSAM",
+     "l2": "NOTUM YÜKSELİR!",
+     "face": "shock",
+     "tag": "SEN DE YAPIYOSUN",
+     "top": "MAKAS ELİNDE Mİ?",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    "acts": [
+     {
+      "p": 1,
+      "at": "avel",
+      "do": "explain",
+      "dur": 2.2,
+      "face": "smug",
+      "prop": false
+     },
+     {
+      "p": 1,
+      "at": "makas",
+      "do": "show",
+      "dur": 1.2,
+      "face": "happy",
+      "prop": true
+     },
+     {
+      "p": 1,
+      "at": "kesiyo",
+      "do": "thumbs_up",
+      "dur": 1.4,
+      "face": "wink",
+      "prop": true
+     },
+     {
+      "p": 2,
+      "at": "olum",
+      "do": "facepalm",
+      "dur": 2.0,
+      "face": "closed",
+      "prop": false
+     },
+     {
+      "p": 2,
+      "at": "kredi",
+      "do": "oops",
+      "dur": 1.8,
+      "face": "shock",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "kural",
+      "do": "point_up",
+      "dur": 1.6,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "limitini",
+      "do": "no_no",
+      "dur": 1.6,
+      "face": "neutral",
+      "prop": false
+     },
+     {
+      "p": 6,
+      "at": "aidat",
+      "do": "phone_call",
+      "dur": 2.0,
+      "face": "idea",
+      "prop": false
+     }
+    ],
+    "hook_prop": {
+     "name": "karti_kapatinca_kredi_no_kanca",
+     "args": {}
+    }
+   },
+   "post": {
+    "ig_desc": "\"Kartı kapatırsam kredi notum yükselir\" 💳✂️\nKartını iptal etmeye hazırlanan arkadaşına gönder 👇\n\nKredi kartını kapatınca kredi notu yükselir mi? Kendiliğinden yükselmesini bekleme, bazı durumlarda düşebilir.\n\nToplam limitin azalır. Başka borcun varsa limit kullanım oranın yükselir. Kalan borç ve taksitler de silinmez.\n\nEtkisi herkesin durumuna göre değişir. Kapatmadan önce borcuna ve limitine bak.\n\nSen de böyle mi biliyodun? Yorumlara yaz 👇",
+    "ig_tags": "#avel #kredinotu #kredikartı #findeks #paratüyoları",
+    "yt_title": "Kredi kartını kapatınca kredi notu yükselir mi? 💳 #shorts",
+    "yt_desc": "Kredi kartını kapatmak kredi notunu kendiliğinden yükseltmez. Toplam limit azaldığı için, başka borcu olanlarda limit kullanım oranı yükselebilir ve not bundan olumsuz etkilenebilir.\n\nKredi notunda ödeme alışkanlıkları en ağır basan unsurdur. Kartı kapatmak mevcut borcu veya kalan taksitleri ortadan kaldırmaz. Etki kişinin durumuna göre değişir.\n\nTakip et, kartını iptal etmeye hazırlanan arkadaşına gönder.\n\n#avel #kredinotu #kredikartı #shorts",
+    "yt_tags": "kredi notu, kredi kartı kapatma, kredi notu yükseltme, findeks, kredi kartı iptali, kredi kartı limiti, kredi notu neden düşer, kredi kartı borcu, shorts",
+    "yt_hashtags": "#avel #shorts #kredinotu #kredikartı #findeks #para",
+    "tt_desc": "Kredi kartını kapatınca kredi notu yükselir mi? Her zaman değil, düşebilir bile. Makası almadan önce limitine ve borcuna bak.",
+    "tt_tags": "#kredinotu #kredikartı #findeks #para",
+    "notes": "Kaynaklar: [HangiKredi, kredi notu neden düşer](https://www.hangikredi.com/bilgi-merkezi/kredi-notu-neden-duser/), [Sözcü, kullanmadığı kartı kapatanlar](https://www.sozcu.com.tr/kullanmadigi-kredi-kartini-kapatanlar-yandi-p280487), [Hesapkurdu, kredi notu nasıl hesaplanır](https://www.hesapkurdu.com/kredi-notu/rehber/kredi-notu-nasil-hesaplanir)"
+   }
   },
   {
    "id": "mk-0101214122-102",
