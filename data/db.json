@@ -16136,7 +16136,7 @@
   {
    "id": "mkt-04",
    "channel": "minik",
-   "order": 0,
+   "order": 1,
    "title": "Sokak kedisi (kış evi)",
    "category": "Sokak kedisi (kış evi)",
    "status": "bekliyor",
@@ -16405,7 +16405,7 @@
   {
    "id": "mkt-32",
    "channel": "minik",
-   "order": 1,
+   "order": 2,
    "title": "Akvaryum karidesi",
    "category": "Akvaryum karidesi",
    "status": "bekliyor",
@@ -16613,7 +16613,7 @@
   {
    "id": "mkt-r20357228",
    "channel": "minik",
-   "order": 2,
+   "order": 0,
    "title": "Sincap",
    "category": "Sincap",
    "status": "bekliyor",
