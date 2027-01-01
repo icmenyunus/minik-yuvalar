@@ -12692,6 +12692,32 @@
    "ucboyut": "tamam",
    "ucboyutNot": "",
    "release2d": "v-mk-1231130930-100"
+  },
+  {
+   "id": "av-0101214122-101",
+   "channel": "avel",
+   "no": 66,
+   "title": "Kartı kapatınca kredi notu yükselir mi?",
+   "category": "Para",
+   "topicId": "avel-v31",
+   "notes": "Kime gönderilir: Kartını iptal etmeye hazırlanan arkadaşına",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2027-01-03",
+   "time": "18:15"
+  },
+  {
+   "id": "mk-0101214122-102",
+   "channel": "minik",
+   "no": 36,
+   "title": "neocaridina karides",
+   "category": "neocaridina karides",
+   "topicId": "mkt-mxu589zg",
+   "notes": "",
+   "status": "uretiliyor",
+   "where": "cloud",
+   "date": "2027-01-03",
+   "time": "18:15"
   }
  ],
  "topics": [
@@ -15690,8 +15716,9 @@
    "title": "Kartı kapatınca kredi notu yükselir mi?",
    "category": "Para",
    "platform": "IG",
-   "status": "bekliyor",
-   "notes": "Kime gönderilir: Kartını iptal etmeye hazırlanan arkadaşına"
+   "status": "secildi",
+   "notes": "Kime gönderilir: Kartını iptal etmeye hazırlanan arkadaşına",
+   "videoId": "av-0101214122-101"
   },
   {
    "id": "avel-v32",
@@ -16287,9 +16314,10 @@
    "order": 4,
    "title": "neocaridina karides",
    "category": "neocaridina karides",
-   "status": "bekliyor",
+   "status": "secildi",
    "notes": "",
-   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"39edd2eacbe9f85c2caa3449d3615f0a\"}}\n"
+   "lastError": "untimeError: ElevenLabs 401: {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 30022. You have 196 credits remaining, while 316 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"39edd2eacbe9f85c2caa3449d3615f0a\"}}\n",
+   "videoId": "mk-0101214122-102"
   },
   {
    "id": "mkt-mxu59g1q",
