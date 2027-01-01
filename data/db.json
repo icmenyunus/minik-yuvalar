@@ -12098,12 +12098,12 @@
    "category": "Araba",
    "topicId": "avel-v30",
    "notes": "Kime gönderilir: Hep 100 liralık yakıt alan arkadaşına",
-   "status": "plan",
+   "status": "yayin",
    "where": "cloud",
    "date": "2027-01-01",
    "time": "18:15",
    "hookType": "inanis",
-   "updated": "2026-12-30T20:03:38",
+   "updated": "2027-01-01T18:15:12",
    "script": "[confident] Avel diyo ki: \"Depoyu ne kadar doldurursam araba o kadar çok yakar.\" [mischievously] Pompaya yanaşıyo, yine yüz liralık alıyo.\n\n[annoyed] Olum mal mısın? Ağırlıktan kaçıcam diye benzinlikten çıkamıyosun, vaktin gidiyo.\n\n[serious] Bak şimdi, elli litre benzin kabaca kırk kilo eder. [curious] Tüketime etkisi genelde yüzde bir civarı ya da daha az.\n\n[sighs] Yani dolu depo biraz yaktırıyo ama sen fark etmezsin bile. [sarcastic] Asıl farkı sert gaz, ani fren ve inik lastik yapıyo.\n\n[dramatic] Üstelik çoğu arabada yakıt pompası deponun içinde, yakıtla serinliyo. Sürekli dipte gezersen pompa yorulabiliyo.\n\nKural basit: Işığı bekleme, çeyreğin altına pek inme. [confident] Gaza da yumuşak bas.\n\n[laughs] Hep yüz liralık alan avellere at gitsin.",
    "plan": {
     "hook": [
@@ -12332,7 +12332,11 @@
    "issue": 61,
    "ucboyut": "tamam",
    "ucboyutNot": "",
-   "release2d": "v-av-1230191807-96"
+   "release2d": "v-av-1230191807-96",
+   "igId": "18121799903022081",
+   "igUrl": "https://www.instagram.com/reel/DhqFJCDS-Kk/",
+   "postedAt": "2027-01-01 18:15",
+   "error": ""
   },
   {
    "id": "mk-1230191807-97",
