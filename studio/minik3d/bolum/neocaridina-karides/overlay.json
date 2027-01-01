@@ -1,0 +1,17 @@
+{
+"labels":[
+[8.25,9.85,"DÖNGÜSÜ TAMAM","#5CD69A",0],
+[11.65,12.9,"YAVRU DOSTU","#3DC9C0",0],
+[14.75,15.9,"SAKLANACAK YER","#8BE36A",0],
+[17.35,18.35,"EN AZ 10 TANE","#FFC83A",0],
+[20.1,21.6,"AZ AZ YEMLE","#FF9A3C",0],
+[23.9,24.95,"BAKIRSIZ SEÇ","#FF6B5A",0],
+[33.1,35.1,"KABUK = MİNERAL","#5BC8FF",0],
+[36.2,38.4,"YENİ KABUK","#FF8A70",0]
+],
+"sfx":[
+[0.15,"pop"],[4.5,"bad"],[6.9,"splash"],[8.2,"pop"],[11.6,"pop"],[14.65,"pop"],[15.2,"pop"],[17.1,"pop"],[17.35,"pop"],[17.6,"pop"],
+[19.5,"splash"],[20.6,"pop"],[23.9,"tick"],[25.1,"chime"],[27.15,"tick"],[30.4,"bad"],[32.4,"pop"],[34.0,"chime"],[36.2,"chime"]
+],
+"kapak":{"satir":["KARİDESİN","KAVANOZDA MI?!","GÖRÜNDÜĞÜ KADAR KOLAY DEĞİL"],"renk":"#3DC9C0","t":0.3,"kaydir":-0.09}
+}
