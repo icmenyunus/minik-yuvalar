@@ -16832,6 +16832,26 @@
    "status": "bekliyor",
    "notes": "İzleyici isteği\nKanca: Kanatlarını açamadığı dar kafes\nOrtam: Salon\nMacaw",
    "requests": 2
+  },
+  {
+   "id": "mkt-r35151736",
+   "channel": "minik",
+   "order": 45,
+   "title": "Kedi balığı",
+   "category": "Kedi balığı",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
+  },
+  {
+   "id": "mkt-r48479485",
+   "channel": "minik",
+   "order": 46,
+   "title": "Piton",
+   "category": "Piton",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği",
+   "requests": 1
   }
  ],
  "settings": {
@@ -19052,7 +19072,7 @@
     "ch": "minik",
     "user": "yuswf_7",
     "text": "Kedi balığı",
-    "reply": "Kedi yavrusu videomuz zaten yayında 🐾 4 gün önce paylaştık, profilimizde bulabilirsin!",
+    "reply": "Harika fikir! Kedi balığı listemize eklendi 🐾 Gelince kaçırmamak için takipte kal!",
     "new": false
    },
    {
@@ -19156,7 +19176,7 @@
     "ch": "minik",
     "user": "hazelnut_chucky",
     "text": "Jako papağan olsunnnnnnnnnnnnnnn❤️",
-    "reply": "Sultan papağanı için video hazırladık bile 🐾 6 gün önce paylaştık, profilimize göz at!",
+    "reply": "Jako papağanı için video hazırladık bile 🐾 Profilimize göz at!",
     "new": false
    },
    {
@@ -19228,7 +19248,7 @@
     "ch": "minik",
     "user": "ugurrfalan",
     "text": "Piton yılanı",
-    "reply": "Mısır yılanı için video hazırladık bile 🐾 Dün paylaştık, profilimize göz at!",
+    "reply": "Not aldık! Piton videosu listede 🐾 Takipte kal, gelince görürsün!",
     "new": false
    },
    {
@@ -19276,7 +19296,7 @@
     "ch": "minik",
     "user": "ahmet_furkan_sahsn",
     "text": "Köpek balığı lütfen pagesius türü",
-    "reply": "Köpek yavrusu videomuz zaten yayında 🐾 2 gün önce paylaştık, profilimizde bulabilirsin!",
+    "reply": "Köpek balığı videomuz zaten yayında 🐾 Profilimizde bulabilirsin!",
     "new": false
    },
    {
@@ -19332,7 +19352,7 @@
     "ch": "minik",
     "user": "batu_akcy_35",
     "text": "ara papağanı",
-    "reply": "Sultan papağanı videomuz zaten yayında 🐾 7 gün önce paylaştık, profilimizde bulabilirsin!",
+    "reply": "Ara papağanı sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
     "new": false
    },
    {
@@ -19436,7 +19456,7 @@
     "ch": "minik",
     "user": "arda_ogn",
     "text": "Karides yemiyor",
-    "reply": "Kiraz karidesi videomuz zaten yayında 🐾 7 gün önce paylaştık, profilimizde bulabilirsin!",
+    "reply": "(yanlış cevap silindi)",
     "new": false
    },
    {
@@ -19444,7 +19464,7 @@
     "ch": "minik",
     "user": "alperkgn4531",
     "text": "Jako papağanı",
-    "reply": "Sultan papağanı videomuz zaten yayında 🐾 12 gün önce paylaştık, profilimizde bulabilirsin!",
+    "reply": "Jako papağanı videomuz zaten yayında 🐾 Profilimizde bulabilirsin!",
     "new": false
    }
   ],
