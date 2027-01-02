@@ -105,7 +105,7 @@ def watch(hours=5.2):
             if 8 <= now.hour <= 23 and now.minute >= 5 and ("cm" + key) not in fired:   # [CHANGED] saatte bir yorum yanıtları
                 fired.add("cm" + key)
                 try:
-                    import comments
+                    import comments, importlib; importlib.reload(comments)   # [FIX] kod düzeltmesi bekçi yeniden başlamadan geçerli olsun
                     with GIT: comments.run()
                 except Exception: traceback.print_exc()
             if now.hour in (2, 14) and now.minute < 30 and key not in fired:   # üretim zamanı

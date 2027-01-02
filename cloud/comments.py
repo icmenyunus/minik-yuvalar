@@ -1,8 +1,9 @@
 """[CHANGED] Yorumlara otomatik yanıt (Minik Yuvalar): izleyici bir hayvan isterse
-  • o hayvanın videosu paylaşıldıysa → "videomuz yayında, X gün önce paylaştık"
+  • o hayvanın videosu paylaşıldıysa → "videomuz yayında, profilimizde"
   • sıradaysa → "yaklaşık N gün içinde geliyor" / "21 Aralık'ta yayında"
   • listede yoksa → konulara ekler (en sona, not: izleyici isteği) ve "listeye ekledik" der.
-Sadece hayvan isteği gibi görünen kısa yorumlara yanıt verir; sohbet yorumlarına dokunmaz.
+[CHANGED] Yorumdaki HER kelime hayvan adı ya da istek kelimesi (yap, gelsin, lütfen…) değilse yanıt vermez: "karides yemiyor" istek değildir.
+Özel tür, genel türden önce gelir: "jako papağanı" → Jako, sultan papağanı değil.
 Her yoruma bir kez, tur başına en fazla MAX yanıt (spam sayılmasın). Kayıt: db["comments"].
 Kullanım: python cloud/comments.py [--dry]"""
 import datetime, hashlib, json, math, os, re, sys, urllib.parse
@@ -18,26 +19,41 @@ MEDIA = 12          # son kaç videonun yorumlarına bakılır
 
 # kök (yorumda geçen hâli) → görünen ad. Uzun kökler önce denenir ("sultan papağan" > "papağan").
 ANIMALS = {
-    "kaplumbağ": "Kaplumbağa", "su kaplumbağ": "Su kaplumbağası", "papağan": "Papağan", "sultan papağan": "Sultan papağanı",
-    "jako": "Jako papağanı", "muhabbet kuş": "Muhabbet kuşu", "kanarya": "Kanarya", "güvercin": "Güvercin", "baykuş": "Baykuş",
-    "kedi": "Kedi", "yavru kedi": "Yavru kedi", "köpek": "Köpek", "köpeğ": "Köpek", "hamster": "Hamster", "tavşan": "Tavşan",
+    "kaplumbağa": "Kaplumbağa", "su kaplumbağa": "Su kaplumbağası", "kara kaplumbağa": "Kara kaplumbağası", "papağan": "Papağan", "sultan papağan": "Sultan papağanı",
+    "jako": "Jako papağanı", "jako papağan": "Jako papağanı", "cennet papağan": "Cennet papağanı", "ara papağan": "Ara papağanı", "muhabbet kuş": "Muhabbet kuşu", "kanarya": "Kanarya", "güvercin": "Güvercin", "baykuş": "Baykuş",
+    "kedi": "Kedi", "yavru kedi": "Kedi yavrusu", "kedi yavru": "Kedi yavrusu", "kedi balığ": "Kedi balığı", "köpek": "Köpek", "köpeğ": "Köpek",
+    "yavru köpek": "Köpek yavrusu", "köpek yavru": "Köpek yavrusu", "köpek balığ": "Köpek balığı", "köpekbalığ": "Köpek balığı", "fil": "Fil", "keklik": "Keklik", "koi": "Koi", "hamster": "Hamster", "tavşan": "Tavşan",
     "ginepig": "Ginepig", "gine domuz": "Ginepig", "kobay": "Ginepig", "çinçilla": "Çinçilla", "şinşila": "Çinçilla", "degu": "Degu",
-    "gerbil": "Gerbil", "fare": "Süs faresi", "sıçan": "Sıçan", "kirpi": "Kirpi", "sincap": "Sincap", "gelincik": "Gelincik",
+    "gerbil": "Gerbil", "fare": "Süs faresi", "sıçan": "Sıçan", "kirpi": "Kirpi", "cüce kirpi": "Cüce kirpi", "sincap": "Sincap", "gelincik": "Gelincik",
     "japon balığ": "Japon balığı", "beta": "Beta balığı", "lepistes": "Lepistes", "moli": "Moli balığı", "melek balığ": "Melek balığı",
-    "oscar": "Oscar balığı", "tetra": "Tetra balığı", "discus": "Discus balığı", "vatoz": "Vatoz", "karides": "Karides",
+    "oscar": "Oscar balığı", "tetra": "Tetra balığı", "discus": "Discus balığı", "vatoz": "Vatoz", "karides": "Karides", "kiraz karides": "Kiraz karidesi", "neocaridina": "Neocaridina karides",
     "yengeç": "Yengeç", "ahtapot": "Ahtapot", "denizanası": "Denizanası", "aksolotl": "Aksolotl", "axolotl": "Aksolotl",
-    "semender": "Semender", "kurbağa": "Kurbağa", "iguana": "İguana", "bukalemun": "Bukalemun", "gekko": "Gekko",
-    "kertenkele": "Kertenkele", "sakallı ejder": "Sakallı ejder", "ejderha": "Sakallı ejder", "yılan": "Yılan", "piton": "Piton",
-    "akrep": "Akrep", "tarantula": "Tarantula", "örümcek": "Örümcek", "karınca": "Karınca çiftliği", "salyangoz": "Salyangoz",
+    "semender": "Semender", "kurbağa": "Kurbağa", "iguana": "İguana", "bukalemun": "Bukalemun", "gekko": "Gekko", "gecko": "Gekko", "leopar gekko": "Leopar gekko", "leopar gecko": "Leopar gekko", "crested gecko": "Crested gecko", "crested gekko": "Crested gecko",
+    "kertenkele": "Kertenkele", "sakallı ejder": "Sakallı ejder", "ejderha": "Sakallı ejder", "yılan": "Yılan", "mısır yılan": "Mısır yılanı", "piton": "Piton", "piton yılan": "Piton",
+    "akrep": "Akrep", "tarantula": "Tarantula", "örümcek": "Örümcek", "örümceğ": "Örümcek", "zıplayan örümcek": "Zıplayan örümcek", "zıplayan örümceğ": "Zıplayan örümcek", "karınca": "Karınca çiftliği", "salyangoz": "Salyangoz", "akhatina": "Akhatina salyangozu", "akhatina salyangoz": "Akhatina salyangozu", "elma salyangoz": "Elma salyangozu",
     "peygamber deve": "Peygamber devesi", "mantis": "Peygamber devesi", "uğur böceğ": "Uğur böceği", "arı": "Arı",
     "tavuk": "Tavuk", "civciv": "Civciv", "ördek": "Ördek", "kaz": "Kaz", "hindi": "Hindi", "bıldırcın": "Bıldırcın",
     "tavus": "Tavus kuşu", "keçi": "Keçi", "kuzu": "Kuzu", "koyun": "Koyun", "inek": "İnek", "buzağı": "Buzağı",
     "midilli": "Midilli", "eşek": "Eşek", "alpaka": "Alpaka", "lama": "Lama", "domuz": "Mini domuz", "tilki": "Tilki",
     "rakun": "Rakun", "maymun": "Maymun", "kapibara": "Kapibara", "sugar glider": "Şeker planör", "şeker planör": "Şeker planör",
 }
-# "arı", "kaz" gibi kısa kökler yalnızca kelime başında sayılır ("at" bilerek yok: "takip at" gibi yorumlar)
-SHORT = {k for k in ANIMALS if len(k) <= 4}
-WANT = ("yap", "gelsin", "ister", "lütfen", "rica", "bekli", "sıra", "olsun", "çeker", "anlatır", "?")
+# [CHANGED] özel tür → genel tür: "papağan" isteyene bütün papağan videoları uyar; "jako papağanı" isteyene sadece Jako
+PARENT = {"Sultan papağanı": "Papağan", "Jako papağanı": "Papağan", "Cennet papağanı": "Papağan", "Ara papağanı": "Papağan",
+          "Su kaplumbağası": "Kaplumbağa", "Kara kaplumbağası": "Kaplumbağa", "Kedi yavrusu": "Kedi", "Köpek yavrusu": "Köpek",
+          "Kiraz karidesi": "Karides", "Neocaridina karides": "Karides", "Leopar gekko": "Gekko", "Crested gecko": "Gekko",
+          "Mısır yılanı": "Yılan", "Piton": "Yılan", "Zıplayan örümcek": "Örümcek", "Cüce kirpi": "Kirpi",
+          "Akhatina salyangozu": "Salyangoz", "Elma salyangozu": "Salyangoz"}
+FISH = {"Lepistes", "Tetra balığı", "Moli balığı", "Vatoz", "Oscar balığı", "Discus balığı", "Beta balığı", "Koi"}   # "lepistes balığı" da denir
+SUFFIX = r"(?:n?[iu]n?|s[iu]n?|y[iu]|l[ae]r(?:[iu]n?)?|n?[ae]|y[ae]|k|g[iu]|c[iu]k)?"   # kısa ek; "kazan", "filtre" hayvan sayılmaz
+# istek cümlesinde geçebilecek kelimeler (Türkçe karaktersiz hâlleri). Burada olmayan tek kelime bile varsa yorum sohbettir.
+FILLER = re.compile(r"(?:abi|abim|abla|kral|kralim|reis|hocam|bro|kanka|kardes|kardesim|ya|da|de|bide|bir|bi|artik|aq|lutfen|lutfenn|rica|ederim|ederiz|acil|"
+                    r"evcil|minik|siradaki|sirada|sira|sonraki|simdi|hakkinda|icin|icinde|bilgi|istiyorum|istiyoruz|isterim|isteriz|istek|bekliyorum|bekliyoruz|"
+                    r"gel|gelsin|gelir|gelirmi|gelebilir|gelebilirmi|olsun|olur|olurmu|olabilir|olabilirmi|varmi|mi|mu|misin|misiniz|musun|musunuz|"
+                    r"yap|yapin|yapiniz|yapsana|yapsaniz|yapsaniza|yaparmisin|yaparmisiniz|yapar|yaparsan|yaparsaniz|yapabilir|yapabilirmisin|yapabilirmisiniz|"
+                    r"ceker|cekermisin|cek|ceksene|anlat|anlatir|anlatirmisin|hazirla|video|videosu|videosunu|videoda|videonu|videodu|videolari|"
+                    r"kafes|kafesi|akvaryum|akvaryumu|teraryum|teraryumu|terraryum|yuva|yuvasi|duzeni|ortami|bakimi|takipteyim|tesekkurler|\d+)")
+HAKK = {"hakinda"}   # words() çift harfi teke indirir
+ASCII = str.maketrans("çğıöşüâî", "cgiosuai")
 
 
 def norm(s):
@@ -45,21 +61,27 @@ def norm(s):
     return re.sub(r"[^\wçğıöşü? ]+", " ", s).strip()
 
 
-def find_animal(text):
-    t = " " + norm(text) + " "
-    for k in sorted(ANIMALS, key=len, reverse=True):
-        if k in SHORT:
-            if re.search(rf"(?<![\wçğıöşü]){re.escape(k)}[a-zçğıöşü]{{0,4}}(?![\wçğıöşü])", t): return k
-        elif k in t:
-            return k
-    return None
+def words(s):
+    """Türkçe karakter ve harf uzatması farkını siler: "Papagannn" = "papağan" """
+    return [re.sub(r"(.)\1+", r"\1", w.translate(ASCII)) for w in norm(s).replace("?", " ").split()]
 
 
-def is_request(text, key):
-    t = norm(text); words = t.split()
-    if len(words) > 10: return False                     # uzun yorum = sohbet
-    if len(words) <= 3: return True                      # "kaplumbağa", "papağan lütfen"
-    return any(w in t + " " for w in WANT)
+def locate(text):
+    """→ (hayvan adı, geriye kalan kelimeler); birden çok uyuşmada en çok kelimeli, sonra en uzun kök kazanır"""
+    t = words(text)
+    for k in sorted(ANIMALS, key=lambda k: (len(k.split()), len(k)), reverse=True):
+        kk = words(k); n = len(kk)
+        for i in range(len(t) - n + 1):
+            if t[i:i + n - 1] == kk[:-1] and re.fullmatch(re.escape(kk[-1]) + SUFFIX, t[i + n - 1]): return ANIMALS[k], t[:i] + t[i + n:]
+    return None, t
+
+
+def find_request(text):
+    """yorum açıkça tek bir hayvanın videosunu istiyorsa hayvanın adı, değilse None"""
+    name, rest = locate(re.sub(r"\bvar m[ıi]\b", "varmi", norm(text)))   # "papağanım var" sohbet, "papağan var mı" istek
+    if not name: return None
+    if name in FISH: rest = [w for w in rest if not w.startswith("balig") and w != "balik"]
+    return name if all(w in HAKK or FILLER.fullmatch(w) for w in rest) else None
 
 
 def clean_title(s):
@@ -67,15 +89,11 @@ def clean_title(s):
     return re.sub(r"\s*\d+$", "", s).strip()
 
 
-def matches(key, s):
-    t = " " + norm(s)
-    return (" " + key) in t if key in SHORT else key in t      # [FIX] kısa kök başka kelimenin içinde eşleşmesin
-
-
-def when(day):
-    try: d = (C.now().date() - datetime.date.fromisoformat(day[:10])).days
-    except Exception: return "daha önce"
-    return "bugün" if d <= 0 else "dün" if d == 1 else f"{d} gün önce"
+def matches(name, s):
+    """video/konu başlığı bu hayvanı anlatıyor mu (aynı tür ya da onun özel türü)"""
+    got = locate(s)[0]
+    if got == "Kaplumbağa": got = "Su kaplumbağası"      # adı sadece "Kaplumbağa" olan videomuz su kaplumbağası
+    return bool(got) and name in (got, PARENT.get(got))
 
 
 EK = ["", "'ta", "'ta", "'ta", "'da", "'ta", "'da", "'da", "'ta", "'de", "'de", "'da", "'ta"]   # Ocak'ta … Aralık'ta
@@ -89,18 +107,17 @@ def pick(cid, options):
 BUMP = []   # bu turda tekrar istenen konular (kayıtta "requests" sayısı artar)
 
 
-def answer(db, ch, key, cid, user, media_title):
+def answer(db, ch, name, cid, user, media_title):
     """→ (yanıt metni, yeni konu ya da None) ; aynı hayvanın videosunun altındaysa None"""
-    if media_title and matches(key, media_title): return None, None
-    name = ANIMALS[key]
+    if media_title and matches(name, media_title): return None, None
     vids = sorted([v for v in db["videos"] if v["channel"] == ch and v.get("status") == "yayin"
-                   and matches(key, v.get("category") or v.get("title"))], key=lambda v: v.get("postedAt") or v.get("date") or "")
+                   and matches(name, v.get("category") or v.get("title"))], key=lambda v: v.get("postedAt") or v.get("date") or "")
     if vids:
-        v = vids[-1]; t = clean_title(v.get("category") or v["title"]); w = when(v.get("postedAt") or v.get("date") or "")
-        return pick(cid, [f"{t} videomuz zaten yayında 🐾 {w[0].upper() + w[1:]} paylaştık, profilimizde bulabilirsin!",
-                          f"{t} için video hazırladık bile 🐾 {w[0].upper() + w[1:]} paylaştık, profilimize göz at!"]), None
+        v = vids[-1]; t = clean_title(v.get("category") or v["title"]);   # [CHANGED] gün sayısı verme
+        return pick(cid, [f"{t} videomuz zaten yayında 🐾 Profilimizde bulabilirsin!",
+                          f"{t} için video hazırladık bile 🐾 Profilimize göz at!"]), None
     plan = sorted([v for v in db["videos"] if v["channel"] == ch and v.get("status") in ("plan", "uretiliyor", "onay")
-                   and matches(key, v.get("category") or v.get("title"))], key=lambda v: (v.get("date") or "9", v.get("time") or ""))
+                   and matches(name, v.get("category") or v.get("title"))], key=lambda v: (v.get("date") or "9", v.get("time") or ""))
     if plan and plan[0].get("date"):
         d = datetime.date.fromisoformat(plan[0]["date"]); t = clean_title(plan[0].get("category") or plan[0]["title"])
         gap = (d - C.now().date()).days
@@ -111,7 +128,7 @@ def answer(db, ch, key, cid, user, media_title):
     planned = len([v for v in db["videos"] if v["channel"] == ch and v.get("status") in ("plan", "uretiliyor", "onay")])
     per_day = max(1, len(db["settings"]["slots"].get(ch, [1, 1])))
     for i, t in enumerate(queue):
-        if matches(key, t.get("category") or t["title"]):
+        if matches(name, t.get("category") or t["title"]):
             BUMP.append(t["id"])
             # [CHANGED] gün sayısı verme
             return pick(cid, [f"{clean_title(t['title'])} sırada, yakın zamanda geliyor 🙏🏻 Kaçırmamak için takipte kal!",
@@ -148,8 +165,8 @@ def run(dry=False):
                 except Exception: ts = C.now()
                 if ts < limit: done.add(cid); continue
                 if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])): done.add(cid); continue
-                key = find_animal(c.get("text"))
-                if not key or not is_request(c.get("text"), key): done.add(cid); continue
+                key = find_request(c.get("text"))
+                if not key: done.add(cid); continue
                 msg, new = answer(db, ch, key, cid, c.get("username", ""), titles.get(m["id"]))
                 done.add(cid)
                 if not msg: continue
