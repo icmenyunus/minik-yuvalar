@@ -20,7 +20,7 @@ MEDIA = 12          # son kaç videonun yorumlarına bakılır
 # kök (yorumda geçen hâli) → görünen ad. Uzun kökler önce denenir ("sultan papağan" > "papağan").
 ANIMALS = {
     "kaplumbağa": "Kaplumbağa", "su kaplumbağa": "Su kaplumbağası", "kara kaplumbağa": "Kara kaplumbağası", "papağan": "Papağan", "sultan papağan": "Sultan papağanı",
-    "jako": "Jako papağanı", "jako papağan": "Jako papağanı", "cennet papağan": "Cennet papağanı", "ara papağan": "Ara papağanı", "muhabbet kuş": "Muhabbet kuşu", "kanarya": "Kanarya", "güvercin": "Güvercin", "baykuş": "Baykuş",
+    "jako": "Jako papağanı", "jako papağan": "Jako papağanı", "sevda papağan": "Cennet papağanı", "macaw": "Ara papağanı", "macaw papağan": "Ara papağanı", "cennet papağan": "Cennet papağanı", "ara papağan": "Ara papağanı", "muhabbet kuş": "Muhabbet kuşu", "kanarya": "Kanarya", "güvercin": "Güvercin", "baykuş": "Baykuş",
     "kedi": "Kedi", "yavru kedi": "Kedi yavrusu", "kedi yavru": "Kedi yavrusu", "kedi balığ": "Kedi balığı", "köpek": "Köpek", "köpeğ": "Köpek",
     "yavru köpek": "Köpek yavrusu", "köpek yavru": "Köpek yavrusu", "köpek balığ": "Köpek balığı", "köpekbalığ": "Köpek balığı", "fil": "Fil", "keklik": "Keklik", "koi": "Koi", "hamster": "Hamster", "tavşan": "Tavşan",
     "ginepig": "Ginepig", "gine domuz": "Ginepig", "kobay": "Ginepig", "çinçilla": "Çinçilla", "şinşila": "Çinçilla", "degu": "Degu",
@@ -35,13 +35,15 @@ ANIMALS = {
     "tavuk": "Tavuk", "civciv": "Civciv", "ördek": "Ördek", "kaz": "Kaz", "hindi": "Hindi", "bıldırcın": "Bıldırcın",
     "tavus": "Tavus kuşu", "keçi": "Keçi", "kuzu": "Kuzu", "koyun": "Koyun", "inek": "İnek", "buzağı": "Buzağı",
     "midilli": "Midilli", "eşek": "Eşek", "alpaka": "Alpaka", "lama": "Lama", "domuz": "Mini domuz", "tilki": "Tilki",
-    "rakun": "Rakun", "maymun": "Maymun", "kapibara": "Kapibara", "sugar glider": "Şeker planör", "şeker planör": "Şeker planör",
+    "rakun": "Rakun", "maymun": "Maymun", "kapibara": "Kapibara", "aslan": "Aslan", "at": "At", "komodo": "Komodo ejderi", "komodo ejder": "Komodo ejderi",
+    "t rex": "T-Rex", "trex": "T-Rex", "dinozor": "T-Rex", "dinazor": "T-Rex", "sopa böceğ": "Sopa böceği", "ferret": "Gelincik", "serçe": "Serçe",
+    "çiyan": "Çiyan", "çekirge": "Çekirge", "fat tail gecko": "Yağlı kuyruklu gekko", "fat tailed gecko": "Yağlı kuyruklu gekko", "yağlı kuyruklu gekko": "Yağlı kuyruklu gekko", "african fat tailed gecko": "Yağlı kuyruklu gekko", "sugar glider": "Şeker planör", "şeker planör": "Şeker planör",
 }
 # [CHANGED] özel tür → genel tür: "papağan" isteyene bütün papağan videoları uyar; "jako papağanı" isteyene sadece Jako
 PARENT = {"Sultan papağanı": "Papağan", "Jako papağanı": "Papağan", "Cennet papağanı": "Papağan", "Ara papağanı": "Papağan",
           "Su kaplumbağası": "Kaplumbağa", "Kara kaplumbağası": "Kaplumbağa", "Kedi yavrusu": "Kedi", "Köpek yavrusu": "Köpek",
           "Kiraz karidesi": "Karides", "Neocaridina karides": "Karides", "Leopar gekko": "Gekko", "Crested gecko": "Gekko",
-          "Mısır yılanı": "Yılan", "Piton": "Yılan", "Zıplayan örümcek": "Örümcek", "Cüce kirpi": "Kirpi",
+          "Mısır yılanı": "Yılan", "Yağlı kuyruklu gekko": "Gekko", "Piton": "Yılan", "Zıplayan örümcek": "Örümcek", "Cüce kirpi": "Kirpi",
           "Akhatina salyangozu": "Salyangoz", "Elma salyangozu": "Salyangoz"}
 FISH = {"Lepistes", "Tetra balığı", "Moli balığı", "Vatoz", "Oscar balığı", "Discus balığı", "Beta balığı", "Koi"}   # "lepistes balığı" da denir
 SUFFIX = r"(?:n?[iu]n?|s[iu]n?|y[iu]|l[ae]r(?:[iu]n?)?|n?[ae]|y[ae]|k|g[iu]|c[iu]k)?"   # kısa ek; "kazan", "filtre" hayvan sayılmaz

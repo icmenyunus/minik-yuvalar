@@ -16156,12 +16156,12 @@
   {
    "id": "mkt-06",
    "channel": "minik",
-   "order": 10,
+   "order": 25,
    "title": "Ördek yavrusu",
    "category": "Ördek yavrusu",
    "status": "bekliyor",
    "notes": "Kanca: Küvette sürekli suda\nOrtam: Banyo → bahçe\nPlanlı: 19 Ara sabah",
-   "requests": 2
+   "requests": 1
   },
   {
    "id": "mkt-07",
@@ -16176,16 +16176,17 @@
   {
    "id": "mkt-08",
    "channel": "minik",
-   "order": 11,
+   "order": 27,
    "title": "Tavşan 2",
    "category": "Tavşan 2",
    "status": "bekliyor",
-   "notes": "Kanca: Her yere tuvaletini yapıyor\nOrtam: Ev: oda\nPlanlı: 20 Ara sabah"
+   "notes": "Kanca: Her yere tuvaletini yapıyor\nOrtam: Ev: oda\nPlanlı: 20 Ara sabah",
+   "requests": 1
   },
   {
    "id": "mkt-09",
    "channel": "minik",
-   "order": 12,
+   "order": 32,
    "title": "Gerbil",
    "category": "Gerbil",
    "status": "bekliyor",
@@ -16205,17 +16206,17 @@
   {
    "id": "mkt-11",
    "channel": "minik",
-   "order": 13,
+   "order": 16,
    "title": "Süs faresi",
    "category": "Süs faresi",
    "status": "bekliyor",
    "notes": "Kanca: Tek başına, kafes boş\nOrtam: Çocuk odası\nPlanlı: 21 Ara akşam",
-   "requests": 2
+   "requests": 3
   },
   {
    "id": "mkt-12",
    "channel": "minik",
-   "order": 14,
+   "order": 33,
    "title": "Kuşlar için kış yemliği",
    "category": "Kuşlar için kış yemliği",
    "status": "bekliyor",
@@ -16235,11 +16236,12 @@
   {
    "id": "mkt-14",
    "channel": "minik",
-   "order": 5,
+   "order": 17,
    "title": "Kedi 2",
    "category": "Kedi 2",
    "status": "bekliyor",
-   "notes": "Kanca: Su kabı mamasının yanında, su içmiyor\nOrtam: Ev: mutfak\nPlanlı: 23 Ara sabah"
+   "notes": "Kanca: Su kabı mamasının yanında, su içmiyor\nOrtam: Ev: mutfak\nPlanlı: 23 Ara sabah",
+   "requests": 3
   },
   {
    "id": "mkt-15",
@@ -16254,7 +16256,7 @@
   {
    "id": "mkt-16",
    "channel": "minik",
-   "order": 15,
+   "order": 34,
    "title": "Köpek 2",
    "category": "Köpek 2",
    "status": "bekliyor",
@@ -16273,21 +16275,22 @@
   {
    "id": "mkt-18",
    "channel": "minik",
-   "order": 16,
+   "order": 23,
    "title": "Hamster 2",
    "category": "Hamster 2",
    "status": "bekliyor",
-   "notes": "Kanca: İki hamster aynı kafeste\nOrtam: Masa üstü\nPlanlı: 25 Ara sabah"
+   "notes": "Kanca: İki hamster aynı kafeste\nOrtam: Masa üstü\nPlanlı: 25 Ara sabah",
+   "requests": 2
   },
   {
    "id": "mkt-19",
    "channel": "minik",
-   "order": 17,
+   "order": 14,
    "title": "Akhatina salyangozu",
    "category": "Akhatina salyangozu",
    "status": "bekliyor",
    "notes": "Kanca: Kuru kavanoz, kabuğu çatlıyor\nOrtam: Çocuk odası\nPlanlı: 25 Ara akşam",
-   "requests": 14
+   "requests": 3
   },
   {
    "id": "mkt-20",
@@ -16296,21 +16299,23 @@
    "title": "Ginepig 2",
    "category": "Ginepig 2",
    "status": "bekliyor",
-   "notes": "Kanca: Kışın balkonda kafes\nOrtam: Balkon → salon\nPlanlı: 26 Ara sabah"
+   "notes": "Kanca: Kışın balkonda kafes\nOrtam: Balkon → salon\nPlanlı: 26 Ara sabah",
+   "requests": 3
   },
   {
    "id": "mkt-21",
    "channel": "minik",
-   "order": 19,
+   "order": 13,
    "title": "Tavuk",
    "category": "Tavuk",
    "status": "bekliyor",
-   "notes": "Kanca: Tüneksiz, yuvasız kümes\nOrtam: Bahçe kümesi\nPlanlı: 26 Ara akşam"
+   "notes": "Kanca: Tüneksiz, yuvasız kümes\nOrtam: Bahçe kümesi\nPlanlı: 26 Ara akşam",
+   "requests": 3
   },
   {
    "id": "mkt-22",
    "channel": "minik",
-   "order": 20,
+   "order": 35,
    "title": "Kedi 3",
    "category": "Kedi 3",
    "status": "bekliyor",
@@ -16319,17 +16324,17 @@
   {
    "id": "mkt-23",
    "channel": "minik",
-   "order": 21,
+   "order": 9,
    "title": "Sakallı ejder",
    "category": "Sakallı ejder",
    "status": "bekliyor",
    "notes": "Kanca: UVB'siz, küçük terraryum\nOrtam: Terraryum\nPlanlı: 27 Ara akşam",
-   "requests": 6
+   "requests": 4
   },
   {
    "id": "mkt-24",
    "channel": "minik",
-   "order": 22,
+   "order": 36,
    "title": "Köpek 3",
    "category": "Köpek 3",
    "status": "bekliyor",
@@ -16338,7 +16343,7 @@
   {
    "id": "mkt-25",
    "channel": "minik",
-   "order": 23,
+   "order": 37,
    "title": "Koi / bahçe göleti",
    "category": "Koi / bahçe göleti",
    "status": "bekliyor",
@@ -16347,7 +16352,7 @@
   {
    "id": "mkt-26",
    "channel": "minik",
-   "order": 7,
+   "order": 42,
    "title": "Köpek: havai fişek",
    "category": "Köpek: havai fişek",
    "status": "bekliyor",
@@ -16356,7 +16361,7 @@
   {
    "id": "mkt-27",
    "channel": "minik",
-   "order": 8,
+   "order": 43,
    "title": "Kedi: yılbaşı ağacı",
    "category": "Kedi: yılbaşı ağacı",
    "status": "bekliyor",
@@ -16414,7 +16419,7 @@
   {
    "id": "mkt-33",
    "channel": "minik",
-   "order": 24,
+   "order": 38,
    "title": "Kanarya 2",
    "category": "Kanarya 2",
    "status": "bekliyor",
@@ -16423,7 +16428,7 @@
   {
    "id": "mkt-34",
    "channel": "minik",
-   "order": 25,
+   "order": 39,
    "title": "Arı oteli",
    "category": "Arı oteli",
    "status": "bekliyor",
@@ -16432,7 +16437,7 @@
   {
    "id": "mkt-35",
    "channel": "minik",
-   "order": 26,
+   "order": 40,
    "title": "Kirpi (bahçe)",
    "category": "Kirpi (bahçe)",
    "status": "bekliyor",
@@ -16441,7 +16446,7 @@
   {
    "id": "mkt-36",
    "channel": "minik",
-   "order": 27,
+   "order": 41,
    "title": "Keçi / kuzu",
    "category": "Keçi / kuzu",
    "status": "bekliyor",
@@ -16450,7 +16455,7 @@
   {
    "id": "mkt-mxr78dk7",
    "channel": "minik",
-   "order": 9,
+   "order": 44,
    "title": "Akrep",
    "category": "Akrep",
    "status": "bekliyor",
@@ -16501,11 +16506,12 @@
   {
    "id": "mkt-Ugur_bocegi-1797491807",
    "channel": "minik",
-   "order": 6,
+   "order": 26,
    "title": "Uğur böceği",
    "category": "Uğur böceği",
    "status": "bekliyor",
-   "notes": "yorumlarda istendi"
+   "notes": "yorumlarda istendi",
+   "requests": 1
   },
   {
    "id": "mkt-mxrth479",
@@ -16583,7 +16589,7 @@
   {
    "id": "mkt-r98829500",
    "channel": "minik",
-   "order": 31,
+   "order": 24,
    "title": "Kertenkele",
    "category": "Kertenkele",
    "status": "bekliyor",
@@ -16593,22 +16599,22 @@
   {
    "id": "mkt-r17720649",
    "channel": "minik",
-   "order": 28,
+   "order": 5,
    "title": "Lepistes",
    "category": "Lepistes",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 6
+   "requests": 8
   },
   {
    "id": "mkt-r99216760",
    "channel": "minik",
-   "order": 29,
-   "title": "Örümcek",
-   "category": "Örümcek",
+   "order": 10,
+   "title": "Zıplayan örümcek",
+   "category": "Zıplayan örümcek",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 8
+   "requests": 4
   },
   {
    "id": "mkt-r20357228",
@@ -16623,37 +16629,37 @@
   {
    "id": "mkt-r00157122",
    "channel": "minik",
-   "order": 30,
+   "order": 12,
    "title": "Bıldırcın",
    "category": "Bıldırcın",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 21
+   "requests": 3
   },
   {
    "id": "mkt-r84614243",
    "channel": "minik",
-   "order": 32,
+   "order": 19,
    "title": "Gelincik",
    "category": "Gelincik",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 1
+   "requests": 2
   },
   {
    "id": "mkt-r27419160",
    "channel": "minik",
-   "order": 33,
+   "order": 20,
    "title": "Şeker planör",
    "category": "Şeker planör",
    "status": "bekliyor",
    "notes": "İzleyici isteği",
-   "requests": 1
+   "requests": 2
   },
   {
    "id": "mkt-r28001585",
    "channel": "minik",
-   "order": 34,
+   "order": 28,
    "title": "Degu",
    "category": "Degu",
    "status": "bekliyor",
@@ -16663,7 +16669,7 @@
   {
    "id": "mkt-r85237244",
    "channel": "minik",
-   "order": 35,
+   "order": 31,
    "title": "Tilki",
    "category": "Tilki",
    "status": "bekliyor",
@@ -16673,7 +16679,7 @@
   {
    "id": "mkt-r54047240",
    "channel": "minik",
-   "order": 36,
+   "order": 29,
    "title": "Yengeç",
    "category": "Yengeç",
    "status": "bekliyor",
@@ -16683,7 +16689,7 @@
   {
    "id": "mkt-r69639442",
    "channel": "minik",
-   "order": 37,
+   "order": 30,
    "title": "Hindi",
    "category": "Hindi",
    "status": "bekliyor",
@@ -16756,6 +16762,76 @@
    "status": "bekliyor",
    "notes": "",
    "order": 22
+  },
+  {
+   "id": "mkt-yaslan",
+   "channel": "minik",
+   "order": 6,
+   "title": "Aslan",
+   "category": "Aslan",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Evin salonunda yavru aslan\nOrtam: Salon → geniş doğal yaşam alanı\nFil videosu gibi: aslan evde beslenmez, doğru yuvası geniş doğal alandır. Evde bakım tarifi verme.",
+   "requests": 8
+  },
+  {
+   "id": "mkt-ytrex",
+   "channel": "minik",
+   "order": 7,
+   "title": "T-Rex (dinozor)",
+   "category": "T-Rex (dinozor)",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Salona sığmayan T-Rex\nOrtam: Salon → tarih öncesi orman\nEğlencelik bölüm: soyu tükendi, \"yaşasaydı nasıl bir yuva isterdi\" diye anlat. Film karakteri/logo yok.",
+   "requests": 7
+  },
+  {
+   "id": "mkt-yat",
+   "channel": "minik",
+   "order": 8,
+   "title": "At",
+   "category": "At",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Dar bölmede tek başına, bütün gün bağlı\nOrtam: Ahır → otlak",
+   "requests": 5
+  },
+  {
+   "id": "mkt-ykomodo",
+   "channel": "minik",
+   "order": 11,
+   "title": "Komodo ejderi",
+   "category": "Komodo ejderi",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Evde terraryuma konmuş\nOrtam: Salon → doğal yaşam alanı\nFil videosu gibi: evde beslenmez, tehlikelidir. Evde bakım tarifi verme.",
+   "requests": 4
+  },
+  {
+   "id": "mkt-yyagligekko",
+   "channel": "minik",
+   "order": 15,
+   "title": "Yağlı kuyruklu gekko",
+   "category": "Yağlı kuyruklu gekko",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Nemli saklanma yeri yok, derisini atamıyor\nOrtam: Terraryum\nAfrika yağlı kuyruklu gekko (African fat-tailed gecko)",
+   "requests": 3
+  },
+  {
+   "id": "mkt-ysopabocegi",
+   "channel": "minik",
+   "order": 22,
+   "title": "Sopa böceği",
+   "category": "Sopa böceği",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Alçak kutuda, derisini değiştirirken asılacak yer yok\nOrtam: Yüksek terraryum",
+   "requests": 2
+  },
+  {
+   "id": "mkt-yara",
+   "channel": "minik",
+   "order": 21,
+   "title": "Ara papağanı",
+   "category": "Ara papağanı",
+   "status": "bekliyor",
+   "notes": "İzleyici isteği\nKanca: Kanatlarını açamadığı dar kafes\nOrtam: Salon\nMacaw",
+   "requests": 2
   }
  ],
  "settings": {
