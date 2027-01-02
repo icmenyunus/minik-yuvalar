@@ -1,5 +1,5 @@
-name: istek-say
-on: { workflow_dispatch: {} }
+name: istek-say   # yorum işleri: say | dene | duzelt
+on: { workflow_dispatch: { inputs: { is: { default: say } } } }
 permissions: { contents: read }
 jobs:
   say:
@@ -10,4 +10,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - env: { IG_MINIK_TOKEN: "${{ secrets.IG_MINIK_TOKEN }}" }
-        run: python cloud/istek_say.py
+        run: |
+          case "${{ inputs.is }}" in
+            dene) python cloud/yanit_duzelt.py ;;
+            duzelt) python cloud/yanit_duzelt.py --yap ;;
+            *) python cloud/istek_say.py ;;
+          esac
