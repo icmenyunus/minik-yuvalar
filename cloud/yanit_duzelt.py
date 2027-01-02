@@ -25,7 +25,7 @@ for m in hepsi(U(f"{uid}/media", fields="id", limit=50)):
         d = {"k": k[1], "sil": [r["text"][:45] for r in bizim], "yaz": msg, "yeni": new, "durum": "deneme"}
         if yap:
             try:
-                for r in bizim: igpost._req(urllib.request.Request(U(r["id"]), method="DELETE"))
+                for r in bizim: igpost._req(U(r["id"]), method="DELETE")
                 if msg: igpost._req(f"https://{host}/{igpost.V}/{c['id']}/replies", data=urllib.parse.urlencode({"message": msg, "access_token": tok}).encode())
                 d["durum"] = "tamam"
             except Exception as e: d["durum"] = "HATA " + str(e).replace(tok, "***")[:200]
